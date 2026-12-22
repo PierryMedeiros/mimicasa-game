@@ -63,7 +63,10 @@ function esgotarTempo(partida: Partida): Partida {
 }
 
 function acertar(partida: Partida, dado: number): Partida {
-  if (partida.fase !== 'mimica' || !dadoValido(dado)) return partida
+  if (partida.fase !== 'mimica') return partida
+  // Em "Todos jogam", ainda é preciso perguntar quem acertou primeiro.
+  if (partida.rodada?.tipo === 'todos') return { ...partida, fase: 'confirmacao' }
+  if (!dadoValido(dado)) return partida
   return vencerRodada(partida, partida.timeDaVez, dado)
 }
 
@@ -113,12 +116,13 @@ function perderRodada(partida: Partida): Partida {
   }
 }
 
-/** Troca o mímico do time que atuou e guarda a carta. */
+/** Troca o mímico de cada time que atuou e guarda a carta. */
 function encerrarRodada(partida: Partida): Partida {
+  const atuou = (id: TimeId) => partida.rodada?.tipo === 'todos' || id === partida.timeDaVez
   return {
     ...partida,
     times: partida.times.map((time) =>
-      time.id === partida.timeDaVez
+      atuou(time.id)
         ? { ...time, proximoMimico: (time.proximoMimico + 1) % time.jogadores.length }
         : time,
     ),

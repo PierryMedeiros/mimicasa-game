@@ -74,7 +74,7 @@ Nas tarefas 2 a 10, o teste vem primeiro e precisa falhar antes de a regra ser e
 - Como verificar: quem acerta anda e continua com a vez, já com outro mímico; quem erra ou desiste fica parado e passa a vez; o rodízio funciona com times de 2 e de 5 jogadores.
 - Commit: `feat(regras): resolve a rodada normal e o movimento`
 
-### [ ] 6. Todos jogam
+### [x] 6. Todos jogam
 
 - Arquivos: alterar `reduzir.ts`; criar `src/regras/reduzir.todos.test.ts`
 - O que fazer: "Acertou!" para o tempo e abre a pergunta; o vencedor anda e fica com a vez; "Ninguém" e "Todos desistem" passam a vez para depois do time da vez; o mímico de todos roda.
