@@ -43,9 +43,12 @@ function Escolha({ aoEscolher }: { aoEscolher: (categoria: Categoria) => void })
   return (
     <div className={estilos.lista}>
       {LETRAS.map((letra) => (
-        <BotaoDeLista key={letra} tecla={letra} aoApertar={() => aoEscolher(letra)}>
-          {nomeDaCategoria(letra)}
-        </BotaoDeLista>
+        <BotaoDeLista
+          key={letra}
+          tecla={letra}
+          aoApertar={() => aoEscolher(letra)}
+          texto={nomeDaCategoria(letra)}
+        />
       ))}
     </div>
   )

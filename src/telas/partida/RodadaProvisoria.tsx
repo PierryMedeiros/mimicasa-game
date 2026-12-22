@@ -24,29 +24,31 @@ export function RodadaProvisoria({ partida }: { partida: Partida }) {
       <div className={estilos.destaque}>
         <h2 className={estilos.categoria}>
           <Dado faces={LETRAS} face={rodada.categoria} tamanho={84} />
-          <TextoAjustado texto={nomeDaCategoria(rodada.categoria)} tamanho={56} largura={370} />
+          <TextoAjustado
+            texto={nomeDaCategoria(rodada.categoria)}
+            tamanho={56}
+            menor={36}
+            largura={370}
+          />
         </h2>
       </div>
       <div className={estilos.lista}>
         {rodada.tipo === 'normal' ? (
           <>
-            <BotaoDeLista tecla="S" aoApertar={() => acertar(partida.timeDaVez)}>
-              Acertou
-            </BotaoDeLista>
-            <BotaoDeLista tecla="N" aoApertar={errar}>
-              Não acertou
-            </BotaoDeLista>
+            <BotaoDeLista tecla="S" aoApertar={() => acertar(partida.timeDaVez)} texto="Acertou" />
+            <BotaoDeLista tecla="N" aoApertar={errar} texto="Não acertou" />
           </>
         ) : (
           <>
             {rodada.participantes.map(({ time }, i) => (
-              <BotaoDeLista key={time} tecla={String(i + 1)} aoApertar={() => acertar(time)}>
-                {buscarTime(partida, time).nome}
-              </BotaoDeLista>
+              <BotaoDeLista
+                key={time}
+                tecla={String(i + 1)}
+                aoApertar={() => acertar(time)}
+                texto={buscarTime(partida, time).nome}
+              />
             ))}
-            <BotaoDeLista tecla="N" aoApertar={errar}>
-              Ninguém
-            </BotaoDeLista>
+            <BotaoDeLista tecla="N" aoApertar={errar} texto="Ninguém" />
           </>
         )}
       </div>
