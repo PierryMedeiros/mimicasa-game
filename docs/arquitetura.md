@@ -166,7 +166,9 @@ Cuidados:
 
 ## Publicação
 
-O repositório no GitHub fica ligado ao Workers Builds, da Cloudflare. Cada push na `main` gera o site e publica sozinho. O passo a passo da primeira vez está na fase 1.
+Endereço: https://mimicasa.mimicasa.workers.dev
+
+A publicação é feita pelo terminal, pelo Claude: `pnpm build` e depois `npx wrangler deploy`. O push na `main` guarda o código no GitHub, mas não publica. Publique antes de pedir o teste do usuário e no encerramento de cada fase, sempre a partir de código que já está na `main`.
 
 O Worker só entrega os arquivos de `dist/`. Não há código de Worker, então o `wrangler.jsonc` não tem `main`:
 
@@ -181,10 +183,8 @@ O Worker só entrega os arquivos de `dist/`. Não há código de Worker, então 
 
 | Configuração | Valor | Onde fica |
 |---|---|---|
-| Nome do Worker | `mimicasa` | No painel e no `wrangler.jsonc`. Se forem diferentes, o build falha |
-| Branch de produção | `main` | Painel |
-| Comando de build | `pnpm build` | Painel |
-| Comando de deploy | `npx wrangler deploy`, o padrão | Painel |
+| Nome do Worker | `mimicasa` | `wrangler.jsonc` |
+| Subdomínio da conta | `mimicasa` | Conta da Cloudflare. Vale para todos os Workers dela |
 | Versão do Node | A usada no desenvolvimento | `.node-version`, na raiz |
 | Versão do pnpm | A usada no desenvolvimento, exata | `packageManager`, no `package.json` |
 | Versão do Wrangler | A do `package.json` | `devDependencies` |
@@ -200,10 +200,12 @@ allowBuilds:
 - Para conferir sem publicar: `pnpm build` e depois `npx wrangler deploy --dry-run`. Sem a pasta `dist/`, ele falha.
 - O Wrangler cria a pasta `.wrangler/`, que fica no `.gitignore`.
 - O Wrangler mostra um aviso sugerindo a CLI `cf`. Ignore: o projeto usa o Wrangler.
-- O endereço tem o formato `mimicasa.SUBDOMINIO.workers.dev`, com o subdomínio da conta.
-- Plano gratuito: 3.000 minutos de build por mês, um build de cada vez. Os acessos a arquivos estáticos são gratuitos e sem limite.
+- O login fica salvo fora do projeto, em `~/.config/.wrangler/`. Se expirar, rode `npx wrangler login --device --scopes account:read user:read workers:write workers_scripts:write`: o usuário abre o link e autoriza. No WSL, o login comum, que volta por `localhost:8976`, não funcionou.
+- O Wrangler avisa que faltam permissões depois desse login. É esperado: só pedimos as que o deploy usa.
+- O endereço tem o formato `NOME-DO-WORKER.SUBDOMINIO.workers.dev`.
+- Os acessos a arquivos estáticos são gratuitos e sem limite.
 - O site é público: quem tiver o endereço abre o jogo. Nada secreto pode ir para o código.
-- Um push na `main` muda o jogo que está no ar. Só faça push com lint, tipos, testes e build passando.
+- O deploy muda o jogo que está no ar. Só publique com lint, tipos, testes e build passando.
 - Continua sem servidor: nada de código de Worker, banco de dados ou variáveis lidas pelo jogo.
 
 ## Armazenamento local

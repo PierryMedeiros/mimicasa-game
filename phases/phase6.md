@@ -41,7 +41,7 @@ Telas finais de "Todos jogam", vitória e sons.
 
 ## Teste manual
 
-1. Depois do push que publica a fase, abra o endereço publicado no notebook e leia o QR code com o celular. Com `pnpm dev`, no mesmo Wi-Fi, é opcional.
+1. Depois do deploy da fase, abra o endereço publicado no notebook e leia o QR code com o celular. Com `pnpm dev`, no mesmo Wi-Fi, é opcional.
 2. Faça uma rodada com acerto, uma com o tempo esgotado e uma com desistência.
 3. Marque um resultado errado de propósito e desfaça.
 4. Troque para "olhos fechados" e faça mais uma rodada.

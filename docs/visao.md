@@ -32,7 +32,7 @@ Cinco pessoas na sala. O notebook está aberto no jogo e ligado na TV por HDMI, 
 - Rodadas normais e "Todos jogam".
 - Desfazer o último resultado.
 - Continuar uma partida interrompida.
-- Jogo publicado em um endereço na internet, atualizado a cada push na `main`.
+- Jogo publicado em um endereço na internet, atualizado a cada fase.
 
 ## Fora do escopo
 

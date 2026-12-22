@@ -31,4 +31,9 @@ Depois, abra `http://localhost:5173` no navegador.
 
 ## Publicação
 
-Cada push na `main` publica o site no Cloudflare Workers.
+O jogo está em https://mimicasa.mimicasa.workers.dev, no Cloudflare Workers. Para publicar uma versão nova:
+
+```bash
+pnpm build
+npx wrangler deploy
+```

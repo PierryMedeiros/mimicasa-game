@@ -31,50 +31,20 @@ Ter o projeto rodando, com ferramentas, pastas, cores, fontes e o palco de 1920�
 9. **Página provisória.** Logo "Mimicasa" sob o holofote, para provar que tudo funciona. O nome vem de `src/marca.ts`.
 10. **README.md** curto: o que é o jogo, como rodar e os comandos. Sem citar ferramenta de IA.
 11. **Wrangler.** Crie o `wrangler.jsonc` na raiz, com `name` `mimicasa`, `compatibility_date` com a data do dia e `assets.directory` `./dist`. Sem código de Worker e sem `main`. Use o Wrangler e não migre para a CLI `cf`, mesmo que ele sugira.
-12. **Publicação no Cloudflare Workers**, pelo Workers Builds, com deploy automático a cada push na `main`. Siga a seção "Publicação, passo a passo".
+12. **Publicação no Cloudflare Workers**, pelo terminal, com `npx wrangler deploy`. Siga a seção "Publicação, passo a passo".
 
 O acesso do celular ao `pnpm dev` pelo Wi-Fi, no WSL, é opcional e não impede o fim da fase.
 
 ## Publicação, passo a passo
 
-Configuração em `docs/arquitetura.md`, seção Publicação. As partes seguem esta ordem, porque cada uma depende da anterior. Nos passos do usuário, o Claude mostra as instruções, para e espera.
-
-**A. Claude, no projeto**
+Configuração em `docs/arquitetura.md`, seção Publicação. O Claude faz tudo. O usuário só autoriza o login e decide o subdomínio.
 
 1. Conferir que o `wrangler.jsonc`, o `.node-version` e o `packageManager` estão como em `docs/arquitetura.md`.
-2. Conferir que `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` e `npx wrangler deploy --dry-run` passam, nessa ordem, e que tudo está em commit.
-
-**B. Usuário, no GitHub**
-
-Nada a fazer: o repositório `https://github.com/PierryMedeiros/mimicasa-game.git` já foi criado, e a tarefa 1 o conecta como `origin`.
-
-**C. Claude, no projeto**
-
-1. Conferir com `git remote -v` que o `origin` é o repositório acima.
-2. Conferir o histórico pela skill `commit-e-push` e fazer o push do que falta na `main`.
-
-**D. Usuário, no painel da Cloudflare**
-
-1. Entrar em `dash.cloudflare.com`, com uma conta gratuita, e abrir "Workers & Pages".
-2. Clicar em "Create application" e escolher "GitHub". Não escolher a opção do Pages.
-3. Autorizar a Cloudflare no GitHub. Em "Only select repositories", liberar só o `mimicasa-game`.
-4. Selecionar o repositório `mimicasa-game`.
-5. Na configuração do projeto, preencher:
-   - Nome do Worker: `mimicasa`, igual ao `name` do `wrangler.jsonc`. O painel pode sugerir o nome do repositório: troque.
-   - "Build command": `pnpm build`.
-   - "Deploy command": deixar o padrão, `npx wrangler deploy`.
-   - Branch: `main`.
-   - O resto fica como está. Não é preciso criar variáveis nem token.
-6. Clicar em "Save and Deploy" e esperar o fim do build.
-7. Passar ao Claude o endereço publicado, que termina em `workers.dev`. Se o build falhar, passar o log.
-
-Os passos foram conferidos na documentação em 22/12/2026. Ela não detalha todos os campos da tela de criação, então os nomes podem variar um pouco.
-
-**E. Claude, para conferir**
-
-1. Abrir o endereço publicado e confirmar que a página e as fontes carregam.
-2. Colocar o endereço no `README.md` e em `docs/arquitetura.md`, com commit e push.
-3. Confirmar que esse push publicou sozinho. Se não der para ver de fora, pedir ao usuário para olhar a lista de deploys no painel.
+2. Rodar o login do Wrangler e mostrar o link. O usuário autoriza no navegador.
+3. Conferir que `pnpm lint`, `pnpm typecheck`, `pnpm test` e `pnpm build` passam e que tudo está em commit e no GitHub.
+4. Publicar com `npx wrangler deploy`. Se a conta não tiver subdomínio `workers.dev`, o usuário escolhe o nome.
+5. Abrir o endereço publicado e confirmar que a página abre, que as fontes carregam e que o palco aparece certo em vários tamanhos.
+6. Colocar o endereço no `README.md` e em `docs/arquitetura.md`.
 
 ## Fora do escopo
 
@@ -88,14 +58,16 @@ Regras, telas reais, som, domínio próprio e divulgação.
 - [ ] As duas fontes carregam com a internet desligada.
 - [ ] Nada do exemplo padrão do Vite sobrou.
 - [ ] `npx wrangler deploy --dry-run` passa depois do `pnpm build`.
-- [ ] O jogo abre no endereço publicado, e um novo push na `main` atualiza o site sem nenhum passo manual.
+- [ ] O jogo abre no endereço publicado, e um novo `npx wrangler deploy` atualiza o site.
 
 ## Teste manual
 
-1. Rode `pnpm dev` e abra o endereço local. Deve aparecer o logo no palco, com cortina e holofote.
-2. Redimensione a janela. A cena encolhe inteira, sem cortar.
-3. No celular, com o Wi-Fi desligado, abra o endereço publicado. A página deve abrir. É por ele que o QR code será testado na fase 6.
-4. Opcional: no celular, no mesmo Wi-Fi, abra o endereço "Network" que o `pnpm dev` mostra. No WSL, pode não abrir sem ajuste de rede, e isso não impede o fim da fase.
+O Claude confere no navegador: logo no palco, com cortina e holofote, e a cena inteira em vários tamanhos de janela.
+
+Só o usuário pode testar:
+
+1. No celular, com o Wi-Fi desligado, abra o endereço publicado. A página deve abrir. É por ele que o QR code será testado na fase 6.
+2. Opcional: na TV, por HDMI, abra o mesmo endereço em tela cheia (F11). O palco deve ocupar a tela, sem barra de rolagem.
 
 ## Registro
 

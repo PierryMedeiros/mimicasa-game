@@ -73,3 +73,16 @@ A documentação da Cloudflare, consultada nesta data, recomenda o Workers para 
 | Ferramenta de deploy | Wrangler, como dependência de desenvolvimento. Não migrar para a CLI `cf`, mesmo que o Wrangler sugira | |
 
 O resto da decisão anterior continua valendo: publicar na fase 1, plano gratuito e Wi-Fi no WSL opcional. Não há código de Worker, então o jogo continua sem servidor.
+
+### 22/12/2026: publicação pelo terminal e novo fluxo entre fases
+
+**Decidido pelo usuário**
+
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Quem faz o quê | O Claude faz tudo o que conseguir. Ao usuário cabe só autorizar login no navegador, testar em celular ou TV de verdade e decidir | O usuário não deve rodar comandos que o Claude pode rodar |
+| Publicação | `npx wrangler deploy` pelo terminal, feito pelo Claude. Substitui o Workers Builds, da decisão "Workers no lugar do Pages" | Não depende de configuração no painel |
+| Encerramento de fase | Inclui lint, tipos, testes, build, push e deploy | O que está no ar acompanha a fase concluída |
+| Fluxo entre fases | Com o ok do usuário, a fase é encerrada e publicada, e a próxima já é planejada. A execução espera o "pode executar" | Menos idas e vindas |
+
+Consequência: o push na `main` não publica mais. O site também é publicado antes do teste do usuário, para ele testar no endereço real.

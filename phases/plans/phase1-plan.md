@@ -2,7 +2,7 @@
 
 ## Resumo
 
-No fim, o projeto roda com `pnpm dev`, passa em lint, tipos, teste e build, e mostra o logo "Mimicasa" sob o holofote em um palco de 1920×1080 que se ajusta a qualquer janela. O repositório está no GitHub, e cada push na `main` publica o site no Cloudflare Workers.
+No fim, o projeto roda com `pnpm dev`, passa em lint, tipos, teste e build, e mostra o logo "Mimicasa" sob o holofote em um palco de 1920×1080 que se ajusta a qualquer janela. O repositório está no GitHub, e o site é publicado no Cloudflare Workers pelo terminal.
 
 O conjunto foi ensaiado em 22/12/2026 fora do projeto, a partir do modelo do Vite: instalação, tipos, lint, teste, build e `wrangler deploy --dry-run` passaram com Node 24.11.1 e pnpm 11.7.0.
 
@@ -131,14 +131,11 @@ O conjunto foi ensaiado em 22/12/2026 fora do projeto, a partir do modelo do Vit
 
 ### [ ] 11. Publicação
 
-- Arquivos: alterar `README.md` e `docs/arquitetura.md`
-- O que fazer, pela seção "Publicação, passo a passo" da fase:
-  1. **Partes A e C, Claude:** conferir configurações, `git remote -v` e histórico, e fazer o push.
-  2. **Parte D, usuário:** mostrar os passos do painel da Cloudflare, parar e esperar o endereço `workers.dev` ou o log do erro.
-  3. **Parte E, Claude:** abrir o endereço com o Chromium e repetir a conferência das fontes. Depois, colocar o endereço no `README.md` e em `docs/arquitetura.md`, com commit e push.
-  4. Confirmar que esse último push publicou sozinho: primeiro pelos checks do commit no GitHub, com `gh`. Se eles não mostrarem, pedir ao usuário para olhar a lista de deploys no painel.
-- Como verificar: a página abre no endereço publicado, e o segundo deploy aparece sem passo manual.
-- Commit: `docs: registra o endereço publicado`
+Mudou em 22/12/2026, a pedido do usuário: publicação pelo terminal, feita pelo Claude, no lugar do Workers Builds.
+
+- Arquivos: alterar `README.md`, `CLAUDE.md`, `docs/`, `phases/phase1.md` e as skills `plan-phase` e `execute-phase`
+- O que fazer: seção "Publicação, passo a passo" da fase.
+- Como verificar: a página abre no endereço publicado, com as duas fontes e o palco certo em vários tamanhos, e um segundo deploy atualiza o site.
 
 Depois da tarefa 11 vêm o teste manual do usuário e o encerramento da fase, que não fazem parte das tarefas.
 
@@ -152,13 +149,11 @@ Depois da tarefa 11 vêm o teste manual do usuário e o encerramento da fase, qu
 | As duas fontes carregam com a internet desligada | Tarefa 8: arquivos no `dist/` e nenhuma requisição para fora do próprio endereço, com o acesso externo bloqueado no navegador |
 | Nada do exemplo padrão do Vite sobrou | Busca da tarefa 2, repetida no fim, e conferência de `src/`, `public/` e `dist/` |
 | `npx wrangler deploy --dry-run` passa depois do `pnpm build` | Saída do comando, na tarefa 10 |
-| O jogo abre no endereço publicado, e um novo push na `main` atualiza o site sem nenhum passo manual | Tarefa 11, partes E.1 e E.3 |
+| O jogo abre no endereço publicado, e um novo `npx wrangler deploy` atualiza o site | Tarefa 11 |
 
 ## Riscos
 
 - **O repositório do GitHub é público.** Conferido em 22/12/2026. O primeiro push expõe a documentação, o `CLAUDE.md`, a pasta `.claude/`, as listas de palavras e o e-mail do autor nos commits. Se não for o desejado, o usuário muda para privado no GitHub antes de `/execute-phase 1`. O Workers Builds também funciona com repositório privado.
 - **O nome ainda não foi consultado no registro de marcas.** `docs/decisoes.md` pede essa consulta antes de publicar. A publicação da fase 1 foi decidida depois, sem divulgação. Se o nome mudar, é preciso trocar `src/marca.ts`, o `<title>`, o `package.json`, o `wrangler.jsonc` e o Worker no painel.
-- **O build da Cloudflare usar outro pnpm ou Node.** Plano B: definir as variáveis de build `PNPM_VERSION` e `NODE_VERSION` no painel.
-- **Nome do Worker diferente do `wrangler.jsonc`.** O painel sugere o nome do repositório, `mimicasa-game`, e o build falha. O passo D.5 manda trocar para `mimicasa`.
 - **A cópia do modelo sobrescrever algo.** O primeiro commit vem antes, e o `cp -rn` não sobrescreve. Plano B: `git restore` do arquivo.
 - **Celular em pé mostra o palco bem pequeno.** É o esperado: no celular, esta fase só prova que o endereço abre. A carta, na fase 6, é responsiva.
