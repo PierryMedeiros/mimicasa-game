@@ -35,6 +35,7 @@ scripts/                  Ferramentas de apoio, como a geração dos sons
 src/
   main.tsx                Decide entre o jogo e a carta do celular
   marca.ts                Nome do jogo em um lugar só
+  armazenamento.ts        Ler e guardar no navegador, com versão e sem quebrar
   regras/                 Motor puro: tipos, tabuleiros, ações e testes
   palavras/               Carregar, sortear e lembrar as usadas
   estado/                 Stores da partida e das configurações
@@ -45,7 +46,7 @@ src/
   estilos/                tokens.css e base.css
 ```
 
-Dependências só apontam para dentro: `telas` usa `estado`, `estado` usa `regras` e `palavras`. `regras` não importa nada do projeto.
+Dependências só apontam para dentro: `telas` usa `estado`, `estado` usa `regras` e `palavras`. `palavras` só usa os tipos de `regras`, e `regras` não importa nada do projeto. `armazenamento.ts` não depende de ninguém e serve a `palavras` e `estado`.
 
 ## Motor de regras
 
@@ -177,7 +178,7 @@ Tudo em `localStorage`, sempre com `try/catch` e com valor padrão se faltar ou 
 | `mimicasa:usadas` | Palavras que já saíram, por categoria e lista |
 | `mimicasa:times` | Últimos times e jogadores, para preencher a próxima partida |
 
-Guarde um número de versão junto. Versão diferente: descarte e comece do zero, sem quebrar a tela.
+Guarde um número de versão junto. Versão diferente: descarte e comece do zero, sem quebrar a tela. `src/armazenamento.ts` já cuida da versão e dos erros. Quem lê confere o formato dos dados.
 
 ## Escala da TV
 

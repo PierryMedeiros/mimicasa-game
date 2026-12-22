@@ -52,7 +52,7 @@ Nas tarefas 2 a 5, o teste vem primeiro e precisa falhar antes de o código ser 
   - A simulação da fase 2 continua passando com o gerador no lugar novo.
 - Commit: `feat(palavras): sorteia sem repetir`
 
-### [ ] 4. Armazenamento local
+### [x] 4. Armazenamento local
 
 - Arquivos: criar `src/armazenamento.ts` e `src/armazenamento.test.ts`; alterar `docs/arquitetura.md`
 - O que fazer: `ler(chave, versao)` e `guardar(chave, versao, dados)`, com `try/catch` em volta de tudo, inclusive do acesso a `localStorage`, que já pode falhar sozinho.
