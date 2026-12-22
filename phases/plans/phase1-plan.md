@@ -122,7 +122,7 @@ O conjunto foi ensaiado em 22/12/2026 fora do projeto, a partir do modelo do Vit
 - Como verificar: leitura, e cada comando citado existe no `package.json`.
 - Commit: `docs: adiciona o readme`
 
-### [ ] 10. Wrangler
+### [x] 10. Wrangler
 
 - Arquivos: criar `wrangler.jsonc`
 - O que fazer: o conteúdo de `docs/arquitetura.md`, seção Publicação, com `name` `mimicasa` e `compatibility_date` do dia em que o arquivo for criado. Sem `main`. Ignorar o aviso que sugere a CLI `cf`.
