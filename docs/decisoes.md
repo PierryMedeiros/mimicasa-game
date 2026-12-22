@@ -116,3 +116,17 @@ Consequência: o push na `main` não publica mais. O site também é publicado a
 | Histórico | Guarda as palavras, e não a posição delas na lista | Trocar uma palavra não estraga o resto do histórico |
 | Navegador que bloqueia o armazenamento | O histórico vale só até recarregar a página | O jogo não pode parar por isso |
 | Fases 3 e 4 | Executadas em sequência, com um só "pode executar" | Pedido do usuário. A fase 3 não tinha teste que dependesse dele |
+
+### 22/12/2026: início, nova partida e teclado
+
+**Propostas no plano da fase 4 e aprovadas pelo usuário**
+
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Campo de jogador vazio | Ignorado ao começar | Enter cria o próximo campo, e é comum sobrar um no fim |
+| Remover jogador | Backspace no campo vazio | A imagem de referência não tem botão para isso |
+| Nomes | Salvos enquanto se digita, com até 14 letras por jogador e 16 por time | Recarregar não perde o cadastro, e 4 times de 8 cabem na tela |
+| Espaço | Sempre a ação principal, mesmo com o foco em outro botão | Clicar em uma opção e apertar Espaço precisa começar a partida |
+| Partida nova | Substitui a salva sem perguntar | Com partida salva, o botão principal do Início é "Continuar partida" |
+| Confirmações | Aparecem no lugar do botão, sem `<dialog>` | O `<dialog>` sai da escala do palco e fecha com Esc |
+| Navegação | Estado do React, sem biblioteca de rotas | O endereço com `#` fica livre para a carta do celular |

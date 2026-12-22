@@ -26,6 +26,7 @@ Quem está perto do notebook aperta os botões, com mouse ou teclado.
 | Backspace | Menu da partida |
 
 - Cada botão mostra a sua tecla.
+- Espaço faz a ação principal mesmo com o foco em outro botão. Quem navega com Tab usa Enter para apertar o botão em foco.
 - Ignore teclas e cliques por 400 ms depois de cada troca de tela, para um toque duplo não pular uma etapa.
 - Em perguntas de resultado não há botão principal, e Espaço não faz nada.
 - Teclas não funcionam enquanto alguém digita um nome.
@@ -37,16 +38,19 @@ Quem está perto do notebook aperta os botões, com mouse ou teclado.
 As imagens citadas ficam em `docs/referencias/` e mostram o essencial de cada tela. "Menu" e "Desfazer" não aparecem nelas, mas fazem parte.
 
 ### 1. Início
-Logo Mimicasa sob o holofote, com as cortinas fechadas. Botões: "Jogar", "Continuar partida" (só se houver uma salva), "Como jogar" e "Configurações".
+Logo Mimicasa sob o holofote, com as cortinas fechadas. Botões: "Jogar", "Continuar partida" (só se houver uma salva), "Como jogar" e "Configurações". Com partida salva, "Continuar partida" é o botão principal. Sem ela, é "Jogar".
 
 ### 2. Nova partida
 Imagem: `07-nova-partida.png`.
 - Um cartão por time, com peão, nome e jogadores. Começa com Laranja e Azul, preenchidos com os nomes da última partida.
-- Enter em um nome cria o próximo campo.
+- Os nomes são salvos enquanto se digita.
+- Enter em um nome vai para o próximo campo ou cria um. No último campo vazio, vai para o próximo time e, depois do último time, para "Abrir as cortinas".
+- Backspace em um campo vazio remove o campo. Campo vazio que sobrar é ignorado ao começar.
+- Até 14 letras por jogador e 16 por time. A partir de 4 jogadores, os nomes ficam em duas colunas. Nome que não cabe termina em reticências.
 - "Adicionar time" até quatro. "Remover" só com mais de dois.
 - Tamanho da partida e pacote apimentado são escolhidos aqui, toda vez. Começa marcado em "Completa" e "Sem".
 - O tempo ao lado de cada tamanho segue o número de times, com a tabela da seção 11 de `regras.md`.
-- "Abrir as cortinas" começa. Com time incompleto, o botão continua ativo e mostra o que falta ao lado do time, por exemplo: "Falta 1 jogador".
+- "Abrir as cortinas" começa. Com time incompleto, o botão continua ativo e mostra o que falta ao lado do time, por exemplo: "Falta 1 jogador". Começar substitui a partida salva, sem perguntar.
 
 ### 3. Quem começa
 O tabuleiro aparece e cada time rola o dado, um depois do outro, automaticamente. O maior número ganha destaque: "Time Azul começa!".

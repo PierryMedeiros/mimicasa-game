@@ -38,7 +38,8 @@ src/
   armazenamento.ts        Ler e guardar no navegador, com versão e sem quebrar
   regras/                 Motor puro: tipos, tabuleiros, ações e testes
   palavras/               Carregar, sortear e lembrar as usadas
-  estado/                 Stores da partida e das configurações
+  estado/                 Stores da partida, das configurações e do cadastro dos times, e o baralho
+  atalhos/                Único ouvinte de teclado e bloqueio na troca de tela
   telas/                  Uma pasta por tela
   componentes/            Palco, Peao, Dado, Ampulheta, Botao...
   carta/                  Página do celular e código do QR
@@ -176,9 +177,11 @@ Tudo em `localStorage`, sempre com `try/catch` e com valor padrão se faltar ou 
 | `mimicasa:config` | Tempo, modo da palavra, volume |
 | `mimicasa:partida` | Partida em andamento, para continuar depois |
 | `mimicasa:usadas` | Palavras que já saíram, por categoria e lista |
-| `mimicasa:times` | Últimos times e jogadores, para preencher a próxima partida |
+| `mimicasa:times` | Times e jogadores do cadastro, salvos enquanto se digita |
 
 Guarde um número de versão junto. Versão diferente: descarte e comece do zero, sem quebrar a tela. `src/armazenamento.ts` já cuida da versão e dos erros. Quem lê confere o formato dos dados.
+
+A partida é conferida campo por campo em `src/estado/validarPartida.ts`. Se os tipos de `Partida` mudarem, atualize a conferência e a versão.
 
 ## Escala da TV
 

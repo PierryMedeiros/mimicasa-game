@@ -78,56 +78,56 @@ A lógica que não depende de tela começa pelo teste, nas tarefas 1 a 5.
 - Como verificar: testes das regras com tempo falso. No navegador, Espaço com o foco em outro botão aciona só o principal.
 - Commit: `feat(atalhos): centraliza o teclado com bloqueio na troca de tela`
 
-### [ ] 6. Peças comuns e peões
+### [x] 6. Peças comuns e peões
 
 - Arquivos: criar `src/componentes/` `botao/`, `etiqueta/`, `cartao/`, `campo/`, `opcoes/`, `confirmacao/` e `peao/`
 - O que fazer: botão principal, secundário e com tecla; etiqueta; cartão; campo de texto; grupo de opções; confirmação no lugar. Peão em SVG, com os quatro chapéus copiados de `telas.html` e `useId` no recorte.
 - Como verificar: página de ensaio temporária, fora do commit, com todas as peças. Comparar os quatro peões com as referências.
 - Commit: `feat(componentes): cria as peças comuns e os peões`
 
-### [ ] 7. Tela inicial e navegação
+### [x] 7. Tela inicial e navegação
 
 - Arquivos: criar `src/telas/Jogo.tsx`, `src/telas/inicio/` e `src/componentes/palco/CortinasFechadas.tsx`; alterar `src/main.tsx`; remover `src/telas/provisoria/`
 - O que fazer: logo sob o holofote com as cortinas fechadas. "Jogar", "Continuar partida", "Como jogar" e "Configurações". Com partida salva, "Continuar partida" é o principal. Sem ela, é "Jogar".
 - Como verificar: captura em 1920×1080 com e sem partida salva. Só um botão amarelo em cada caso.
 - Commit: `feat(telas): cria a tela inicial`
 
-### [ ] 8. Nova partida
+### [x] 8. Nova partida
 
 - Arquivos: criar `src/telas/nova-partida/`
 - O que fazer: a tela 2 de `docs/ux-ui.md`, com as decisões acima. Enter vai para o próximo campo e cria um se for o último. O erro aparece no rodapé do cartão do time e some quando é corrigido. "Voltar" leva ao Início.
 - Como verificar: captura ao lado de `07-nova-partida.png` com os mesmos nomes. Capturas com 2, 3 e 4 times e com 4 times de 8.
 - Commit: `feat(telas): cria a nova partida`
 
-### [ ] 9. Resumo provisório
+### [x] 9. Resumo provisório
 
 - Arquivos: criar `src/telas/resumo-provisorio/`
 - O que fazer: times, jogadores, tamanho e pacote da partida em andamento, com "Início". É a tela que a fase 5 substitui.
 - Como verificar: começar, recarregar e usar "Continuar partida" mostra a mesma partida.
 - Commit: `feat(telas): mostra o resumo da partida criada`
 
-### [ ] 10. Configurações
+### [x] 10. Configurações
 
 - Arquivos: criar `src/telas/configuracoes/`
 - O que fazer: tempo com botões de menos e mais, modo da palavra, volume e "Zerar palavras usadas" com confirmação. A tela recebe para onde voltar, porque a fase 6 a abre pelo menu.
 - Como verificar: mudar tudo, recarregar e conferir. Zerar limpa `mimicasa:usadas`, e "Não" não limpa.
 - Commit: `feat(telas): cria as configurações`
 
-### [ ] 11. Como jogar
+### [x] 11. Como jogar
 
 - Arquivos: criar `src/telas/como-jogar/` e `src/componentes/ampulheta/Ampulheta.tsx`
 - O que fazer: os seis passos com desenho e a faixa do que vale, a partir das seções 5, 6, 7 e 9 das regras. A ampulheta recebe a fração de areia, para a fase 6 reaproveitar.
 - Como verificar: captura em 1920×1080, tudo em uma tela só, sem texto cortado.
 - Commit: `feat(telas): explica como jogar`
 
-### [ ] 12. Conferência no navegador
+### [x] 12. Conferência no navegador
 
 - Arquivos: só correções do que aparecer
 - O que fazer: um roteiro com o Chromium do Playwright, fora do projeto, percorre os critérios e o teste manual da fase. Mede a fonte de todo texto visível em todas as telas, o corte de textos e a margem de 48 px. Repete o fluxo inteiro só com o teclado.
 - Como verificar: roteiro sem falhas e sem erro no console, em 1920×1080, 1366×768 e 1280×800.
 - Commit: `fix(telas): ...`, se houver correção
 
-### [ ] 13. Publicação
+### [x] 13. Publicação
 
 - Arquivos: `docs/ux-ui.md` e `docs/arquitetura.md`, com o que foi decidido aqui
 - O que fazer: lint, tipos, testes, build, push e `npx wrangler deploy`. Repetir o essencial do roteiro no endereço publicado. O encerramento da fase espera o ok do usuário.
@@ -158,3 +158,12 @@ O teste manual da fase eu faço no navegador. Celular não entra nesta fase, e a
 - **Nomes longos com 4 times cheios.** Terminam em reticências no cadastro. A fase 5 precisa diminuir a fonte do nome do mímico no painel quando ele for longo.
 - **A tela cheia ser recusada pelo navegador.** O jogo segue igual, sem erro.
 - **O formato da partida mudar nas próximas fases.** A versão guardada junto descarta a partida antiga sem quebrar a tela.
+
+## Ajustes durante a execução
+
+- "Voltar", na nova partida, é um texto sublinhado, e não um botão contornado: com a tecla em "Abrir as cortinas", os dois não cabiam ao lado do título.
+- Time sem nome mostra "Falta o nome", mais curto que o texto planejado, para caber ao lado de "Remover".
+- Enter no último campo vazio vai para o próximo time e, no último time, para "Abrir as cortinas".
+- O bloqueio de 400 ms ficou em `src/atalhos/Atalhos.tsx`, junto com o ouvinte de teclado, e não em um arquivo próprio.
+- As peças foram conferidas dentro das telas, sem página de ensaio.
+- O roteiro no navegador achou um defeito, já corrigido: o Enter que levava a "Abrir as cortinas" também apertava o botão.
