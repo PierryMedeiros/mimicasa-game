@@ -20,6 +20,8 @@ export function reduzir(partida: Partida, acao: Acao): Partida {
       return acertar(partida, acao.dado)
     case 'CONFIRMAR_TIME':
       return confirmarTime(partida, acao.time, acao.dado)
+    case 'CONFIRMAR_EMPATE':
+      return confirmarEmpate(partida, acao.times, acao.palavra)
     case 'CONFIRMAR_NINGUEM':
       return confirmarNinguem(partida)
     case 'DESISTIR':
@@ -74,6 +76,19 @@ function confirmarTime(partida: Partida, time: TimeId, dado: number): Partida {
   if (partida.fase !== 'confirmacao' || !dadoValido(dado)) return partida
   if (!disputa(partida, time)) return partida
   return vencerRodada(partida, time, dado)
+}
+
+function confirmarEmpate(partida: Partida, times: TimeId[], palavra: string): Partida {
+  const { fase, rodada } = partida
+  if (fase !== 'confirmacao' || rodada?.tipo !== 'todos' || !palavraValida(palavra)) return partida
+
+  const empatados = rodada.participantes.filter(({ time }) => times.includes(time))
+  if (empatados.length < 2 || empatados.length !== times.length) return partida
+  return {
+    ...partida,
+    fase: 'carta',
+    rodada: { ...rodada, palavra, participantes: empatados, desempate: true },
+  }
 }
 
 function confirmarNinguem(partida: Partida): Partida {

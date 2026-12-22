@@ -84,7 +84,7 @@ A vez passa para o próximo time na ordem dos turnos. **O dado de números só r
 | Empate | O jogo pede para marcar os times empatados. Nova palavra, **da mesma categoria**, só entre eles e com os mesmos mímicos |
 | Ninguém | Ninguém anda. A vez passa para o próximo time depois do time da vez |
 
-"Todos desistem" vale como "Ninguém". Os mímicos só rodam quando a rodada termina de vez, depois do desempate.
+"Todos desistem" vale como "Ninguém". Os mímicos só rodam quando a rodada termina de vez, depois do desempate. Roda o de todos os times, uma vez só, inclusive o de quem saiu no empate, porque ele atuou na primeira palavra.
 
 ## 7. Vitória
 

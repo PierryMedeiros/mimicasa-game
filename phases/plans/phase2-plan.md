@@ -81,7 +81,7 @@ Nas tarefas 2 a 10, o teste vem primeiro e precisa falhar antes de a regra ser e
 - Como verificar: os casos da fase, incluindo o time que erra em casa especial e faz outra rodada especial na próxima vez.
 - Commit: `feat(regras): resolve a rodada todos jogam`
 
-### [ ] 7. Desempate
+### [x] 7. Desempate
 
 - Arquivos: alterar `reduzir.ts` e `docs/regras.md`; criar `src/regras/reduzir.empate.test.ts`
 - O que fazer: `CONFIRMAR_EMPATE` volta para a carta com palavra nova, mesma categoria, mesmos mímicos e só os empatados. Aceita empate em cima de empate. Registrar na seção 6 das regras que quem sai no desempate também roda o mímico.
