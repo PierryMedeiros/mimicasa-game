@@ -6,7 +6,7 @@ Idioma do projeto: português do Brasil, em textos, nomes de arquivos, código e
 
 ## Status das fases
 
-Fase atual: **8**
+Fase atual: **9**
 
 | Fase | Entrega | Status |
 |---|---|---|
@@ -17,7 +17,7 @@ Fase atual: **8**
 | 5 | Tabuleiro, dados e animação dos peões | concluída em 2026-12-22 |
 | 6 | Rodada de mímica: QR code, ampulheta e botões | concluída em 2026-12-22 |
 | 7 | "Todos jogam" e vitória | concluída em 2026-12-22 |
-| 8 | Sons e acabamento visual | pendente |
+| 8 | Sons e acabamento visual | concluída em 2026-12-22 |
 | 9 | Teste na TV e ajustes | pendente |
 
 ## Quem faz o quê
