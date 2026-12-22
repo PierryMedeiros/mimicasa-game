@@ -57,7 +57,7 @@ A lógica que não depende de tela começa pelo teste, nas tarefas 1 a 5.
 - Como verificar: partidas em todas as fases, geradas com o motor, são aceitas. Estragar um campo de cada vez leva à partida nula, nunca a erro. Partida na mímica volta na carta.
 - Commit: `feat(estado): guarda e retoma a partida`
 
-### [ ] 3. Cadastro dos times
+### [x] 3. Cadastro dos times
 
 - Arquivos: criar `src/estado/cadastro.ts` e teste
 - O que fazer: adicionar e remover time, renomear, adicionar e remover jogador, com os limites do motor. Guardar em `mimicasa:times`. Tamanho e pacote ficam fora: começam sempre em "Completa" e "Sem".
