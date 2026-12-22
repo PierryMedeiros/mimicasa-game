@@ -28,3 +28,28 @@ export function pedidoDeOlhosFechados(nomeDoTime: string): string {
 export function pedidoDePalpite(nomeDoTime: string): string {
   return `${comTime(nomeDoTime)}, adivinhe!`
 }
+
+const QUANTOS = ['', '', 'os dois', 'os três', 'os quatro']
+
+export interface TextosDoAnuncio {
+  titulo: string
+  apoio: string
+}
+
+interface Anuncio {
+  mimicos: number
+  desempate: boolean
+  /** Time que vence a partida se acertar primeiro. */
+  podeVencer: string | null
+}
+
+export function textosDoAnuncio({ mimicos, desempate, podeVencer }: Anuncio): TextosDoAnuncio {
+  const palavra = desempate
+    ? `Nova palavra, só para ${QUANTOS[mimicos]}.`
+    : `A mesma palavra para ${QUANTOS[mimicos]}.`
+  const premio = podeVencer
+    ? `Se o ${comTime(podeVencer)} acertar primeiro, vence!`
+    : 'Quem acertar primeiro leva a vez.'
+  const titulo = desempate ? 'Desempate!' : podeVencer ? 'Vale a vitória!' : 'Todos jogam!'
+  return { titulo, apoio: `${palavra} ${premio}` }
+}

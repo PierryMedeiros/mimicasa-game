@@ -45,7 +45,7 @@ Este plano parte do código que a fase 6 vai deixar: as telas em `src/telas/part
 
 ## Tarefas
 
-### [ ] 1. Quem disputa e o que está em jogo
+### [x] 1. Quem disputa e o que está em jogo
 
 - Arquivos: alterar `src/regras/seletores.ts`, `src/telas/partida/textos.ts` e os testes
 - O que fazer: `valeVitoria`, o número fixo de cada time e as frases para dois, três e quatro mímicos: anúncio, carta, "olhos fechados", mímica, desempate e troca da vez.
