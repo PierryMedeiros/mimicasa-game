@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import type { Categoria } from '../regras/tipos.ts'
+import { NOMES_DAS_CATEGORIAS } from './categorias.ts'
 import { LISTAS } from './listas.ts'
 
 const CATEGORIAS = Object.keys(LISTAS) as Categoria[]
@@ -22,7 +23,7 @@ test('há uma lista para cada categoria do dado', () => {
 
 test('cada lista vem do arquivo da sua categoria', () => {
   for (const { categoria, nome, palavras } of ARQUIVOS) {
-    expect(LISTAS[categoria].nome).toBe(nome)
+    expect(NOMES_DAS_CATEGORIAS[categoria]).toBe(nome)
     expect(LISTAS[categoria].livres).toEqual(palavras)
   }
 })
