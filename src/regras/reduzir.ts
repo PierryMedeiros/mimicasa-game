@@ -106,17 +106,25 @@ function concluirMovimento(partida: Partida): Partida {
   return { ...partida, fase: 'categoria', movimento: null }
 }
 
-/** O vencedor anda e fica com a vez. O que sobra do dado depois do Fim é ignorado. */
+/** O vencedor fica com a vez. Fora do Fim, ele anda. No Fim, só vence se a vez já era dele. */
 function vencerRodada(partida: Partida, vencedor: TimeId, dado: number): Partida {
+  const encerrada = { ...encerrarRodada(partida), timeDaVez: vencedor }
+  const fim = casaFinal(partida.tamanho)
   const de = buscarTime(partida, vencedor).posicao
-  const para = Math.min(de + dado, casaFinal(partida.tamanho))
-  const encerrada = encerrarRodada(partida)
+
+  if (de === fim) {
+    return vencedor === partida.timeDaVez
+      ? { ...encerrada, fase: 'fim', vencedor }
+      : { ...encerrada, fase: 'categoria' }
+  }
+
+  // O que sobra do dado depois do Fim é ignorado.
+  const para = Math.min(de + dado, fim)
   return {
     ...encerrada,
     times: encerrada.times.map((time) =>
       time.id === vencedor ? { ...time, posicao: para } : time,
     ),
-    timeDaVez: vencedor,
     fase: 'movimento',
     movimento: { time: vencedor, dado, de, para },
   }

@@ -88,7 +88,7 @@ Nas tarefas 2 a 10, o teste vem primeiro e precisa falhar antes de a regra ser e
 - Como verificar: três times com dois empatados; quem saiu não pode ser marcado como vencedor; "Ninguém" após o empate passa a vez para depois do time da vez; os mímicos rodam uma vez só.
 - Commit: `feat(regras): resolve o desempate`
 
-### [ ] 8. Fim e vitória
+### [x] 8. Fim e vitória
 
 - Arquivos: alterar `reduzir.ts`; criar `src/regras/reduzir.vitoria.test.ts`
 - O que fazer: a seção 7 das regras. Chegar ao Fim não vence. Time no Fim que está com a vez e acerta primeiro vence. Time no Fim que acerta na rodada de outro não anda nem vence, e vai direto para a fase `categoria` com a vez.
