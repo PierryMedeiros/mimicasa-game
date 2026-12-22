@@ -57,7 +57,7 @@ Nas tarefas 2 a 10, o teste vem primeiro e precisa falhar antes de a regra ser e
 - Como verificar: um teste por erro, um com erros em dois times ao mesmo tempo e um com times de tamanhos diferentes.
 - Commit: `feat(regras): cria a partida com validação dos times`
 
-### [ ] 4. Do começo até a mímica
+### [x] 4. Do começo até a mímica
 
 - Arquivos: criar `src/regras/reduzir.ts`, `src/regras/seletores.ts`, `src/regras/apoioDeTeste.ts` e `src/regras/reduzir.comeco.test.ts`
 - O que fazer:
