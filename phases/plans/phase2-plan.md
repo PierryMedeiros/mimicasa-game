@@ -127,7 +127,7 @@ Nas tarefas 2 a 10, o teste vem primeiro e precisa falhar antes de a regra ser e
 - Como verificar: todas terminam com vencedor na casa do Fim. No ensaio, 400 mil passos parecidos levaram 0,2 segundo, então a meta é ficar abaixo de 5 segundos.
 - Commit: `test(regras): simula mil partidas inteiras`
 
-### [ ] 13. Publicação
+### [x] 13. Publicação
 
 - Arquivos: nenhum
 - O que fazer: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, push e `npx wrangler deploy`.
