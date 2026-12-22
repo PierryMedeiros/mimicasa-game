@@ -32,7 +32,7 @@ Nas tarefas 2 a 5, o teste vem primeiro e precisa falhar antes de o código ser 
 - Como verificar: `git status` limpo depois do commit.
 - Commit: `docs: planeja as fases 3 e 4`
 
-### [ ] 2. Listas e teste de conteúdo
+### [x] 2. Listas e teste de conteúdo
 
 - Arquivos: criar `src/palavras/listas.ts` e `src/palavras/listas.test.ts`
 - O que fazer: importar os seis arquivos de `conteudo/palavras/`, sem movê-los, em um registro por categoria com nome, livres e apimentadas.
