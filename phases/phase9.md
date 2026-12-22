@@ -1,41 +1,45 @@
-# Fase 9: Teste na TV e ajustes
+# Fase 9: Rodízio entre os times
 
 ## Objetivo
 
-Deixar o jogo pronto para a noite em família, testado no notebook, na TV e nos celulares de verdade.
+Trocar a regra da vez: os times se alternam sempre, acertando ou não, e vence quem chegar primeiro ao Fim. Pedido do usuário depois do primeiro teste, porque um time podia emendar acertos sem o outro jogar.
 
 ## Ler antes
 
-- `docs/ux-ui.md`
-- `docs/visao.md`, Princípios
+- `docs/regras.md`, inteiro
+- `docs/ux-ui.md`, telas 3, 4, 5, 8, 9, 10 e 12
+- `docs/decisoes.md`, "rodízio entre os times"
 
 ## Tarefas
 
-1. **Roteiro de teste** em `docs/teste-na-tv.md`, para o usuário seguir na sala e anotar.
-2. **Imagem na TV:** corte nas bordas, cores, nitidez e leitura a 3 metros. Se a TV cortar a imagem, crie um ajuste de margem nas configurações.
-3. **Som pela TV:** atraso e volume pelo HDMI.
-4. **QR code na TV:** leitura do sofá, com a luz acesa e apagada.
-5. **Partida longa:** uma partida completa sem travar, sem esquentar demais o notebook e sem a tela apagar. Se apagar, use o bloqueio de tela do navegador, onde houver.
-6. **Celulares da família:** abrir a carta em cada um.
-7. **Partida de teste com a família** e coleta do que travou, confundiu ou cansou.
-8. **Correções** do que for defeito. Ideias novas vão para "Ideias para depois".
-9. **Limpeza final:** código morto, dependências sem uso, documentos atualizados.
+1. **Regras escritas** em `docs/regras.md`, antes do código.
+2. **Motor:** vez em rodízio, começo em rodada comum e vitória ao chegar ao Fim.
+3. **Telas e textos** que falam da vez, da rodada final e da vitória.
+4. **Partida salva** com a regra antiga descartada sem quebrar.
+5. **Duração esperada** simulada de novo com o motor.
+6. **Documentos** e "Como jogar" de acordo com a regra nova.
 
 ## Fora do escopo
 
-Divulgação e funções novas.
+Mudar dados, categorias, número de casas, casas especiais, desempate ou tempo.
 
 ## Critérios de pronto
 
-- [ ] Uma partida completa jogada na TV, do início à vitória.
-- [ ] Quem nunca viu o jogo entende de quem é a vez e o que fazer, sem explicação.
-- [ ] Todo defeito encontrado foi corrigido ou registrado.
-- [ ] `pnpm typecheck`, `pnpm lint`, `pnpm test` e `pnpm build` passam.
-- [ ] Os documentos descrevem o jogo como ele ficou.
+- [ ] Depois de toda rodada, a vez vai para o próximo time da ordem, com acerto, erro, desistência ou "Todos jogam".
+- [ ] Em qualquer momento da partida, nenhum time teve mais de uma vez a mais que outro.
+- [ ] O mímico roda dentro do time, sem repetir ninguém antes de todos fazerem.
+- [ ] A primeira rodada é comum, só do time que tirou o maior dado.
+- [ ] Em "Todos jogam", quem acerta primeiro anda, e o rodízio segue igual.
+- [ ] Chegar ao Fim vence na hora, depois do passeio do peão, inclusive na rodada de outro time.
+- [ ] Desfazer funciona em todos os resultados, inclusive na vitória, e devolve a vez certa.
+- [ ] Nenhum texto do jogo ou dos documentos fala da regra antiga.
+- [ ] Uma partida salva com a regra antiga não trava nem engana: o jogo começa do zero.
 
 ## Teste manual
 
-A própria partida em família, com o roteiro de `docs/teste-na-tv.md`.
+1. Jogue uma partida rápida com dois times de duas pessoas e confira a ordem dos mímicos.
+2. Acerte várias vezes seguidas e veja a vez passar mesmo assim.
+3. Vença chegando ao Fim e desfaça.
 
 ## Registro
 

@@ -190,3 +190,19 @@ Consequências: no empate, o desempate vale as mesmas casas. Na casa de escolha,
 | Som de erro | "Não", "Ninguém" e desistências. "Desfazer" só tem o clique | Desfazer não é um resultado |
 | Menu | Abrir corta o som que estiver tocando | O jogo está parado |
 | Cursor | Some depois de 3 segundos parado, só na mímica | A seta distrai na TV |
+
+### 22/12/2026: rodízio entre os times
+
+**Decidido pelo usuário, depois do primeiro teste**
+
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Vez | Passa sempre para o próximo time, com acerto ou erro. Substitui "o mesmo time joga de novo" | Um time podia emendar acertos sem o outro jogar |
+| "Todos jogam" | Quem acerta primeiro anda, e o rodízio segue. Antes, ganhava a vez | Todos têm o mesmo número de vezes |
+| Primeira rodada | Comum, só do time que tirou o maior dado. Antes, era "Todos jogam" | Mais fácil de explicar |
+| Vitória | Quem chegar primeiro ao Fim, na hora. Substitui "só na própria vez, acertando primeiro no Fim" | Mais simples |
+| Fases | O rodízio virou a fase 9, e o teste na TV, a 10 | O teste com a família precisa ser com a regra nova |
+
+Em 20.000 partidas simuladas por combinação, com a regra antiga, algum time terminava sem nenhuma rodada só sua em até 30% das vezes, na rápida com 4 times. Com a nova, quem começa vence de 51% a 52% das vezes com 2 times, e de 26% a 27% com 4. A alternativa de completar a volta zeraria essa vantagem, mas foi recusada por ser mais longa e pedir desempate.
+
+Vale para a regra nova. O código só muda quando a fase 9 for executada.

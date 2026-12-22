@@ -1,121 +1,125 @@
-# Plano da fase 9: Teste na TV e ajustes
+# Plano da fase 9: Rodízio entre os times
 
 ## Resumo
 
-No fim, o jogo está provado na sala de verdade: TV, som, celulares e família. Esta fase é diferente das outras, porque a prova é do usuário. Ela tem três partes: eu preparo o jogo e o roteiro, a família joga, e eu corrijo o que aparecer.
+No fim, os times se alternam sempre: jogou, passou, acertando ou não. A partida começa com uma rodada comum do time que tirou o maior dado, e vence quem chegar primeiro ao Fim. Muda o motor, alguns textos e telas, e os documentos. Carta, ampulheta, dados, desempate e sons continuam como estão.
+
+## A regra nova, com um exemplo
+
+Time Laranja com Mirella e Pierry, Time Azul com Beto e Marise. O Laranja tirou o maior dado.
+
+| Rodada | Casa de quem joga | Quem faz a mímica | Resultado | O que acontece |
+|---|---|---|---|---|
+| 1 | Início, vale como comum | Mirella | Acertou | O Laranja anda. A vez passa |
+| 2 | Início, vale como comum | Beto | Errou | O Azul fica. A vez passa |
+| 3 | Comum | Pierry | Acertou | O Laranja anda. A vez passa |
+| 4 | "Todos jogam", do Azul | Marise e Mirella | O Laranja acerta primeiro | O Laranja anda. A vez passa mesmo assim |
+| 5 | Comum | Pierry | Acertou | O Laranja chega ao Fim e vence |
+
+Na rodada 4, os dois times usaram um mímico. Por isso, na 5, quem joga pelo Laranja é Pierry, e não Mirella: o rodízio dentro do time conta toda mímica feita.
 
 ## Decisões
 
-**Ordem do trabalho**
+**Do usuário**
 
-- **O roteiro tem duas etapas, em dias que podem ser diferentes.** A primeira é um ensaio de uns 15 minutos, com uma pessoa, só para TV, som e celulares. A segunda é a partida com a família. Um QR code que não lê ou um som atrasado não podem ser descobertos com a sala cheia.
-- **As pendências das fases 6 e 8 entram no ensaio:** aparelhos que leem o QR code, cronômetro contra um relógio de verdade, alarme com a sala falando e atraso do som.
-- **As anotações podem vir de qualquer jeito**, até em uma mensagem solta. O roteiro é para a sala não esquecer nada, não para virar formulário.
+- **A vez passa sempre**, com acerto, erro, desistência ou "Todos jogam".
+- **Em "Todos jogam", quem acerta primeiro anda**, e o rodízio segue a ordem.
+- **A primeira rodada é comum**, do time com o maior dado.
+- **Chegou ao Fim, venceu na hora.**
 
-**O que entra antes do teste**
+**Consequências, resolvidas aqui**
 
-- **A tela não apaga durante a partida.** A fase pede isso só se ela apagar, mas adianto: é pequeno, e o notebook pode apagar no meio de uma mímica, sem ninguém mexer nele. Usa o bloqueio de tela do navegador, conferido na documentação. Ele só existe em `https`, cai quando a aba é escondida e precisa ser pedido de novo na volta. Onde não existir, nada muda.
+- **Um time pode vencer na rodada de outro.** Se ele acerta primeiro em "Todos jogam" e o dado o leva ao Fim, a partida acaba. É o que "quem chegar" quer dizer.
+- **Continua não precisando do número exato** para chegar ao Fim.
+- **A vitória aparece depois do passeio.** Antes, o peão já estava no Fim. Agora, a sala vê o peão chegar, e só então vem a festa.
+- **"Vale a vitória!" sai do jogo.** Ninguém mais joga parado no Fim. Avisar quando o dado já alcança o Fim seria bom, mas é ideia nova: vai para "Ideias para depois".
+- **"e ganha a vez" também sai.** Ninguém ganha a vez.
+- **O anúncio passa a dizer "Quem acertar primeiro anda."**, e continua dizendo de quem é a vez.
+- **"Depois: Beto, do Time Azul" vira uma certeza.** Hoje é "se a vez passar".
+- **O Início fica sem anúncio**, porque não é mais casa especial. Vários peões juntos nele não mudam nada.
+- **A partida salva com a regra antiga é descartada**, e a versão passa para 3. Nela, pode haver um peão esperando no Fim, situação que não existe mais. Times, palavras usadas e configurações continuam guardados.
+- **A vez muda no resultado, e não no fim do passeio.** Assim, acerto e erro seguem o mesmo caminho no motor. Durante o passeio, a tela mostra quem está andando.
+- **O teste na TV espera esta fase.** O que já foi preparado nele continua valendo.
 
-**O que só entra se for preciso**
-
-- **Ajuste de margem nas configurações**, se a TV cortar a imagem. Antes, o roteiro ensina a desligar o corte na própria TV, que resolve a maioria dos casos e não encolhe o jogo. O palco inteiro já é escalado em um lugar só, então o ajuste seria pequeno.
-- **Adiantar os sons**, se o HDMI atrasar. O passo do peão é o único em que isso se nota.
-
-**Correções**
-
-- **Defeito é corrigido, e ideia vai para "Ideias para depois"**, em `docs/visao.md`. Na dúvida entre os dois, pergunto.
-- **Mudança de regra ou de visual pedida pela família** é decisão do usuário, e entra em `docs/decisoes.md`.
+**Biblioteca:** nenhuma nova, e nenhuma função nova das que já existem.
 
 ## Tarefas
 
-### Parte 1: preparar
+### [ ] 1. Regras escritas
 
-### [x] 1. Tela sempre acesa
+- Arquivos: `docs/regras.md`
+- O que fazer: reescrever as seções 2, 4, 5, 6, 7, 8 e 10 com a regra nova e o exemplo deste plano. A seção 11 fica para a tarefa 5.
+- Como verificar: reler contra as quatro decisões do usuário. Os testes da tarefa 2 saem deste texto.
+- Commit: `docs: escreve a regra do rodízio entre os times`
 
-- Arquivos: criar `src/telas/partida/telaAcesa.ts` com teste e `useTelaAcesa.ts`; alterar `src/telas/partida/TelaDaPartida.tsx`
-- O que fazer: pedir o bloqueio ao abrir a partida, pedir de novo quando a aba volta e soltar ao sair. Recusa do navegador é ignorada.
-- Como verificar: teste com um navegador falso para pedir, perder, pedir de novo, soltar e recusar. No site publicado, conferir que o bloqueio está ativo durante a partida e solto no Início.
-- Commit: `feat(telas): mantém a tela acesa durante a partida`
+### [ ] 2. Motor
 
-### [x] 2. Partida longa
+- Arquivos: `src/regras/reduzir.ts`, `src/regras/seletores.ts` e os testes de `src/regras/`
+- O que fazer: começar pelos testes. A vez passa em todo resultado. Início vira rodada comum. O passeio que termina no Fim leva à vitória. Sai `valeVitoria`.
+- Como verificar: cada regra com teste de nome próprio, e o exemplo da tabela como teste inteiro. A simulação de 1.000 partidas ganha três provas: a diferença de vezes entre os times nunca passa de uma, ninguém repete a mímica antes de o time todo fazer, e o vencedor é sempre quem acabou de chegar ao Fim. Os testes da regra antiga são trocados porque a regra mudou, e a lista deles fica anotada neste plano.
+- Commit: `feat(regras)!: alterna os times a cada rodada`
+
+### [ ] 3. Partida salva
+
+- Arquivos: `src/estado/partida.ts`, `src/estado/validarPartida.ts` e os testes
+- O que fazer: versão 3. Peão no Fim só é válido no passeio de chegada e na vitória.
+- Como verificar: partida da versão 2 é ignorada, e o Início mostra "Jogar". Recarregar em cada fase continua funcionando, inclusive no passeio que vence.
+- Commit: `feat(estado): descarta partidas com a regra antiga`
+
+### [ ] 4. Telas e textos
+
+- Arquivos: em `src/telas/partida/`, `textos.ts`, `cena.ts`, `Anuncio.tsx`, `QuemJoga.tsx`, `PeaoAndando.tsx` e `rodada/QuemAcertou.tsx`, com os testes; `src/telas/como-jogar/ComoJogar.tsx`
+- O que fazer: tirar "leva a vez", "ganha a vez" e "Vale a vitória!". A luz do painel acompanha quem anda e depois acende no próximo time. "Como jogar" explica o rodízio e a chegada: "Acertando ou não, a vez passa" e "Quem chegar primeiro ao Fim vence".
+- Como verificar: capturas das telas mudadas com 2, 3 e 4 times. Busca por textos da regra antiga em `src/` volta vazia. O passeio que vence termina na festa, com o som da vitória uma vez só.
+- Commit: `feat(telas): mostra o rodízio e a chegada ao Fim`
+
+### [ ] 5. Duração esperada
+
+- Arquivos: `src/regras/duracao.ts` com o teste, e `docs/regras.md`, seção 11
+- O que fazer: simular de novo com o motor de verdade, nas mesmas condições da tabela atual, e trocar os números.
+- Como verificar: 3.000 partidas por combinação. No ensaio, as medianas foram 66, 83 e 101 minutos na completa, 45, 57 e 69 na média, e 30, 38 e 46 na rápida, para 2, 3 e 4 times. Quase tudo cabe na tabela atual.
+- Commit: `feat(regras): atualiza a duração esperada`
+
+### [ ] 6. Documentos
+
+- Arquivos: `docs/ux-ui.md`, `docs/arquitetura.md`, `docs/animacoes-e-sons.md`, `docs/visao.md` e `docs/teste-na-tv.md`
+- O que fazer: corrigir todo trecho que fala da vez, da rodada final ou da vitória. Tirar "Limite de acertos seguidos" do que está fora do escopo, porque não faz mais sentido. O roteiro da TV ganha a conferência da ordem dos mímicos.
+- Como verificar: busca pelos termos da regra antiga em `docs/`, `README.md` e `CLAUDE.md`. Só sobram em `decisoes.md`, que é histórico.
+- Commit: `docs: atualiza os documentos para o rodízio`
+
+### [ ] 7. Conferência no navegador
 
 - Arquivos: só correções do que aparecer
-- O que fazer: uma partida completa, de 52 casas e 4 times, jogada pelo roteiro no navegador. Medir memória, quadros por segundo e elementos na página no começo e no fim.
-- Como verificar: a memória não cresce rodada após rodada, e os quadros do fim são como os do começo. O tempo de mímica é curto no roteiro, e isso fica dito.
+- O que fazer: partidas inteiras a partir da tela inicial, com 2, 3 e 4 times, anotando de quem foi cada vez e quem fez cada mímica. Inclui vitória na própria vez e na de outro time, desfazer cada resultado e a vitória, recarregar em cada fase e abrir com uma partida antiga salva. Repetir os roteiros das fases 6, 7 e 8, ajustados onde esperavam a regra antiga.
+- Como verificar: roteiros sem falha e sem erro no console, em Chromium e Firefox, em 1920×1080, 1366×768 e 1280×800.
 - Commit: `fix(...): ...`, se houver correção
 
-### [x] 3. Limpeza
+### [ ] 8. Publicação
 
-- Arquivos: `src/estilos/tokens.css` e o que mais sobrar
-- O que fazer: tirar código, estilos e dependências sem uso. O levantamento achou um tamanho de fonte sem uso e alguns tipos exportados à toa. Todas as dependências estão em uso.
-- Como verificar: o levantamento repetido volta vazio. Lint, tipos, testes e build passam.
-- Commit: `refactor: remove o que ficou sem uso`
-
-### [x] 4. Roteiro de teste
-
-- Arquivos: criar `docs/teste-na-tv.md`; alterar a tabela de documentos do `CLAUDE.md`
-- O que fazer: ensaio e partida, passo a passo, com o que deve acontecer em cada item e um lugar para anotar. Inclui como ligar a tela cheia, como espelhar no Windows, como desligar o corte de imagem nas TVs e o que fazer se o som sair pelo notebook.
-- Como verificar: cada critério e pendência tem um item no roteiro. Seguir o roteiro no navegador, do começo ao fim, para ver se os nomes dos botões batem.
-- Commit: `docs: escreve o roteiro de teste na TV`
-
-### [x] 5. Publicação para o ensaio
-
-- O que fazer: lint, tipos, testes, build, push e `npx wrangler deploy`. Conferir no ar e entregar o roteiro ao usuário.
-- Como verificar: uma partida rápida no endereço publicado, com a tela acesa.
-
-### Parte 2: testar, com o usuário
-
-### [ ] 6. Ensaio e partida em família
-
-- O que fazer: o usuário segue o roteiro e conta o que viu. Eu separo em defeito, ajuste e ideia, e mostro a lista antes de mexer.
-- Como verificar: todo item do roteiro tem resposta, mesmo que seja "não testado".
-
-### Parte 3: corrigir e fechar
-
-### [ ] 7. Correções
-
-- Arquivos: conforme a lista
-- O que fazer: um defeito por commit, com um teste ou roteiro que falhava antes. Se a TV cortar a imagem, o ajuste de margem entra aqui.
-- Como verificar: roteiros das fases 6, 7 e 8 de novo, e o usuário confirma na TV o que só aparece nela.
-- Commit: `fix(...): ...`, um por correção
-
-### [ ] 8. Documentos e publicação final
-
-- Arquivos: todos os de `docs/`, `README.md` e `CLAUDE.md`
-- O que fazer: reler cada documento contra o jogo e corrigir o que mudou. Lint, tipos, testes, build, push, deploy e conferência no ar.
-- Como verificar: nenhum documento descreve algo que o jogo não faz. O site no ar passa nos roteiros.
-- Commit: `docs: descreve o jogo como ele ficou`
+- O que fazer: lint, tipos, testes, build, push e `npx wrangler deploy`. Conferir no ar e pedir o teste do usuário.
+- Como verificar: uma partida rápida inteira no endereço publicado, com a ordem das vezes conferida.
 
 ## Critérios de pronto
 
 | Critério | Como será comprovado |
 |---|---|
-| Uma partida completa jogada na TV, do início à vitória | Relato do usuário, tarefa 6 |
-| Quem nunca viu o jogo entende de quem é a vez e o que fazer, sem explicação | O usuário observa alguém novo e anota onde a pessoa parou, tarefa 6 |
-| Todo defeito encontrado foi corrigido ou registrado | A lista da tarefa 6, item por item, na tarefa 7 |
-| Lint, tipos, testes e build passam | Tarefa 8 |
-| Os documentos descrevem o jogo como ele ficou | Releitura da tarefa 8 |
+| Depois de toda rodada, a vez vai para o próximo time da ordem | Testes da tarefa 2, um por resultado, e roteiro da tarefa 7 |
+| Nenhum time teve mais de uma vez a mais que outro | Simulação da tarefa 2, conferida a cada rodada |
+| O mímico roda sem repetir ninguém antes de todos fazerem | Simulação da tarefa 2, com times de 2 a 8 pessoas |
+| A primeira rodada é comum, do maior dado | Teste da tarefa 2 e roteiro |
+| Em "Todos jogam", quem acerta primeiro anda, e o rodízio segue | Teste da tarefa 2, com o exemplo da tabela |
+| Chegar ao Fim vence na hora, inclusive na rodada de outro | Testes da tarefa 2 e roteiro da tarefa 7 |
+| Desfazer funciona em tudo e devolve a vez certa | Testes da tarefa 2 e roteiro |
+| Nenhum texto fala da regra antiga | Buscas das tarefas 4 e 6 |
+| Partida salva antiga não trava nem engana | Teste da tarefa 3 e roteiro |
 
 ## Só o usuário pode fazer
 
-Quase toda a prova desta fase:
-
-- **Ensaio, uns 15 minutos:** imagem e cortes na TV, som pelo HDMI, QR code a 3 metros com luz acesa e apagada, e a carta em cada celular da família.
-- **Partida em família:** jogar até a vitória e anotar o que travou, confundiu ou cansou.
-- **Decidir** o que fazer com cada pedido que não for defeito.
+- Jogar uma partida rápida e dizer se o ritmo ficou bom e justo. Eu provo que a regra é cumprida, mas se é divertido é com você.
 
 ## Riscos
 
-- **A partida em família demorar para acontecer.** A fase fica aberta, sem prejuízo: o jogo já está no ar. Dá para corrigir o ensaio antes e publicar.
-- **A TV cortar a imagem e não ter como desligar.** Entra o ajuste de margem, com o jogo um pouco menor.
-- **O som atrasar pelo HDMI.** Muitas TVs têm um modo de jogo que reduz o atraso. Plano B: adiantar o passo do peão.
-- **A partida completa passar de 2 horas** e cansar. O roteiro sugere começar pela rápida. A duração da tabela foi simulada, e essa partida vai mostrar se está certa.
-- **Um celular antigo não abrir a carta.** "Olhos fechados" resolve na hora, e o modelo fica anotado para correção.
-
-## Resultado da parte 1
-
-- **Partida completa simulada:** 4 times, 65 rodadas, até a vitória, em 8 minutos de roteiro. A memória foi de 5,2 MB no começo a 6,6 MB no fim, e ficou entre 6,8 e 7,3 no meio. Sempre 62 quadros por segundo, sem erro no console. As mímicas duraram cerca de 1 segundo: aquecimento e horas de uso só aparecem na partida de verdade.
-- **Tela acesa:** a trava liga ao entrar na partida e solta ao encerrar, conferida no endereço publicado.
-- **Limpeza:** saíram um tamanho de fonte e 13 exportações sem uso. As cores dos times aparecem no levantamento, mas são usadas por nome montado no código.
-- **README:** ainda dizia que o jogo estava em construção. Foi corrigido já aqui.
-- O roteiro está em `docs/teste-na-tv.md`. As partes 2 e 3 esperam o ensaio do usuário.
+- **O jogo perder emoção sem a sequência de acertos.** As casas especiais continuam deixando um time andar na rodada do outro. Se ficar morno, dá para aumentar o número delas depois.
+- **O final ficar sem suspense, porque basta chegar.** O número do dado aparece antes da mímica, então a sala já sabe quando um acerto vence. Se fizer falta, o aviso "Vale a vitória!" volta com esse sentido.
+- **Sobrar um texto ou teste da regra antiga.** Por isso as buscas são tarefa, e não lembrança.
+- **A partida que você tem salva agora ser perdida.** É inevitável, e só ela: os nomes dos times ficam.

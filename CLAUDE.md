@@ -18,7 +18,8 @@ Fase atual: **9**
 | 6 | Rodada de mímica: QR code, ampulheta e botões | concluída em 2026-12-22 |
 | 7 | "Todos jogam" e vitória | concluída em 2026-12-22 |
 | 8 | Sons e acabamento visual | concluída em 2026-12-22 |
-| 9 | Teste na TV e ajustes | pendente |
+| 9 | Rodízio entre os times | pendente |
+| 10 | Teste na TV e ajustes | pendente |
 
 ## Quem faz o quê
 

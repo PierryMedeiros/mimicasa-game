@@ -54,5 +54,5 @@ Concluída em 22/12/2026, com o ok do usuário.
 
 **Pendências**
 
-- O usuário aprovou os sons sem comentar um por um. Alarme com a sala falando alto e atraso do som pela TV ficam para confirmar na fase 9.
+- O usuário aprovou os sons sem comentar um por um. Alarme com a sala falando alto e atraso do som pela TV ficam para confirmar na fase 10.
 - Continuam abertas as pendências da fase 6: aparelhos que leram o QR code, Safari e cronômetro contra um relógio de verdade.

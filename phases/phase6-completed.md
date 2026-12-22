@@ -65,6 +65,6 @@ Concluída em 22/12/2026, com o ok do usuário.
 
 **Pendências**
 
-- O ok do usuário não disse quais aparelhos leram o QR code. iPhone e Android, no navegador padrão, ficam para confirmar na fase 9.
+- O ok do usuário não disse quais aparelhos leram o QR code. iPhone e Android, no navegador padrão, ficam para confirmar na fase 10.
 - O WebKit não abre no WSL sem instalar bibliotecas com `sudo`. Safari não foi testado.
-- O cronômetro erra cerca de 0,01 s em 90 contra o relógio do ambiente de testes, que corre uns 10% devagar. A comparação com um relógio de verdade fica para confirmar na fase 9.
+- O cronômetro erra cerca de 0,01 s em 90 contra o relógio do ambiente de testes, que corre uns 10% devagar. A comparação com um relógio de verdade fica para confirmar na fase 10.
