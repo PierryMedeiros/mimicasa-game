@@ -109,7 +109,7 @@ Nas tarefas 2 a 10, o teste vem primeiro e precisa falhar antes de a regra ser e
 - Como verificar: próximo time em círculo; mímico certo em rodada normal e em "Todos jogam"; caminho que para no Fim.
 - Commit: `feat(regras): adiciona os seletores e a retomada da partida`
 
-### [ ] 11. Ação fora de hora e pureza
+### [x] 11. Ação fora de hora e pureza
 
 - Arquivos: criar `src/regras/reduzir.foraDeHora.test.ts` e `src/regras/pureza.test.ts`
 - O que fazer: uma tabela com todas as 7 fases e todas as 11 ações. Cada par que não está previsto nas regras precisa devolver o mesmo objeto. O teste de pureza descrito nas decisões.
