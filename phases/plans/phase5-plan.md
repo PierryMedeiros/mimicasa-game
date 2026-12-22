@@ -69,7 +69,7 @@ A lógica que não depende de tela começa pelo teste, nas tarefas 1 a 3.
 - Como verificar: faces de 1 a 6 e as seis letras com chance parecida; empate duplo e triplo; quem não empatou não rola de novo; o vencedor é sempre o maior da última rolagem; ação sobre partida antiga é ignorada.
 - Commit: `feat(estado): sorteia os dados e quem começa`
 
-### [ ] 4. Desenho do tabuleiro
+### [x] 4. Desenho do tabuleiro
 
 - Arquivos: criar `src/componentes/tabuleiro/Tabuleiro.tsx` e `src/componentes/tabuleiro/IconeTodos.tsx`; alterar `src/telas/como-jogar/desenhos.tsx`
 - O que fazer: faixa contínua com base escura e borda `--luz`, casas com `stroke-dasharray`, setas, ícones sempre em pé e as duas pontas. "Como jogar" passa a usar o mesmo ícone.
