@@ -1,4 +1,5 @@
-import { mimicosDaRodada, tipoDaRodada } from './seletores.ts'
+import { buscarTime, mimicosDaRodada, timeDepoisDaVez, tipoDaRodada } from './seletores.ts'
+import { casaFinal } from './tabuleiros.ts'
 import type { Acao, Categoria, Partida, TimeId } from './tipos.ts'
 
 /**
@@ -15,6 +16,16 @@ export function reduzir(partida: Partida, acao: Acao): Partida {
       return comecar(partida)
     case 'TEMPO_ESGOTADO':
       return esgotarTempo(partida)
+    case 'ACERTOU':
+      return acertar(partida, acao.dado)
+    case 'CONFIRMAR_TIME':
+      return confirmarTime(partida, acao.time, acao.dado)
+    case 'CONFIRMAR_NINGUEM':
+      return confirmarNinguem(partida)
+    case 'DESISTIR':
+      return desistir(partida)
+    case 'MOVIMENTO_CONCLUIDO':
+      return concluirMovimento(partida)
     default:
       return partida
   }
@@ -49,6 +60,78 @@ function comecar(partida: Partida): Partida {
 function esgotarTempo(partida: Partida): Partida {
   if (partida.fase !== 'mimica') return partida
   return { ...partida, fase: 'confirmacao' }
+}
+
+function acertar(partida: Partida, dado: number): Partida {
+  if (partida.fase !== 'mimica' || !dadoValido(dado)) return partida
+  return vencerRodada(partida, partida.timeDaVez, dado)
+}
+
+function confirmarTime(partida: Partida, time: TimeId, dado: number): Partida {
+  if (partida.fase !== 'confirmacao' || !dadoValido(dado)) return partida
+  if (!disputa(partida, time)) return partida
+  return vencerRodada(partida, time, dado)
+}
+
+function confirmarNinguem(partida: Partida): Partida {
+  if (partida.fase !== 'confirmacao') return partida
+  return perderRodada(partida)
+}
+
+function desistir(partida: Partida): Partida {
+  if (partida.fase !== 'carta' && partida.fase !== 'mimica') return partida
+  return perderRodada(partida)
+}
+
+function concluirMovimento(partida: Partida): Partida {
+  if (partida.fase !== 'movimento') return partida
+  return { ...partida, fase: 'categoria', movimento: null }
+}
+
+/** O vencedor anda e fica com a vez. O que sobra do dado depois do Fim é ignorado. */
+function vencerRodada(partida: Partida, vencedor: TimeId, dado: number): Partida {
+  const de = buscarTime(partida, vencedor).posicao
+  const para = Math.min(de + dado, casaFinal(partida.tamanho))
+  const encerrada = encerrarRodada(partida)
+  return {
+    ...encerrada,
+    times: encerrada.times.map((time) =>
+      time.id === vencedor ? { ...time, posicao: para } : time,
+    ),
+    timeDaVez: vencedor,
+    fase: 'movimento',
+    movimento: { time: vencedor, dado, de, para },
+  }
+}
+
+/** Ninguém anda, e a vez passa para depois do time da vez. */
+function perderRodada(partida: Partida): Partida {
+  return {
+    ...encerrarRodada(partida),
+    timeDaVez: timeDepoisDaVez(partida).id,
+    fase: 'categoria',
+  }
+}
+
+/** Troca o mímico do time que atuou e guarda a carta. */
+function encerrarRodada(partida: Partida): Partida {
+  return {
+    ...partida,
+    times: partida.times.map((time) =>
+      time.id === partida.timeDaVez
+        ? { ...time, proximoMimico: (time.proximoMimico + 1) % time.jogadores.length }
+        : time,
+    ),
+    rodada: null,
+  }
+}
+
+function disputa(partida: Partida, id: TimeId): boolean {
+  return mimicosDaRodada(partida).some(({ time }) => time === id)
+}
+
+function dadoValido(dado: number): boolean {
+  return Number.isInteger(dado) && dado >= 1 && dado <= 6
 }
 
 function palavraValida(palavra: string): boolean {

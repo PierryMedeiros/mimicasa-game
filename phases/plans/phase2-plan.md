@@ -67,7 +67,7 @@ Nas tarefas 2 a 10, o teste vem primeiro e precisa falhar antes de a regra ser e
 - Como verificar: Início é rodada "Todos jogam", casa comum chama só o time da vez, casa especial chama um mímico por time, e o tempo esgotado leva à pergunta.
 - Commit: `feat(regras): leva a partida do começo até a mímica`
 
-### [ ] 5. Rodada normal e movimento
+### [x] 5. Rodada normal e movimento
 
 - Arquivos: alterar `reduzir.ts`; criar `src/regras/reduzir.normal.test.ts`
 - O que fazer: "Acertou!", "Sim", "Não" e "Desistir", com troca de mímico, passagem de vez em círculo e `MOVIMENTO_CONCLUIDO`. Dado maior que o necessário para no Fim.

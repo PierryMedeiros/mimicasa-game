@@ -7,6 +7,12 @@ export function buscarTime(partida: Partida, id: TimeId): Time {
   return time
 }
 
+/** Próximo time na ordem do cadastro, em círculo. */
+export function timeDepoisDaVez(partida: Partida): Time {
+  const daVez = partida.times.findIndex((time) => time.id === partida.timeDaVez)
+  return partida.times[(daVez + 1) % partida.times.length]
+}
+
 /** Depende só da casa onde está o peão do time da vez. */
 export function tipoDaRodada(partida: Partida): TipoDeRodada {
   const { posicao } = buscarTime(partida, partida.timeDaVez)
