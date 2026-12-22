@@ -23,7 +23,8 @@ Quem está perto do notebook aperta os botões, com mouse ou teclado.
 | D | Desistir |
 | Z | Desfazer |
 | F | Tela cheia |
-| Backspace | Menu da partida |
+| Backspace | Abre e fecha o menu da partida |
+| V | Ver a palavra de novo, em "olhos fechados" |
 
 - Cada botão mostra a sua tecla.
 - Espaço faz a ação principal mesmo com o foco em outro botão. Quem navega com Tab usa Enter para apertar o botão em foco.
@@ -63,7 +64,8 @@ Imagens: `01`, `02` e `03`.
 - Em casa especial, um aviso diz "Todos jogam" ou "Escolha a categoria", e o painel explica quem faz para quem: "Marise" e, embaixo, "e Pierry fazem a mímica, cada um para o seu time". Os botões de resultado ficam sob a pergunta "Quem acertou primeiro?".
 - Embaixo: "Depois: Pedro, do Time Azul". Some na escolha da categoria, para caber a lista.
 - Nome longo diminui até 28 px e, se ainda não couber, quebra em duas linhas. Time sem "Time" no nome ganha a palavra nas frases: "Depois: Pedro, do Time Os Bons".
-- Logo depois de um resultado: "Desfazer" e "A palavra era Guarda-chuva".
+- Logo depois de um resultado, já durante o passeio do peão: "Desfazer" e "A palavra era Guarda-chuva". Depois de "Desistir", "Ver a palavra" fica no lugar dela.
+- Quando os dados param, o resultado fica 1,2 segundo no painel antes da carta.
 
 ### 5. Todos jogam
 Imagem: `06-todos-jogam.png`. Tela cheia em `--todos`, com os mímicos lado a lado. Funciona com dois, três ou quatro. Fica 3 segundos ou até Espaço. Depois segue para a categoria e a carta.
@@ -82,7 +84,7 @@ Imagem: `05-mimica.png`. Ampulheta, cronômetro, time que adivinha, mímico e ca
 - **Todos jogam:** imagem `08-quem-acertou.png`. Um cartão por time, "Empate" e "Ninguém". Empate abre a marcação dos times empatados, com no mínimo dois.
 
 ### 9. Movimento
-Volta ao tabuleiro. O painel mostra "Acertou!", o dado da rodada e "Anda 4 casas". Depois de um instante, o peão anda casa por casa e a casa de chegada pisca uma vez. Sem botão, e Espaço não faz nada. Recarregar no meio repete o passeio.
+Volta ao tabuleiro. O painel mostra "Acertou!", o dado da rodada e "Anda 4 casas". Depois de um instante, o peão anda casa por casa e a casa de chegada pisca uma vez. Só "Desfazer", e Espaço não faz nada. Recarregar no meio repete o passeio.
 
 ### 10. Vitória
 Imagem: `09-vitoria.png`. Peão gigante, confete, nome do time e dos jogadores. Botões "Jogar de novo", que leva à nova partida com os mesmos times, e "Início". "Desfazer" aparece menor.

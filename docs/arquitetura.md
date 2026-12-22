@@ -71,13 +71,15 @@ A posição do peão muda na ação do acerto. A tela anima de `movimento.de` at
 
 A tela age com `agirSobre(partida, ...acoes)`, de `src/estado/partida.ts`: se a partida já não é a que ela mostrou, nada acontece. Isso protege contra toque repetido e animação atrasada.
 
+O menu abre por cima da partida, que continua montada e `inert`. O teclado tem camadas (`CamadaDeAtalhos`): só a de cima recebe teclas. Carta, mímica e pergunta são telas cheias, em `src/telas/partida/rodada/`, e `telaDaFase` diz qual aparece.
+
 A posição das casas e o pulo do peão são funções puras em `src/componentes/tabuleiro/`, testadas sem navegador.
 
 ## Relógio
 
 - O tempo fica fora do motor, em um hook. Guarde o instante final com `performance.now()` e calcule o restante a cada quadro. Não some intervalos de `setInterval`, porque eles atrasam.
 - No zero, dispare `TEMPO_ESGOTADO` uma vez só.
-- A aba escondida não pausa o tempo. O menu da partida pausa: guarde o restante ao abrir e recalcule o instante final ao fechar.
+- A aba escondida não pausa o tempo. Sem quadros para desenhar, quem encerra é um `setTimeout`. O menu da partida pausa: guarde o restante ao abrir e recalcule o instante final ao fechar.
 
 ## Palavra secreta pelo QR code
 
@@ -85,6 +87,8 @@ A posição das casas e o pulo do peão são funções puras em `src/componentes
 2. `CODIGO` é o par categoria e palavra, em JSON e base64url com UTF-8. Não é segurança, é só para a palavra não aparecer na prévia do link na câmera.
 3. O celular abre a página, `main.tsx` vê `#/c/` e carrega apenas a carta, com `import()`, sem o peso do jogo.
 4. O que vem depois do `#` não sai do celular. Nada passa por servidor.
+
+O QR code usa o nível de correção L, com margem de 4 módulos: quase todas as palavras dão 33×33. Os nomes das categorias ficam em `src/palavras/categorias.ts`, para o celular não baixar as listas.
 
 **Endereço usado no QR code:**
 

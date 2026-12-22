@@ -99,7 +99,7 @@ A vez passa para o próximo time na ordem dos turnos. **O número do dado só va
 - Corrige um clique errado no resultado da última rodada.
 - Fica disponível desde o resultado até a próxima categoria ser definida.
 - Volta para a pergunta do resultado, com a mesma palavra, para marcar de novo. Na rodada normal é "Seu time acertou?", na especial é "Quem acertou primeiro?".
-- Se o último resultado foi "Desistir", volta para a carta, com a mesma palavra e o tempo cheio.
+- Se o último resultado foi "Desistir", volta para a carta, com a mesma palavra e o tempo cheio. Por isso, a palavra não aparece sozinha: quem escolhe "Ver a palavra" não pode mais desfazer.
 - "Empate" também pode ser desfeito, até alguém apertar "Começar" no desempate. Volta para "Quem acertou primeiro?", com a palavra de antes.
 - Só um nível. A vitória também pode ser desfeita, enquanto a tela de vitória estiver aberta.
 

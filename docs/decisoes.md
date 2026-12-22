@@ -153,3 +153,16 @@ Consequência: o push na `main` não publica mais. O site também é publicado a
 | Dado de números | Rola junto com o de letras, no começo da rodada. Antes, rolava depois do acerto | Gera expectativa: a sala já sabe quanto a rodada vale |
 
 Consequências: no empate, o desempate vale as mesmas casas. Na casa de escolha, o dado rola depois da escolha. Desfazer um resultado não muda o número. As partidas salvas com o formato anterior são descartadas.
+
+### 22/12/2026: rodada de mímica
+
+**Propostas no plano da fase 6 e aprovadas pelo usuário**
+
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Fases 6 e 7 | Executadas em sequência, com um só "pode executar" e um só teste no fim | Pedido do usuário |
+| Palavra depois de "Desistir" | Não aparece sozinha. Quem escolhe "Ver a palavra" perde o "Desfazer" | Desfazer volta para a mesma carta, e a palavra revelada estragaria a rodada |
+| QR code | Nível de correção L | Menos módulos, quadrados maiores, leitura de mais longe |
+| "Acertou!" | A partida muda na hora, e o clarão passa por cima | Recarregar nesse instante não perde o acerto |
+| Configurações no meio da rodada | Tempo e modo são os de quando ela começou | O que muda vale a partir da próxima |
+| Encerrar partida | Apaga a partida salva, com confirmação. Fechar a página a mantém | O "Início" discreto saiu, e o menu precisa dizer como continuar depois |

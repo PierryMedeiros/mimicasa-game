@@ -122,14 +122,14 @@ A lógica sem tela começa pelo teste, nas tarefas 1 a 4.
 - Como verificar: abrir em cada etapa e voltar para a mesma. O restante não muda com o menu aberto. S, N, D e Z não agem por baixo dele.
 - Commit: `feat(telas): abre o menu da partida e pausa o tempo`
 
-### [ ] 11. Conferência no navegador
+### [x] 11. Conferência no navegador
 
 - Arquivos: só correções do que aparecer
 - O que fazer: roteiro com o Chromium do Playwright, fora do projeto, para os critérios e o teste manual. Inclui procurar a palavra no texto, nos atributos, no título e no console em toda etapa antes do resultado; recarregar em cada fase; Espaço repetido; movimento reduzido; textos com 28 px ou mais e margem de 48 px. Tentar também Firefox e WebKit, que ficaram pendentes na fase 5.
 - Como verificar: roteiro sem falhas e sem erro no console, em 1920×1080, 1366×768 e 1280×800.
 - Commit: `fix(partida): ...`, se houver correção
 
-### [ ] 12. Publicação
+### [x] 12. Publicação
 
 - Arquivos: `docs/regras.md`, `docs/ux-ui.md`, `docs/arquitetura.md` e `docs/decisoes.md`, com o que foi decidido aqui
 - O que fazer: lint, tipos, testes, build, push e `npx wrangler deploy`. Repetir o essencial no endereço publicado e avisar que o QR code já pode ser testado. Seguir para a fase 7 sem esperar.
@@ -163,3 +163,11 @@ Os dois itens entram no teste único, depois da fase 7. Quem quiser pode ler o Q
 - **Faltar lugar no painel para "A palavra era..." na casa de escolha.** Os seis botões já ocupam quase tudo. Plano B: a faixa fica no lugar do aviso "Escolha a categoria", que o anúncio da fase 7 já dá.
 - **A tela que está saindo aceitar toque ou continuar contando.** O relógio para com `useIsPresent`, e toda ação passa por `agirSobre`, que ignora partida antiga.
 - **WebKit não abrir no WSL por falta de bibliotecas do sistema.** Fica registrado, e o iPhone do usuário vira a prova.
+
+## Ajustes durante a execução
+
+- As tarefas 6 a 10 foram para o mesmo commit das telas, porque a troca de telas, o menu e "Desfazer" dependem uns dos outros.
+- A pausa antes de o peão andar passou de 0,7 s para 1,3 s, para o clarão do acerto sair antes.
+- Quem continua a partida no meio de uma rodada entra direto na carta, sem as cortinas.
+- Chromium e Firefox passaram. O WebKit não abre no WSL sem instalar bibliotecas com `sudo`.
+- O relógio do WSL corre uns 10% mais devagar que a hora real. O cronômetro erra cerca de 0,01 s em 90 contra ele, mas a comparação com um relógio de verdade fica para o teste do usuário.
