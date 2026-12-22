@@ -1,0 +1,7 @@
+/* Sem `pointer-events: none`: enquanto a cortina passa, ela segura os cliques. */
+.abertura {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}

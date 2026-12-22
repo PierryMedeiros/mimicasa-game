@@ -9,6 +9,8 @@ interface Props {
   luz?: Luz
   /** Desenho atrás do conteúdo, em SVG, nas medidas do palco. */
   cenario?: ReactNode
+  /** O que passa na frente até da sanefa. */
+  frente?: ReactNode
   children: ReactNode
 }
 
@@ -24,7 +26,7 @@ function escalaDaJanela() {
 const AREA_DO_DESENHO = `0 0 ${LARGURA_DO_PALCO} ${ALTURA_DO_PALCO}`
 
 /** Cena fixa de 1920×1080, escalada para caber inteira em qualquer janela. */
-export function Palco({ luz, cenario, children }: Props) {
+export function Palco({ luz, cenario, frente, children }: Props) {
   const escala = useSyncExternalStore(ouvirJanela, escalaDaJanela)
 
   return (
@@ -47,6 +49,7 @@ export function Palco({ luz, cenario, children }: Props) {
         <svg className={estilos.desenho} viewBox={AREA_DO_DESENHO} aria-hidden="true">
           <Cortina />
         </svg>
+        {frente}
       </div>
     </div>
   )
