@@ -16,3 +16,15 @@ export function mimicaEmGrupo(outros: string[]): string {
   const acao = outros.length === 1 ? `e ${outros[0]} fazem a mímica` : `com ${emLista(outros)}`
   return `${acao}, cada um para o seu time`
 }
+
+export function pedidoDeLeitura(mimicos: string[]): string {
+  return `${emLista(mimicos)}, ${mimicos.length === 1 ? 'leia' : 'leiam'} o QR code`
+}
+
+export function pedidoDeOlhosFechados(nomeDoTime: string): string {
+  return `${comTime(nomeDoTime)}, fechem os olhos!`
+}
+
+export function pedidoDePalpite(nomeDoTime: string): string {
+  return `${comTime(nomeDoTime)}, adivinhe!`
+}

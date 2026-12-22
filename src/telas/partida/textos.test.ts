@@ -1,5 +1,13 @@
 import { expect, test } from 'vitest'
-import { comTime, emLista, mimicaEmGrupo, quantasCasas } from './textos.ts'
+import {
+  comTime,
+  emLista,
+  mimicaEmGrupo,
+  pedidoDeLeitura,
+  pedidoDeOlhosFechados,
+  pedidoDePalpite,
+  quantasCasas,
+} from './textos.ts'
 
 test.each([
   ['Time Azul', 'Time Azul'],
@@ -30,4 +38,15 @@ test.each([
   [['Pierry', 'Caio', 'Eva'], 'com Pierry, Caio e Eva, cada um para o seu time'],
 ])('com %o, a rodada especial explica quem faz para quem', (outros, texto) => {
   expect(mimicaEmGrupo(outros)).toBe(texto)
+})
+
+test('a carta chama um ou mais mímicos pelo nome', () => {
+  expect(pedidoDeLeitura(['Ana'])).toBe('Ana, leia o QR code')
+  expect(pedidoDeLeitura(['Ana', 'Pedro'])).toBe('Ana e Pedro, leiam o QR code')
+})
+
+test('os pedidos ao time ficam certos com qualquer nome', () => {
+  expect(pedidoDeOlhosFechados('Time Azul')).toBe('Time Azul, fechem os olhos!')
+  expect(pedidoDeOlhosFechados('Os Bons')).toBe('Time Os Bons, fechem os olhos!')
+  expect(pedidoDePalpite('Os Bons')).toBe('Time Os Bons, adivinhe!')
 })

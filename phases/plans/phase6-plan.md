@@ -52,28 +52,28 @@ No fim, a rodada normal é jogada de verdade: o mímico lê o QR code, vê a pal
 
 A lógica sem tela começa pelo teste, nas tarefas 1 a 4.
 
-### [ ] 1. Código e endereço da carta
+### [x] 1. Código e endereço da carta
 
 - Arquivos: criar `src/carta/codigo.ts`, `src/carta/endereco.ts`, `src/palavras/categorias.ts` e os testes; alterar `src/estado/dados.ts`
 - O que fazer: codificar e decodificar categoria e palavra em JSON e base64url com UTF-8, sem recursos que exigem `https`. Código inválido devolve nulo. Endereço com os três casos de `docs/arquitetura.md`. Nomes das categorias em um arquivo leve.
 - Como verificar: ida e volta com todas as palavras das listas, incluindo acentos, vírgulas, apóstrofo e "Escolinha do Professor Raimundo", mais um caso com aspas. Código cortado, vazio, com categoria inexistente ou sem palavra devolve nulo. Endereço publicado, `localhost` com e sem IP. Os nomes do arquivo leve são iguais aos dos JSON.
 - Commit: `feat(carta): codifica a palavra e monta o endereço do QR code`
 
-### [ ] 2. Relógio
+### [x] 2. Relógio
 
 - Arquivos: criar `src/telas/partida/relogio.ts`, `src/telas/partida/useRelogio.ts` e o teste
 - O que fazer: começar, pausar, continuar e calcular o restante a partir do instante final. Texto do cronômetro. O hook desenha a cada quadro, para quando a tela está saindo e avisa o fim uma vez só.
 - Como verificar: testes com relógio falso para pausa dupla, várias pausas, restante nunca negativo, 90 s como "1:30" e 9,2 s como "0:10". O hook passa pelo modo estrito do React sem reiniciar o tempo.
 - Commit: `feat(partida): conta o tempo da mímica`
 
-### [ ] 3. Camadas do teclado
+### [x] 3. Camadas do teclado
 
 - Arquivos: criar `src/atalhos/central.ts` com teste e `src/atalhos/CamadaDeAtalhos.tsx`; alterar `src/atalhos/Atalhos.tsx`
 - O que fazer: tirar a central de dentro do componente e dar a ela uma pilha de camadas. F continua valendo em todas.
 - Como verificar: teste em que a camada de cima esconde as teclas de baixo e, ao sair, devolve todas. Os testes atuais continuam passando.
 - Commit: `feat(atalhos): separa as teclas do menu e da partida`
 
-### [ ] 4. Textos da rodada
+### [x] 4. Textos da rodada
 
 - Arquivos: alterar `src/telas/partida/textos.ts` e o teste; criar `src/telas/partida/ultimoResultado.ts` com teste
 - O que fazer: frases da carta, de "olhos fechados" e da mímica. A partir de `anterior`, dizer se dá para desfazer, qual era a palavra e se ela pode aparecer sem estragar o "Desfazer".
