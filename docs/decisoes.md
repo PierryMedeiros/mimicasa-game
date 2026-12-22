@@ -206,3 +206,12 @@ Consequências: no empate, o desempate vale as mesmas casas. Na casa de escolha,
 Em 20.000 partidas simuladas por combinação, com a regra antiga, algum time terminava sem nenhuma rodada só sua em até 30% das vezes, na rápida com 4 times. Com a nova, quem começa vence de 51% a 52% das vezes com 2 times, e de 26% a 27% com 4. A alternativa de completar a volta zeraria essa vantagem, mas foi recusada por ser mais longa e pedir desempate.
 
 Consequências: ninguém mais joga parado no Fim, e "Vale a vitória!" saiu do jogo. As partidas salvas com a regra antiga são descartadas. A duração esperada mudou até 5 minutos.
+
+### 22/12/2026: "Quem começa?" em tela cheia
+
+**Decidido pelo usuário, no teste da fase 9**
+
+| Tema | Decisão | Motivo |
+|---|---|---|
+| "Quem começa?" | Tela própria, com dado arremessado, antes do tabuleiro. Substitui a lista no painel | Os números no painel não se explicavam, e a abertura fica mais teatral |
+| Cortinas | Fecham em "Vamos jogar" e abrem de novo no tabuleiro | Separa a disputa da partida |

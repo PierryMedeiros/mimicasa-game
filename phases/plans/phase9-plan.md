@@ -131,3 +131,7 @@ Na rodada 4, os dois times usaram um mímico. Por isso, na 5, quem joga pelo Lar
 - **Duração:** mudou até 5 minutos em relação à tabela antiga.
 - **Navegador:** partidas inteiras com 2 e 3 times no Chromium e 4 no Firefox, com a ordem das vezes conferida a cada rodada. Vitória na vez de outro time, desfazer e recarregar no passeio final, e partida antiga salva.
 - Três roteiros falharam quando rodei uns 40 navegadores ao mesmo tempo, e passaram ao repetir com menos.
+
+## Ajustes depois do teste do usuário
+
+- Os números de "Quem começa?" não se explicavam. A pedido do usuário, a disputa ganhou tela cheia, com dado arremessado, e as cortinas fecham e abrem no tabuleiro.

@@ -54,7 +54,15 @@ Imagem: `07-nova-partida.png`.
 - "Abrir as cortinas" começa. Com time incompleto, o botão continua ativo e mostra o que falta ao lado do time, por exemplo: "Falta 1 jogador". Começar substitui a partida salva, sem perguntar.
 
 ### 3. Quem começa
-O tabuleiro aparece e cada time rola o dado, um depois do outro, automaticamente. O maior número ganha destaque: "Time Azul começa!", com o botão "Vamos jogar". Espaço durante os dados mostra o resultado na hora.
+As cortinas abrem em uma tela cheia, só com os times, antes de o tabuleiro aparecer.
+
+- Um peão por time, lado a lado, sob o holofote. Embaixo do título: "O maior dado joga primeiro."
+- Os dados são jogados sozinhos, um time depois do outro. Cada um sobe da plateia em arco, girando, e cai em cima do peão.
+- **Empate no maior:** o título vira "Empate!", quem saiu fica apagado, e só os empatados jogam de novo.
+- **Resultado:** "Time Azul começa!" e "Tirou o maior dado: 4." ou "Venceu o desempate com 3.". O peão de quem venceu pula sem parar. Botão "Vamos jogar".
+- Espaço durante os dados mostra o resultado na hora.
+- "Vamos jogar" fecha as cortinas, e elas abrem de novo no tabuleiro.
+- Quem continua uma partida já começada vai direto para o tabuleiro, com as cortinas abrindo.
 
 ### 4. Tabuleiro
 Imagens: `01`, `02` e `03`.

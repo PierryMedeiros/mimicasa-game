@@ -12,7 +12,9 @@
 
 | Momento | O que acontece | Duração |
 |---|---|---|
-| Abrir as cortinas | As duas metades correm para os lados e revelam o tabuleiro | 1,2 s |
+| Abrir as cortinas | As duas metades correm para os lados e revelam "Quem começa?" ou o tabuleiro | 1,2 s |
+| Fechar as cortinas | As metades voltam e cobrem "Quem começa?" | 0,9 s |
+| Dado de "Quem começa?" | É jogado da plateia, em arco, e cai em cima do peão | 0,8 s, e 0,2 s de quique |
 | Troca da vez | O holofote apaga, o painel troca e o holofote acende no novo mímico | 0,7 s |
 | Dado de letras | Gira trocando de face e para com um quique | 1,0 s |
 | Dado de números | Igual, ao lado do de letras e ao mesmo tempo | 1,0 s |
