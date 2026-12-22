@@ -1,0 +1,28 @@
+/* A sobra é cortada aqui, e não no body, porque a carta do celular pode precisar de rolagem. */
+.sala {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--palco-900);
+}
+
+.cena {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  overflow: hidden;
+  background: var(--palco-800);
+}
+
+.desenho {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.conteudo {
+  position: absolute;
+  inset: 0;
+}

@@ -93,7 +93,7 @@ O conjunto foi ensaiado em 22/12/2026 fora do projeto, a partir do modelo do Vit
 - Como verificar: ver o teste falhar antes e passar depois. `pnpm test`, `pnpm typecheck` e `pnpm lint` passam.
 - Commit: `feat(telas): calcula a escala do palco`
 
-### [ ] 7. Palco com cortina e holofote
+### [x] 7. Palco com cortina e holofote
 
 - Arquivos: criar `Palco.tsx`, `Palco.module.css`, `Cortina.tsx` e `Holofote.tsx` em `src/componentes/palco/`
 - O que fazer:
