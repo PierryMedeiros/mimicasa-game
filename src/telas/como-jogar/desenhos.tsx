@@ -7,11 +7,16 @@ import { IconeTodos } from '../../componentes/tabuleiro/IconeTodos.tsx'
 
 const LETRA = { fontFamily: 'var(--fonte-titulo)', textAnchor: 'middle' } as const
 
-export function DesenhoDoDado() {
+export function DesenhoDosDados() {
   return (
-    <g transform="rotate(-10)">
-      <FaceDoDado face="A" tamanho={116} />
-    </g>
+    <>
+      <g transform="translate(-26 -36) rotate(-10)">
+        <FaceDoDado face="A" tamanho={92} />
+      </g>
+      <g transform="translate(28 48) rotate(8)">
+        <FaceDoDado face="4" tamanho={80} />
+      </g>
+    </>
   )
 }
 

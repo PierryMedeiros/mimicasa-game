@@ -8,7 +8,7 @@ import estilos from './Peoes.module.css'
 
 interface Props {
   partida: Partida
-  /** O dado já parou, e o peão do movimento pode ir. */
+  /** O peão do movimento já pode ir. */
   andando: boolean
   aoChegar: () => void
 }
@@ -20,7 +20,7 @@ export function Peoes({ partida, andando, aoChegar }: Props) {
   const { tamanho, times, movimento } = partida
 
   const { lugares, passeio } = useMemo(() => {
-    // O motor já guarda a casa de chegada. Até o dado parar, o peão aparece de onde vai sair.
+    // O motor já guarda a casa de chegada. Até começar a andar, o peão aparece de onde vai sair.
     const antes = lugaresDosPeoes(
       tamanho,
       times.map(({ id, posicao }) => ({

@@ -20,6 +20,7 @@ describe('ordem dos turnos (regras, seção 4)', () => {
       tipo: 'todos',
       categoria: 'A',
       palavra: 'Correr',
+      dado: 2,
       participantes: [
         { time: 'laranja', mimico: 'Ana' },
         { time: 'azul', mimico: 'Pedro' },
@@ -58,7 +59,7 @@ describe('categoria e carta (regras, seções 2 e 5)', () => {
 
   test('palavra vazia não abre a carta', () => {
     const partida = partidaCom({ laranja: 1, azul: 1 })
-    const acao: Acao = { tipo: 'DEFINIR_CATEGORIA', categoria: 'A', palavra: ' ' }
+    const acao: Acao = { tipo: 'DEFINIR_CATEGORIA', categoria: 'A', palavra: ' ', dado: 2 }
     expect(jogar(partida, acao)).toBe(partida)
   })
 })
@@ -74,4 +75,25 @@ describe('ampulheta (regras, seção 5)', () => {
     const partida = jogar(naCarta, { tipo: 'COMECAR' }, { tipo: 'TEMPO_ESGOTADO' })
     expect(partida).toEqual({ ...naCarta, fase: 'confirmacao' })
   })
+})
+
+describe('dado de números (regras, seção 5)', () => {
+  const definir = (dado: number): Acao => ({
+    tipo: 'DEFINIR_CATEGORIA',
+    categoria: 'A',
+    palavra: 'Correr',
+    dado,
+  })
+
+  test('rola junto com a categoria e fica guardado na rodada', () => {
+    expect(jogar(partidaCom({ laranja: 1, azul: 4 }), definir(5)).rodada?.dado).toBe(5)
+  })
+
+  test.each([0, 7, -1, 2.5, Number.NaN, Number.POSITIVE_INFINITY])(
+    'dado %s não existe e não muda nada',
+    (dado) => {
+      const partida = partidaCom({ laranja: 1, azul: 4 })
+      expect(jogar(partida, definir(dado))).toBe(partida)
+    },
+  )
 })

@@ -1,5 +1,12 @@
 import { describe, expect, test } from 'vitest'
-import { ateAPergunta, jogar, mimicosSeguintes, partidaCom, posicoes } from './apoioDeTeste.ts'
+import {
+  ateAPergunta,
+  jogar,
+  mimicosSeguintes,
+  partidaCom,
+  posicoes,
+  valendo,
+} from './apoioDeTeste.ts'
 import type { Acao, TimeId } from './tipos.ts'
 
 const COMECAR: Acao = { tipo: 'COMECAR' }
@@ -10,7 +17,7 @@ const empate = (times: TimeId[], palavra = 'Pular'): Acao => ({
   times,
   palavra,
 })
-const venceu = (time: TimeId, dado = 2): Acao => ({ tipo: 'CONFIRMAR_TIME', time, dado })
+const venceu = (time: TimeId): Acao => ({ tipo: 'CONFIRMAR_TIME', time })
 
 /** A vez é do Laranja, e o empate é entre os outros dois. */
 const inicio = partidaCom({ laranja: 3, azul: 4, verde: 7 })
@@ -20,12 +27,13 @@ const naPerguntaDoDesempate = jogar(noDesempate, COMECAR, TEMPO)
 const TODOS_RODARAM = { laranja: 'Marcos', azul: 'Bia', verde: 'Rui' }
 
 describe('desempate (regras, seção 6)', () => {
-  test('palavra nova, mesma categoria, mesmos mímicos e só os empatados', () => {
+  test('palavra nova, mesma categoria, mesmo dado, mesmos mímicos e só os empatados', () => {
     expect(noDesempate).toMatchObject({ fase: 'carta', timeDaVez: 'laranja' })
     expect(noDesempate.rodada).toEqual({
       tipo: 'todos',
       categoria: 'A',
       palavra: 'Pular',
+      dado: 2,
       participantes: [
         { time: 'azul', mimico: 'Pedro' },
         { time: 'verde', mimico: 'Caio' },
@@ -44,7 +52,7 @@ describe('desempate (regras, seção 6)', () => {
   })
 
   test('quem vence o desempate anda e fica com a vez', () => {
-    const partida = jogar(naPerguntaDoDesempate, venceu('verde', 3))
+    const partida = jogar(valendo(naPerguntaDoDesempate, 3), venceu('verde'))
     expect(partida).toMatchObject({ fase: 'movimento', timeDaVez: 'verde' })
     expect(posicoes(partida)).toEqual({ laranja: 3, azul: 4, verde: 10 })
   })

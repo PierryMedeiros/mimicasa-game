@@ -66,6 +66,7 @@ function rodadaValida(rodada: unknown, ids: unknown[]): boolean {
     (tipo === 'normal' || tipo === 'todos') &&
     chaveDe(CATEGORIAS, campo(rodada, 'categoria')) &&
     textoPreenchido(campo(rodada, 'palavra')) &&
+    inteiroEntre(campo(rodada, 'dado'), 1, 6) &&
     typeof campo(rodada, 'desempate') === 'boolean' &&
     Array.isArray(participantes) &&
     participantes.length > 0 &&

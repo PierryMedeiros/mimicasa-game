@@ -56,7 +56,7 @@ O baralho é de **palavras, não de frases**. Os critérios estão em `docs/pala
 ## 5. Rodada normal
 
 1. O jogo mostra o time da vez e o mímico.
-2. O dado de letras sorteia a categoria e o jogo sorteia a palavra.
+2. O dado de letras sorteia a categoria e o jogo sorteia a palavra. **O dado de números rola junto** e mostra quantas casas a rodada vale.
 3. O mímico vê a palavra em segredo. Não há tempo limite para isso.
 4. Alguém aperta "Começar" e a ampulheta vira.
 5. O time do mímico tenta adivinhar. Os outros times só assistem.
@@ -65,11 +65,11 @@ Resultado:
 
 | O que aconteceu | Efeito |
 |---|---|
-| "Acertou!" antes do tempo | O tempo para. O dado de números rola, o peão anda e **o mesmo time joga de novo**, já com outro mímico |
+| "Acertou!" antes do tempo | O tempo para. O peão anda o que o dado de números já mostrou, e **o mesmo time joga de novo**, já com outro mímico |
 | O tempo acabou | Toca o alarme e o jogo pergunta "Seu time acertou?". Sim vale como acerto. Não passa a vez |
 | "Desistir" | Vale como erro, antes ou depois de "Começar". O peão fica e a vez passa |
 
-A vez passa para o próximo time na ordem dos turnos. **O dado de números só rola depois de um acerto.** Quem recebe a vez joga da casa em que está.
+A vez passa para o próximo time na ordem dos turnos. **O número do dado só vale para quem acertar.** Se ninguém acertar, ele se perde, e a próxima rodada tem outro. Quem recebe a vez joga da casa em que está.
 
 ## 6. Rodada "Todos jogam"
 
@@ -80,8 +80,8 @@ A vez passa para o próximo time na ordem dos turnos. **O dado de números só r
 
 | Resposta | Efeito |
 |---|---|
-| Um time | Esse time rola o dado, anda e **fica com a vez**, mesmo que a casa fosse de outro time |
-| Empate | O jogo pede para marcar os times empatados. Nova palavra, **da mesma categoria**, só entre eles e com os mesmos mímicos |
+| Um time | Esse time anda o que o dado da rodada mostrou e **fica com a vez**, mesmo que a casa fosse de outro time |
+| Empate | O jogo pede para marcar os times empatados. Nova palavra, **da mesma categoria**, só entre eles, com os mesmos mímicos e valendo as mesmas casas |
 | Ninguém | Ninguém anda. A vez passa para o próximo time depois do time da vez |
 
 "Todos desistem" vale como "Ninguém". Os mímicos só rodam quando a rodada termina de vez, depois do desempate. Roda o de todos os times, uma vez só, inclusive o de quem saiu no empate, porque ele atuou na primeira palavra.
@@ -121,13 +121,14 @@ O jogo mostra estas regras em "Como jogar". Quem cobra é a sala.
 | `carta` | QR code ou "olhos fechados" | `mimica`, ou `categoria` se desistir |
 | `mimica` | Ampulheta correndo | `movimento`, `confirmacao` ou `categoria` se desistir |
 | `confirmacao` | "Seu time acertou?" ou "Quem acertou primeiro?" | `movimento`, `carta` (empate), `categoria` ou `fim` |
-| `movimento` | Dado rola e peão anda | `categoria` |
+| `movimento` | Peão anda | `categoria` |
 | `fim` | Vitória | nova partida |
 
 Detalhes que costumam gerar erro:
 
 - Na rodada especial, "Acertou!" para o tempo e vai para `confirmacao`. Na normal, vai direto para `movimento`.
-- Um time no Fim que ganha a vez vai direto para `categoria`, sem dado nem movimento.
+- Um time no Fim que ganha a vez vai direto para `categoria`, sem movimento: o número do dado se perde.
+- Na casa "Escolha a categoria", o dado de números rola logo depois da escolha.
 - Uma partida retomada no meio da mímica volta para `carta`, com a mesma palavra e o tempo cheio.
 - O histórico de palavras não volta atrás ao desfazer.
 

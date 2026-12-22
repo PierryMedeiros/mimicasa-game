@@ -75,9 +75,18 @@
   max-height: 100%;
 }
 
-/* O canto do dado sai do quadrado enquanto ele gira. */
-.giro > svg {
-  max-height: 70%;
+/* Folga para o canto de um dado girando não bater no outro. */
+.dados {
+  flex-direction: row;
+  gap: 60px;
+}
+
+.valor {
+  display: block;
+  font-family: var(--fonte-texto);
+  font-size: var(--tamanho-minimo);
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .dica {

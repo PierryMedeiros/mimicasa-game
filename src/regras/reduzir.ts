@@ -1,6 +1,6 @@
 import { buscarTime, mimicosDaRodada, timeDepoisDaVez, tipoDaRodada } from './seletores.ts'
 import { casaFinal } from './tabuleiros.ts'
-import type { Acao, Categoria, Partida, TimeId } from './tipos.ts'
+import type { Acao, Partida, TimeId } from './tipos.ts'
 
 type FaseDeVolta = 'carta' | 'confirmacao'
 
@@ -13,15 +13,15 @@ export function reduzir(partida: Partida, acao: Acao): Partida {
     case 'DEFINIR_ORDEM':
       return definirOrdem(partida, acao.primeiro)
     case 'DEFINIR_CATEGORIA':
-      return definirCategoria(partida, acao.categoria, acao.palavra)
+      return definirCategoria(partida, acao)
     case 'COMECAR':
       return comecar(partida)
     case 'TEMPO_ESGOTADO':
       return esgotarTempo(partida)
     case 'ACERTOU':
-      return acertar(partida, acao.dado)
+      return acertar(partida)
     case 'CONFIRMAR_TIME':
-      return confirmarTime(partida, acao.time, acao.dado)
+      return confirmarTime(partida, acao.time)
     case 'CONFIRMAR_EMPATE':
       return confirmarEmpate(partida, acao.times, acao.palavra)
     case 'CONFIRMAR_NINGUEM':
@@ -41,8 +41,14 @@ function definirOrdem(partida: Partida, primeiro: TimeId): Partida {
   return { ...partida, timeDaVez: primeiro, fase: 'categoria' }
 }
 
-function definirCategoria(partida: Partida, categoria: Categoria, palavra: string): Partida {
-  if (partida.fase !== 'categoria' || !palavraValida(palavra)) return partida
+type DefinirCategoria = Extract<Acao, { tipo: 'DEFINIR_CATEGORIA' }>
+
+function definirCategoria(
+  partida: Partida,
+  { categoria, palavra, dado }: DefinirCategoria,
+): Partida {
+  if (partida.fase !== 'categoria') return partida
+  if (!palavraValida(palavra) || !dadoValido(dado)) return partida
   return {
     ...partida,
     fase: 'carta',
@@ -51,6 +57,7 @@ function definirCategoria(partida: Partida, categoria: Categoria, palavra: strin
       tipo: tipoDaRodada(partida),
       categoria,
       palavra,
+      dado,
       participantes: mimicosDaRodada(partida),
       desempate: false,
     },
@@ -67,18 +74,16 @@ function esgotarTempo(partida: Partida): Partida {
   return { ...partida, fase: 'confirmacao' }
 }
 
-function acertar(partida: Partida, dado: number): Partida {
+function acertar(partida: Partida): Partida {
   if (partida.fase !== 'mimica') return partida
   // Em "Todos jogam", ainda é preciso perguntar quem acertou primeiro.
   if (partida.rodada?.tipo === 'todos') return { ...partida, fase: 'confirmacao' }
-  if (!dadoValido(dado)) return partida
-  return vencerRodada(partida, partida.timeDaVez, dado)
+  return vencerRodada(partida, partida.timeDaVez)
 }
 
-function confirmarTime(partida: Partida, time: TimeId, dado: number): Partida {
-  if (partida.fase !== 'confirmacao' || !dadoValido(dado)) return partida
-  if (!disputa(partida, time)) return partida
-  return vencerRodada(partida, time, dado)
+function confirmarTime(partida: Partida, time: TimeId): Partida {
+  if (partida.fase !== 'confirmacao' || !disputa(partida, time)) return partida
+  return vencerRodada(partida, time)
 }
 
 function confirmarEmpate(partida: Partida, times: TimeId[], palavra: string): Partida {
@@ -111,7 +116,9 @@ function concluirMovimento(partida: Partida): Partida {
 }
 
 /** O vencedor fica com a vez. Fora do Fim, ele anda. No Fim, só vence se a vez já era dele. */
-function vencerRodada(partida: Partida, vencedor: TimeId, dado: number): Partida {
+function vencerRodada(partida: Partida, vencedor: TimeId): Partida {
+  if (!partida.rodada) return partida
+  const { dado } = partida.rodada
   const encerrada = { ...encerrarRodada(partida, 'confirmacao'), timeDaVez: vencedor }
   const fim = casaFinal(partida.tamanho)
   const de = buscarTime(partida, vencedor).posicao

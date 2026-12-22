@@ -93,8 +93,7 @@ function PartidaAberta({ partida, aoSair }: Props & { partida: Partida }) {
               <PeaoAndando
                 partida={partida}
                 movimento={movimento}
-                andando={andando === movimento}
-                aoPararODado={() => setAndando(movimento)}
+                aoComecarAAndar={() => setAndando(movimento)}
               />
             )}
             {partida.vencedor && (

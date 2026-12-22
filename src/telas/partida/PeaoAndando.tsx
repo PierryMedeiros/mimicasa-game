@@ -1,3 +1,4 @@
+import { useEffect, useEffectEvent } from 'react'
 import { Dado } from '../../componentes/dado/Dado.tsx'
 import { RetratoDoPeao } from '../../componentes/peao/RetratoDoPeao.tsx'
 import { buscarTime } from '../../regras/seletores.ts'
@@ -9,15 +10,20 @@ import { quantasCasas } from './textos.ts'
 interface Props {
   partida: Partida
   movimento: Movimento
-  /** O dado já parou. */
-  andando: boolean
-  aoPararODado: () => void
+  aoComecarAAndar: () => void
 }
 
-const FACES = [1, 2, 3, 4, 5, 6]
+/** Tempo para a sala ler o painel e olhar para o tabuleiro. */
+const PAUSA_EM_MS = 700
 
-/** Fase `movimento`. Sem botão: o peão anda sozinho. */
-export function PeaoAndando({ partida, movimento, andando, aoPararODado }: Props) {
+/** Fase `movimento`. Sem botão: o peão anda sozinho o que o dado já tinha mostrado. */
+export function PeaoAndando({ partida, movimento, aoComecarAAndar }: Props) {
+  const andar = useEffectEvent(aoComecarAAndar)
+  useEffect(() => {
+    const pausa = setTimeout(() => andar(), PAUSA_EM_MS)
+    return () => clearTimeout(pausa)
+  }, [])
+
   return (
     <>
       <NomeDoTime time={buscarTime(partida, movimento.time)} />
@@ -25,10 +31,8 @@ export function PeaoAndando({ partida, movimento, andando, aoPararODado }: Props
         Acertou!
       </h1>
       <div className={estilos.destaque}>
-        <Dado faces={FACES} face={movimento.dado} tamanho={280} aoParar={aoPararODado} />
-        <p className={estilos.categoria} style={{ minHeight: 60 }}>
-          {andando && `Anda ${quantasCasas(movimento.para - movimento.de)}`}
-        </p>
+        <Dado faces={[movimento.dado]} face={movimento.dado} tamanho={220} />
+        <p className={estilos.categoria}>Anda {quantasCasas(movimento.para - movimento.de)}</p>
       </div>
       <RetratoDoPeao time={movimento.time} altura={200} />
     </>

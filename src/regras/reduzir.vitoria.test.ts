@@ -6,6 +6,7 @@ import {
   mimicosSeguintes,
   partidaCom,
   posicoes,
+  valendo,
 } from './apoioDeTeste.ts'
 import type { Acao, TimeId } from './tipos.ts'
 
@@ -13,7 +14,7 @@ const COMECAR: Acao = { tipo: 'COMECAR' }
 const TEMPO: Acao = { tipo: 'TEMPO_ESGOTADO' }
 const ANDOU: Acao = { tipo: 'MOVIMENTO_CONCLUIDO' }
 const NINGUEM: Acao = { tipo: 'CONFIRMAR_NINGUEM' }
-const venceu = (time: TimeId, dado = 2): Acao => ({ tipo: 'CONFIRMAR_TIME', time, dado })
+const venceu = (time: TimeId): Acao => ({ tipo: 'CONFIRMAR_TIME', time })
 
 const FIM = 25
 
@@ -23,7 +24,7 @@ describe('chegar ao Fim (regras, seção 7)', () => {
       partidaCom({ laranja: 24, azul: 1 }),
       CATEGORIA,
       COMECAR,
-      { tipo: 'ACERTOU', dado: 1 },
+      { tipo: 'ACERTOU' },
       ANDOU,
     )
     expect(partida).toMatchObject({ fase: 'categoria', timeDaVez: 'laranja', vencedor: null })
@@ -51,7 +52,7 @@ describe('vitória (regras, seção 7)', () => {
   })
 
   test('se outro time acerta primeiro, ele anda e leva a vez', () => {
-    const partida = jogar(naPergunta, venceu('azul', 3))
+    const partida = jogar(valendo(naPergunta, 3), venceu('azul'))
     expect(partida).toMatchObject({ fase: 'movimento', timeDaVez: 'azul', vencedor: null })
     expect(posicoes(partida)).toEqual({ laranja: FIM, azul: 7, verde: FIM })
   })
@@ -67,7 +68,7 @@ describe('vitória (regras, seção 7)', () => {
 })
 
 describe('time no Fim vence a rodada de outro time (regras, seção 7)', () => {
-  const partida = jogar(ateAPergunta(partidaCom({ laranja: 3, azul: FIM })), venceu('azul', 4))
+  const partida = jogar(ateAPergunta(partidaCom({ laranja: 3, azul: FIM })), venceu('azul'))
 
   test('não vence nem anda: vai direto para a categoria, com a vez', () => {
     expect(partida).toMatchObject({

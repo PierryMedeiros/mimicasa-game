@@ -8,9 +8,9 @@ const ANDOU: Acao = { tipo: 'MOVIMENTO_CONCLUIDO' }
 const NINGUEM: Acao = { tipo: 'CONFIRMAR_NINGUEM' }
 const DESISTIR: Acao = { tipo: 'DESISTIR' }
 const DESFAZER: Acao = { tipo: 'DESFAZER' }
-const ACERTOU: Acao = { tipo: 'ACERTOU', dado: 2 }
+const ACERTOU: Acao = { tipo: 'ACERTOU' }
 const EMPATE: Acao = { tipo: 'CONFIRMAR_EMPATE', times: ['laranja', 'azul'], palavra: 'Pular' }
-const venceu = (time: TimeId): Acao => ({ tipo: 'CONFIRMAR_TIME', time, dado: 2 })
+const venceu = (time: TimeId): Acao => ({ tipo: 'CONFIRMAR_TIME', time })
 
 const normal = partidaCom({ laranja: 1, azul: 4, verde: 7 })
 const cartaNormal = jogar(normal, CATEGORIA)

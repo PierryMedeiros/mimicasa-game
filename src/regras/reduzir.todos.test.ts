@@ -6,6 +6,7 @@ import {
   mimicosSeguintes,
   partidaCom,
   posicoes,
+  valendo,
 } from './apoioDeTeste.ts'
 import type { Acao, TimeId } from './tipos.ts'
 
@@ -13,7 +14,7 @@ const COMECAR: Acao = { tipo: 'COMECAR' }
 const ANDOU: Acao = { tipo: 'MOVIMENTO_CONCLUIDO' }
 const NINGUEM: Acao = { tipo: 'CONFIRMAR_NINGUEM' }
 const DESISTIR: Acao = { tipo: 'DESISTIR' }
-const venceu = (time: TimeId, dado: number): Acao => ({ tipo: 'CONFIRMAR_TIME', time, dado })
+const venceu = (time: TimeId): Acao => ({ tipo: 'CONFIRMAR_TIME', time })
 
 /** A vez é do Laranja, que está numa casa "Todos jogam". */
 const inicio = partidaCom({ laranja: 3, azul: 4, verde: 7 })
@@ -23,12 +24,12 @@ const naPergunta = ateAPergunta(inicio)
 const TODOS_RODARAM = { laranja: 'Marcos', azul: 'Bia', verde: 'Rui' }
 
 describe('resultado de "Todos jogam" (regras, seção 6)', () => {
-  test('"Acertou!" para o tempo e pergunta quem foi, sem usar o dado', () => {
-    expect(jogar(naMimica, { tipo: 'ACERTOU', dado: 5 })).toEqual(naPergunta)
+  test('"Acertou!" para o tempo e pergunta quem foi', () => {
+    expect(jogar(naMimica, { tipo: 'ACERTOU' })).toEqual(naPergunta)
   })
 
   test('o time da vez vence, anda e continua com a vez', () => {
-    const partida = jogar(naPergunta, venceu('laranja', 2))
+    const partida = jogar(naPergunta, venceu('laranja'))
     expect(partida).toMatchObject({
       fase: 'movimento',
       timeDaVez: 'laranja',
@@ -37,7 +38,7 @@ describe('resultado de "Todos jogam" (regras, seção 6)', () => {
   })
 
   test('quem vence fica com a vez, mesmo sem ser o dono da casa', () => {
-    const partida = jogar(naPergunta, venceu('verde', 3), ANDOU)
+    const partida = jogar(valendo(naPergunta, 3), venceu('verde'), ANDOU)
     expect(partida).toMatchObject({ fase: 'categoria', timeDaVez: 'verde' })
     expect(posicoes(partida)).toEqual({ laranja: 3, azul: 4, verde: 10 })
   })
@@ -60,7 +61,7 @@ describe('resultado de "Todos jogam" (regras, seção 6)', () => {
 
 describe('mímicos em "Todos jogam" (regras, seções 1 e 6)', () => {
   test.each([
-    { nome: 'um time vence', acao: venceu('azul', 1) },
+    { nome: 'um time vence', acao: venceu('azul') },
     { nome: 'ninguém acerta', acao: NINGUEM },
   ])('quando $nome, o mímico de todos os times roda', ({ acao }) => {
     expect(mimicosSeguintes(jogar(naPergunta, acao))).toEqual(TODOS_RODARAM)

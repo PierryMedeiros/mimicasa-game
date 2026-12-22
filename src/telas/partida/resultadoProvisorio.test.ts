@@ -13,14 +13,14 @@ describe.each([
   test('acerto na casa comum anda com o time da vez', () => {
     const partida = preparar(NORMAL)
     expect(partida.fase).toBe(fase)
-    const depois = jogar(partida, ...acoesDeAcerto(partida, 'laranja', 3))
-    expect(depois.movimento).toEqual({ time: 'laranja', dado: 3, de: 1, para: 4 })
+    const depois = jogar(partida, ...acoesDeAcerto(partida, 'laranja'))
+    expect(depois.movimento).toEqual({ time: 'laranja', dado: 2, de: 1, para: 3 })
   })
 
   test('acerto em "Todos jogam" anda com quem acertou', () => {
     const partida = preparar(ESPECIAL)
-    const depois = jogar(partida, ...acoesDeAcerto(partida, 'azul', 3))
-    expect(depois.movimento).toEqual({ time: 'azul', dado: 3, de: 4, para: 7 })
+    const depois = jogar(partida, ...acoesDeAcerto(partida, 'azul'))
+    expect(depois.movimento).toEqual({ time: 'azul', dado: 2, de: 4, para: 6 })
   })
 
   test('erro passa a vez', () => {

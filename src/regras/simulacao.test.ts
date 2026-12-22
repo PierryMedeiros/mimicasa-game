@@ -46,12 +46,17 @@ function proximaAcao(partida: Partida, sorteio: Sorteio): Acao {
     case 'ordem':
       return { tipo: 'DEFINIR_ORDEM', primeiro: sorteio.um(partida.times).id }
     case 'categoria':
-      return { tipo: 'DEFINIR_CATEGORIA', categoria: sorteio.um(CATEGORIAS), palavra: 'Palavra' }
+      return {
+        tipo: 'DEFINIR_CATEGORIA',
+        categoria: sorteio.um(CATEGORIAS),
+        palavra: 'Palavra',
+        dado,
+      }
     case 'carta':
       return sorteio.chance(0.03) ? { tipo: 'DESISTIR' } : { tipo: 'COMECAR' }
     case 'mimica':
       if (sorteio.chance(0.03)) return { tipo: 'DESISTIR' }
-      return sorteio.chance(0.55) ? { tipo: 'ACERTOU', dado } : { tipo: 'TEMPO_ESGOTADO' }
+      return sorteio.chance(0.55) ? { tipo: 'ACERTOU' } : { tipo: 'TEMPO_ESGOTADO' }
     case 'confirmacao': {
       const times = mimicosDaRodada(partida).map(({ time }) => time)
       if (sorteio.chance(0.3)) return { tipo: 'CONFIRMAR_NINGUEM' }
@@ -60,7 +65,7 @@ function proximaAcao(partida: Partida, sorteio: Sorteio): Acao {
         const empatados = times.filter((time) => time !== fora)
         return { tipo: 'CONFIRMAR_EMPATE', times: empatados, palavra: 'Outra' }
       }
-      return { tipo: 'CONFIRMAR_TIME', time: sorteio.um(times), dado }
+      return { tipo: 'CONFIRMAR_TIME', time: sorteio.um(times) }
     }
     default:
       return { tipo: 'MOVIMENTO_CONCLUIDO' }

@@ -6,6 +6,7 @@ import {
   mimicosSeguintes,
   partidaCom,
   posicoes,
+  valendo,
 } from './apoioDeTeste.ts'
 import type { Acao } from './tipos.ts'
 
@@ -13,8 +14,8 @@ const COMECAR: Acao = { tipo: 'COMECAR' }
 const ANDOU: Acao = { tipo: 'MOVIMENTO_CONCLUIDO' }
 const NAO: Acao = { tipo: 'CONFIRMAR_NINGUEM' }
 const DESISTIR: Acao = { tipo: 'DESISTIR' }
-const acertou = (dado: number): Acao => ({ tipo: 'ACERTOU', dado })
-const sim = (dado: number): Acao => ({ tipo: 'CONFIRMAR_TIME', time: 'laranja', dado })
+const ACERTOU: Acao = { tipo: 'ACERTOU' }
+const SIM: Acao = { tipo: 'CONFIRMAR_TIME', time: 'laranja' }
 
 const inicio = partidaCom({ laranja: 1, azul: 4, verde: 7 })
 const naCarta = jogar(inicio, CATEGORIA)
@@ -23,7 +24,7 @@ const naPergunta = ateAPergunta(inicio)
 
 describe('acerto na rodada normal (regras, seção 5)', () => {
   test('"Acertou!" vai direto para o movimento, sem pergunta', () => {
-    const partida = jogar(naMimica, acertou(4))
+    const partida = jogar(valendo(naMimica, 4), ACERTOU)
     expect(partida).toMatchObject({
       fase: 'movimento',
       rodada: null,
@@ -33,19 +34,19 @@ describe('acerto na rodada normal (regras, seção 5)', () => {
   })
 
   test('quem acerta joga de novo, já com outro mímico', () => {
-    const partida = jogar(naMimica, acertou(1), ANDOU)
+    const partida = jogar(naMimica, ACERTOU, ANDOU)
     expect(partida).toMatchObject({ fase: 'categoria', timeDaVez: 'laranja', movimento: null })
     expect(mimicosSeguintes(partida)).toEqual({ laranja: 'Marcos', azul: 'Pedro', verde: 'Caio' })
   })
 
   test('"Sim" depois do tempo vale como acerto', () => {
-    const partida = jogar(naPergunta, sim(4))
-    const direto = jogar(naMimica, acertou(4))
+    const partida = jogar(naPergunta, SIM)
+    const direto = jogar(naMimica, ACERTOU)
     expect({ ...partida, anterior: null }).toEqual({ ...direto, anterior: null })
   })
 
   test('"Sim" só vale para o time da vez', () => {
-    expect(jogar(naPergunta, { tipo: 'CONFIRMAR_TIME', time: 'azul', dado: 2 })).toBe(naPergunta)
+    expect(jogar(naPergunta, { tipo: 'CONFIRMAR_TIME', time: 'azul' })).toBe(naPergunta)
   })
 
   test('não existe empate na rodada normal', () => {
@@ -56,14 +57,6 @@ describe('acerto na rodada normal (regras, seção 5)', () => {
     }
     expect(jogar(naPergunta, empate)).toBe(naPergunta)
   })
-
-  test.each([0, 7, -1, 2.5, Number.NaN, Number.POSITIVE_INFINITY])(
-    'dado %s não existe e não muda nada',
-    (dado) => {
-      expect(jogar(naMimica, acertou(dado))).toBe(naMimica)
-      expect(jogar(naPergunta, sim(dado))).toBe(naPergunta)
-    },
-  )
 })
 
 describe('erro na rodada normal (regras, seção 5)', () => {
@@ -119,7 +112,10 @@ describe('rodízio de mímicos (regras, seção 1)', () => {
 
 describe('chegada ao Fim (regras, seção 7)', () => {
   test('dado maior que o necessário para no Fim', () => {
-    const partida = jogar(partidaCom({ laranja: 24, azul: 1 }), CATEGORIA, COMECAR, acertou(6))
+    const partida = jogar(
+      valendo(jogar(partidaCom({ laranja: 24, azul: 1 }), CATEGORIA, COMECAR), 6),
+      ACERTOU,
+    )
     expect(partida.movimento).toEqual({ time: 'laranja', dado: 6, de: 24, para: 25 })
     expect(posicoes(partida)).toEqual({ laranja: 25, azul: 1 })
   })

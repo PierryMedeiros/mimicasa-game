@@ -8,16 +8,16 @@ import {
   DesenhoDaCarta,
   DesenhoDaMimica,
   DesenhoDasCasas,
-  DesenhoDoDado,
+  DesenhoDosDados,
   DesenhoDoFim,
   DesenhoDoPasso,
 } from './desenhos.tsx'
 
 const PASSOS = [
   {
-    Desenho: DesenhoDoDado,
+    Desenho: DesenhoDosDados,
     titulo: 'Sorteie',
-    texto: 'O dado de letras escolhe a categoria da palavra.',
+    texto: 'Um dado escolhe a categoria, e o outro, quantas casas vale.',
   },
   {
     Desenho: DesenhoDaCarta,
@@ -32,7 +32,7 @@ const PASSOS = [
   {
     Desenho: DesenhoDoPasso,
     titulo: 'Acertou? Ande',
-    texto: 'O peão avança e o time joga de novo. Se errar, passa a vez.',
+    texto: 'O peão anda o que o dado vale e o time joga de novo. Errou, passa a vez.',
   },
   {
     Desenho: DesenhoDasCasas,

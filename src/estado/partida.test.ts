@@ -42,12 +42,11 @@ const SITUACOES: Record<string, Partida> = {
     times: ['laranja', 'verde'],
     palavra: 'Pular',
   }),
-  movimento: jogar(ateAPergunta(NORMAL), { tipo: 'CONFIRMAR_TIME', time: 'laranja', dado: 3 }),
+  movimento: jogar(ateAPergunta(NORMAL), { tipo: 'CONFIRMAR_TIME', time: 'laranja' }),
   'categoria com desfazer': jogar(ateAPergunta(NORMAL), { tipo: 'CONFIRMAR_NINGUEM' }),
   fim: jogar(ateAPergunta(partidaCom({ laranja: FIM, azul: 2 })), {
     tipo: 'CONFIRMAR_TIME',
     time: 'laranja',
-    dado: 1,
   }),
 }
 
@@ -81,13 +80,13 @@ describe('a partida na store', () => {
   })
 
   test('quem parou na mímica volta para a carta', async () => {
-    itens.set(CHAVE, JSON.stringify({ versao: 1, dados: SITUACOES.mimica }))
+    itens.set(CHAVE, JSON.stringify({ versao: 2, dados: SITUACOES.mimica }))
     const { usePartida } = await abrirPagina()
     expect(usePartida.getState().partida).toEqual({ ...SITUACOES.mimica, fase: 'carta' })
   })
 
   test('partida vencida não conta como em andamento', async () => {
-    itens.set(CHAVE, JSON.stringify({ versao: 1, dados: SITUACOES.fim }))
+    itens.set(CHAVE, JSON.stringify({ versao: 2, dados: SITUACOES.fim }))
     const { usePartida, temPartidaEmAndamento } = await abrirPagina()
     expect(usePartida.getState().partida?.vencedor).toBe('laranja')
     expect(temPartidaEmAndamento(usePartida.getState())).toBe(false)
@@ -127,7 +126,13 @@ describe('a partida na store', () => {
     expect(usePartida.getState().partida).toBe(atual)
   })
 
-  test.each(['{quebrado', '{"versao":1,"dados":{}}', '{"versao":9,"dados":null}'])(
+  test('partida da versão anterior, sem o dado da rodada, é descartada', async () => {
+    itens.set(CHAVE, JSON.stringify({ versao: 1, dados: SITUACOES.carta }))
+    const { usePartida } = await abrirPagina()
+    expect(usePartida.getState().partida).toBeNull()
+  })
+
+  test.each(['{quebrado', '{"versao":2,"dados":{}}', '{"versao":9,"dados":null}'])(
     'dado estragado abre o jogo sem partida: %s',
     async (conteudo) => {
       itens.set(CHAVE, conteudo)

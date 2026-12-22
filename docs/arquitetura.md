@@ -61,7 +61,7 @@ Os tipos ficam em `src/regras/tipos.ts`. O que não é óbvio neles:
 
 - `rodada` só existe depois que a categoria e a palavra são definidas. Antes disso ela é `null`, e os seletores de `src/regras/seletores.ts` dizem quem vai jogar.
 - Na rodada normal, "Seu time acertou?" usa `CONFIRMAR_TIME`, com o time da vez, para "Sim" e `CONFIRMAR_NINGUEM` para "Não".
-- Em "Todos jogam", o dado que vem em `ACERTOU` é ignorado. Vale o de `CONFIRMAR_TIME`.
+- O dado de números vem em `DEFINIR_CATEGORIA` e fica em `rodada.dado`. `ACERTOU` e `CONFIRMAR_TIME` só dizem quem acertou. No empate, o dado continua o mesmo.
 - Na fase `ordem`, `timeDaVez` ainda não vale.
 - Ação com valor impossível, como dado fora de 1 a 6 ou palavra vazia, também devolve a mesma partida.
 

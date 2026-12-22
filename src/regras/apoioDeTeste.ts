@@ -43,7 +43,18 @@ export function jogar(partida: Partida, ...acoes: Acao[]): Partida {
   return acoes.reduce((atual, acao) => congelar(reduzir(atual, congelar(acao))), congelar(partida))
 }
 
-export const CATEGORIA: Acao = { tipo: 'DEFINIR_CATEGORIA', categoria: 'A', palavra: 'Correr' }
+export const CATEGORIA: Acao = {
+  tipo: 'DEFINIR_CATEGORIA',
+  categoria: 'A',
+  palavra: 'Correr',
+  dado: 2,
+}
+
+/** A mesma situação, com outro número no dado da rodada. */
+export function valendo(partida: Partida, dado: number): Partida {
+  if (!partida.rodada) throw new Error('O dado só existe durante a rodada')
+  return congelar({ ...partida, rodada: { ...partida.rodada, dado } })
+}
 
 /** Joga a rodada até a pergunta do resultado, com o tempo esgotado. */
 export function ateAPergunta(partida: Partida): Partida {

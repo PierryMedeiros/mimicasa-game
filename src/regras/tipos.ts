@@ -20,11 +20,13 @@ export interface Participante {
   mimico: string
 }
 
-/** Nasce quando a categoria e a palavra são definidas. */
+/** Nasce quando a categoria, a palavra e o dado são definidos. */
 export interface Rodada {
   tipo: TipoDeRodada
   categoria: Categoria
   palavra: string
+  /** Quantas casas anda quem acertar. */
+  dado: number
   /** Quem ainda disputa a rodada. No desempate, só os times empatados. */
   participantes: Participante[]
   desempate: boolean
@@ -54,13 +56,12 @@ export interface Partida {
 
 export type Acao =
   | { tipo: 'DEFINIR_ORDEM'; primeiro: TimeId }
-  | { tipo: 'DEFINIR_CATEGORIA'; categoria: Categoria; palavra: string }
+  | { tipo: 'DEFINIR_CATEGORIA'; categoria: Categoria; palavra: string; dado: number }
   | { tipo: 'COMECAR' }
-  /** Em "Todos jogam", o dado é ignorado: ainda não se sabe quem acertou. */
-  | { tipo: 'ACERTOU'; dado: number }
+  | { tipo: 'ACERTOU' }
   | { tipo: 'TEMPO_ESGOTADO' }
   /** Na rodada normal, é o "Sim" de "Seu time acertou?". */
-  | { tipo: 'CONFIRMAR_TIME'; time: TimeId; dado: number }
+  | { tipo: 'CONFIRMAR_TIME'; time: TimeId }
   | { tipo: 'CONFIRMAR_EMPATE'; times: TimeId[]; palavra: string }
   /** Na rodada normal, é o "Não" de "Seu time acertou?". */
   | { tipo: 'CONFIRMAR_NINGUEM' }

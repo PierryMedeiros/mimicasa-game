@@ -8,11 +8,11 @@ const DESISTIR: Acao = { tipo: 'DESISTIR' }
 /** Todas são válidas na sua fase. Só o momento decide se valem. */
 const ACOES: Record<Acao['tipo'], Acao> = {
   DEFINIR_ORDEM: { tipo: 'DEFINIR_ORDEM', primeiro: 'azul' },
-  DEFINIR_CATEGORIA: { tipo: 'DEFINIR_CATEGORIA', categoria: 'O', palavra: 'Cadeira' },
+  DEFINIR_CATEGORIA: { tipo: 'DEFINIR_CATEGORIA', categoria: 'O', palavra: 'Cadeira', dado: 3 },
   COMECAR,
-  ACERTOU: { tipo: 'ACERTOU', dado: 3 },
+  ACERTOU: { tipo: 'ACERTOU' },
   TEMPO_ESGOTADO: { tipo: 'TEMPO_ESGOTADO' },
-  CONFIRMAR_TIME: { tipo: 'CONFIRMAR_TIME', time: 'laranja', dado: 3 },
+  CONFIRMAR_TIME: { tipo: 'CONFIRMAR_TIME', time: 'laranja' },
   CONFIRMAR_EMPATE: { tipo: 'CONFIRMAR_EMPATE', times: ['laranja', 'azul'], palavra: 'Pular' },
   CONFIRMAR_NINGUEM: { tipo: 'CONFIRMAR_NINGUEM' },
   DESISTIR,
