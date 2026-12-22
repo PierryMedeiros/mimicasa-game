@@ -116,7 +116,7 @@ Nas tarefas 2 a 10, o teste vem primeiro e precisa falhar antes de a regra ser e
 - Como verificar: os testes passam. Quebrar a pureza de propósito, ver o teste falhar e desfazer.
 - Commit: `test(regras): garante pureza e ação fora de hora sem efeito`
 
-### [ ] 12. Simulação de 1.000 partidas
+### [x] 12. Simulação de 1.000 partidas
 
 - Arquivos: criar `src/regras/simulacao.test.ts`
 - O que fazer:
