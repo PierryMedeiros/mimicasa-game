@@ -24,4 +24,9 @@ async function abrir() {
   )
 }
 
-void abrir()
+/** Acontece por alguns segundos depois de uma publicação, ou se a rede cair. */
+function avisarQueNaoAbriu() {
+  raiz.render(<p style={{ padding: 32, fontSize: 28 }}>A página não abriu. Recarregue.</p>)
+}
+
+abrir().catch(avisarQueNaoAbriu)
