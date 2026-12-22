@@ -1,0 +1,53 @@
+/* Uma ou duas linhas, sem empurrar os times. */
+.titulo {
+  display: flex;
+  align-items: center;
+  height: 130px;
+}
+
+.lista {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 116px;
+  padding: 0 16px 0 4px;
+  border-radius: 22px;
+  background: var(--palco-900);
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.fora {
+  opacity: 0.4;
+}
+
+.nome {
+  flex: 1;
+  text-align: left;
+}
+
+.vago {
+  width: 88px;
+  height: 88px;
+  border: 4px dashed var(--palco-500);
+  border-radius: 20px;
+}
+
+.pular {
+  display: flex;
+  align-items: center;
+  height: 153px;
+  font-size: var(--tamanho-minimo);
+}

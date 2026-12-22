@@ -90,35 +90,35 @@ A lógica que não depende de tela começa pelo teste, nas tarefas 1 a 3.
 - Como verificar: para sempre na face pedida, avisa uma vez só, inclusive no modo estrito do React, e não avisa se sair da tela antes.
 - Commit: `feat(tabuleiro): rola os dados de letras e de números`
 
-### [ ] 7. Tela da partida e painel da vez
+### [x] 7. Tela da partida e painel da vez
 
 - Arquivos: criar `src/telas/partida/` com a tela, o painel e `textos.ts` com teste, e `src/componentes/texto-ajustado/`; alterar `src/telas/Jogo.tsx`, `src/componentes/botao/Botao.tsx` e `src/atalhos/`; remover `src/telas/resumo-provisorio/`
 - O que fazer: tabuleiro à esquerda e, sob o holofote, time, mímico, peão grande, botão e "Depois: ...". Bloqueio de 400 ms a cada etapa. "Início" discreto no canto.
 - Como verificar: capturas ao lado das imagens 01, 02 e 03 com as mesmas posições. Nome de 14 letras cabe. Testes dos textos com "Time Azul" e "Os Bons".
 - Commit: `feat(telas): mostra o tabuleiro e o painel da vez`
 
-### [ ] 8. Sorteio e escolha da categoria
+### [x] 8. Sorteio e escolha da categoria
 
 - Arquivos: criar os componentes em `src/telas/partida/`
 - O que fazer: "Sortear categoria" rola o dado de letras, e a categoria aparece por extenso. Em "Escolha a categoria", seis botões com letra e nome, com as teclas P, O, A, D, L e M. A palavra vem do baralho.
 - Como verificar: no navegador, casa comum, "Todos jogam", "Escolha a categoria", Início e Fim. A palavra não está em nenhum texto da página, no título nem no console.
 - Commit: `feat(telas): sorteia e escolhe a categoria`
 
-### [ ] 9. Rodada provisória e movimento
+### [x] 9. Rodada provisória e movimento
 
 - Arquivos: criar `src/telas/partida/RodadaProvisoria.tsx`, `src/telas/partida/VitoriaProvisoria.tsx` e a sequência de ações, com teste
 - O que fazer: os botões provisórios, o dado de números grande no painel, o passeio do peão e a volta para a próxima vez. No fim, o aviso de vitória.
 - Como verificar: teste da sequência de ações a partir de `carta`, `mimica` e `confirmacao`. No navegador, uma partida rápida inteira até a vitória.
 - Commit: `feat(telas): joga a rodada com botões provisórios`
 
-### [ ] 10. Quem começa
+### [x] 10. Quem começa
 
 - Arquivos: criar `src/telas/partida/QuemComeca.tsx`
 - O que fazer: uma linha por time, com peão, nome e dado. Os empatados rolam de novo, e os outros ficam apagados. O vencedor ganha destaque e o botão "Vamos jogar".
 - Como verificar: capturas com 2 e 4 times, com empate forçado. Espaço durante os dados mostra o resultado e não começa a partida.
 - Commit: `feat(telas): decide quem começa nos dados`
 
-### [ ] 11. Cortinas e troca da vez
+### [x] 11. Cortinas e troca da vez
 
 - Arquivos: alterar `src/componentes/palco/CortinasFechadas.tsx` e `src/componentes/palco/Holofote.tsx`; criar `src/componentes/palco/AberturaDasCortinas.tsx`
 - O que fazer: as duas metades correm para os lados em 1,2 s, e os dados de "Quem começa?" só rolam depois. Na troca de mímico, o holofote apaga, o painel troca e o holofote acende, em 0,7 s.

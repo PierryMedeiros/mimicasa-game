@@ -1,3 +1,4 @@
+import { LISTAS } from '../palavras/listas.ts'
 import type { Categoria } from '../regras/tipos.ts'
 
 /** Na ordem das faces do dado, que é também a dos botões de escolha. */
@@ -10,4 +11,9 @@ export function rolarNumero(aleatorio: () => number): number {
 
 export function rolarLetra(aleatorio: () => number): Categoria {
   return LETRAS[Math.floor(aleatorio() * LETRAS.length)]
+}
+
+/** Por extenso, como aparece na tela. */
+export function nomeDaCategoria(categoria: Categoria): string {
+  return LISTAS[categoria].nome
 }

@@ -1,0 +1,119 @@
+/* Medidas de docs/referencias/telas.html. */
+.painel {
+  position: absolute;
+  top: 154px;
+  left: 1380px;
+  width: 480px;
+  height: 866px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.time {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 45px;
+  font-weight: 600;
+}
+
+.cor {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.mimico {
+  display: flex;
+  align-items: center;
+  height: 110px;
+  margin: 22px 0 10px;
+  font-size: var(--tamanho-mimico-grande);
+}
+
+.apoio {
+  color: var(--texto-suave);
+  font-size: 38px;
+  line-height: 1.25;
+}
+
+.companhia {
+  font-size: 30px;
+}
+
+.aviso {
+  margin-top: 14px;
+  padding: 8px 24px;
+  border-radius: 999px;
+  color: var(--palco-900);
+  font-size: var(--tamanho-destaque);
+  font-weight: 600;
+}
+
+/* Ocupa o que sobrar, para o botão ficar sempre na mesma altura. */
+.destaque {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+/* Com muitos nomes no topo, o desenho encolhe em vez de invadir o botão. */
+.destaque > svg {
+  max-height: 100%;
+}
+
+/* O canto do dado sai do quadrado enquanto ele gira. */
+.giro > svg {
+  max-height: 70%;
+}
+
+.dica {
+  height: 35px;
+  margin-top: 22px;
+  color: var(--texto-suave);
+  font-size: var(--tamanho-minimo);
+}
+
+.depois {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 88px;
+  margin-top: 24px;
+  color: var(--texto-suave);
+  font-size: var(--tamanho-minimo);
+  line-height: 1.25;
+}
+
+.titulo {
+  font-size: 56px;
+}
+
+.categoria {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 44px;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.sair {
+  position: absolute;
+  top: 100px;
+  right: 48px;
+  font-size: var(--tamanho-minimo);
+}

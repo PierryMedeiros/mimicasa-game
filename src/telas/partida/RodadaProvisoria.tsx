@@ -1,0 +1,55 @@
+import { Dado } from '../../componentes/dado/Dado.tsx'
+import { TextoAjustado } from '../../componentes/texto-ajustado/TextoAjustado.tsx'
+import { LETRAS, nomeDaCategoria, rolarNumero } from '../../estado/dados.ts'
+import { agirSobre } from '../../estado/partida.ts'
+import { buscarTime } from '../../regras/seletores.ts'
+import type { Partida, TimeId } from '../../regras/tipos.ts'
+import { BotaoDeLista } from './BotaoDeLista.tsx'
+import estilos from './Painel.module.css'
+import { QuemJoga } from './QuemJoga.tsx'
+import { acoesDeAcerto, acoesDeErro } from './resultadoProvisorio.ts'
+
+/** Ocupa o lugar da carta, da mímica e do resultado até as fases 6 e 7. */
+export function RodadaProvisoria({ partida }: { partida: Partida }) {
+  const { rodada } = partida
+  if (!rodada) return null
+
+  const acertar = (time: TimeId) =>
+    agirSobre(partida, ...acoesDeAcerto(partida, time, rolarNumero(Math.random)))
+  const errar = () => agirSobre(partida, ...acoesDeErro(partida))
+
+  return (
+    <>
+      <QuemJoga partida={partida} />
+      <div className={estilos.destaque}>
+        <h2 className={estilos.categoria}>
+          <Dado faces={LETRAS} face={rodada.categoria} tamanho={84} />
+          <TextoAjustado texto={nomeDaCategoria(rodada.categoria)} tamanho={56} largura={370} />
+        </h2>
+      </div>
+      <div className={estilos.lista}>
+        {rodada.tipo === 'normal' ? (
+          <>
+            <BotaoDeLista tecla="S" aoApertar={() => acertar(partida.timeDaVez)}>
+              Acertou
+            </BotaoDeLista>
+            <BotaoDeLista tecla="N" aoApertar={errar}>
+              Não acertou
+            </BotaoDeLista>
+          </>
+        ) : (
+          <>
+            {rodada.participantes.map(({ time }, i) => (
+              <BotaoDeLista key={time} tecla={String(i + 1)} aoApertar={() => acertar(time)}>
+                {buscarTime(partida, time).nome}
+              </BotaoDeLista>
+            ))}
+            <BotaoDeLista tecla="N" aoApertar={errar}>
+              Ninguém
+            </BotaoDeLista>
+          </>
+        )}
+      </div>
+    </>
+  )
+}
