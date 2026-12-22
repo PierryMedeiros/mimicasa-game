@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, type Variants } from 'motion/react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { CamadaDeAtalhos } from '../../atalhos/CamadaDeAtalhos.tsx'
 import { useBloqueio } from '../../atalhos/useBloqueio.ts'
@@ -17,6 +17,7 @@ import { Mimica } from './rodada/Mimica.tsx'
 import { QuemAcertou } from './rodada/QuemAcertou.tsx'
 import { SeuTimeAcertou } from './rodada/SeuTimeAcertou.tsx'
 import { TabuleiroDaPartida } from './TabuleiroDaPartida.tsx'
+import { manterTelaAcesa } from './telaAcesa.ts'
 import estilos from './TelaDaPartida.module.css'
 import { useAjustesDaRodada } from './useAjustesDaRodada.ts'
 import { Vitoria } from './Vitoria.tsx'
@@ -36,6 +37,7 @@ const TROCA_DA_MIMICA: Variants = {
 
 export function TelaDaPartida(props: Props) {
   const partida = usePartida((estado) => estado.partida)
+  useEffect(manterTelaAcesa, [])
   return partida && <PartidaAberta partida={partida} {...props} />
 }
 
