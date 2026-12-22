@@ -43,7 +43,7 @@ Começa logo depois da fase 3, com o mesmo "pode executar".
 
 A lógica que não depende de tela começa pelo teste, nas tarefas 1 a 5.
 
-### [ ] 1. Configurações salvas e baralho único
+### [x] 1. Configurações salvas e baralho único
 
 - Arquivos: criar `src/estado/configuracoes.ts`, seu teste e `src/estado/baralho.ts`
 - O que fazer: tempo de 30 a 180, de 15 em 15, padrão 90; modo "QR code" ou "olhos fechados"; volume de 0 a 100, padrão 80. Guardar em `mimicasa:config`. Valor inválido volta ao padrão, sem perder os outros. O baralho da fase 3 é criado uma vez só, com `Math.random`.
