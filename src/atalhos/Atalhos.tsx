@@ -1,30 +1,8 @@
 import { useEffect, useState, type MouseEvent, type ReactNode } from 'react'
-import { ContextoDosAtalhos, type ControleDosAtalhos } from './contexto.ts'
-import { bloqueado, teclaApertada } from './regras.ts'
+import { criarCentral } from './central.ts'
+import { ContextoDosAtalhos } from './contexto.ts'
+import { teclaApertada } from './regras.ts'
 import { alternarTelaCheia } from './telaCheia.ts'
-
-/** Vive fora do React: mudar um atalho não precisa redesenhar nada. */
-function criarCentral() {
-  const acoes = new Map<string, () => void>()
-  let bloqueio = 0
-
-  const controle: ControleDosAtalhos = {
-    ligar(tecla, acao) {
-      acoes.set(tecla, acao)
-      return () => {
-        if (acoes.get(tecla) === acao) acoes.delete(tecla)
-      }
-    },
-    bloquear() {
-      bloqueio = performance.now()
-    },
-  }
-  return {
-    controle,
-    acaoDe: (tecla: string) => acoes.get(tecla),
-    bloqueada: () => bloqueado(bloqueio, performance.now()),
-  }
-}
 
 /** Único ouvinte de teclado do jogo. */
 export function Atalhos({ children }: { children: ReactNode }) {
