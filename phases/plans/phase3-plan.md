@@ -59,7 +59,7 @@ Nas tarefas 2 a 5, o teste vem primeiro e precisa falhar antes de o código ser 
 - Como verificar: ida e volta; chave ausente; JSON quebrado; JSON válido em outro formato; outra versão; armazenamento ausente, proibido e cheio. Nenhum caso lança erro.
 - Commit: `feat(estado): lê e guarda no navegador sem quebrar`
 
-### [ ] 5. Baralho com histórico
+### [x] 5. Baralho com histórico
 
 - Arquivos: criar `src/palavras/baralho.ts` e `src/palavras/baralho.test.ts`
 - O que fazer: `criarBaralho(aleatorio)` lê `mimicasa:usadas` e devolve `sortear(categoria, apimentado)` e `zerar()`. Cada sorteio já grava o histórico.
