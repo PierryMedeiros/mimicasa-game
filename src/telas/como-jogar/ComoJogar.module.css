@@ -1,0 +1,56 @@
+.passos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.passo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 264px;
+  padding: 0 24px 0 16px;
+  border-radius: 28px;
+  background: var(--palco-700);
+  font-size: var(--tamanho-minimo);
+  line-height: 1.35;
+}
+
+.desenho {
+  flex: none;
+  width: 160px;
+  height: 200px;
+}
+
+.titulo {
+  margin-bottom: 12px;
+  font-size: 32px;
+}
+
+.regras {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.regra {
+  font-size: 30px;
+  line-height: 1.35;
+}
+
+.vale,
+.naoVale {
+  margin-bottom: 10px;
+  font-size: 34px;
+}
+
+.vale {
+  color: var(--certo);
+}
+
+.naoVale {
+  color: var(--todos);
+}
