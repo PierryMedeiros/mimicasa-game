@@ -6,7 +6,7 @@ import { NENHUMA_USADA, sortear, type Usadas } from './sortear.ts'
 const CHAVE = 'mimicasa:usadas'
 const VERSAO = 1
 
-export interface Baralho {
+interface Baralho {
   /** A palavra já sai marcada como usada, mesmo que o time desista. */
   sortear(categoria: Categoria, apimentado: boolean): string
   /** Faz todas as palavras voltarem a valer. */

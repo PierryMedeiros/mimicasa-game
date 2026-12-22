@@ -8,7 +8,7 @@ export interface Lugar {
   escala: number
 }
 
-export interface PeaoNaCasa {
+interface PeaoNaCasa {
   id: TimeId
   casa: number
 }

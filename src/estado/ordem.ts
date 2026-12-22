@@ -4,7 +4,7 @@ import { rolarNumero } from './dados.ts'
 /** O dado de cada time que rolou. Depois da primeira, só os empatados aparecem. */
 export type Rolagem = Partial<Record<TimeId, number>>
 
-export interface Ordem {
+interface Ordem {
   rolagens: Rolagem[]
   primeiro: TimeId
 }

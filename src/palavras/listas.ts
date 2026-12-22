@@ -8,7 +8,7 @@ import type { Categoria } from '../regras/tipos.ts'
 
 export type NomeDaLista = 'livres' | 'apimentadas'
 
-export type ListasDaCategoria = Readonly<Record<NomeDaLista, readonly string[]>>
+type ListasDaCategoria = Readonly<Record<NomeDaLista, readonly string[]>>
 
 interface Arquivo {
   palavras: string[]

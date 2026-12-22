@@ -1,6 +1,6 @@
 import { createContext } from 'react'
 
-export interface CamadaDeTeclas {
+interface CamadaDeTeclas {
   controle: ControleDosAtalhos
   /** Passa a receber as teclas no lugar de quem está embaixo. Devolve como fechar. */
   abrir: () => () => void

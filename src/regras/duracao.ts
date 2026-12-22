@@ -1,6 +1,6 @@
 import type { Tamanho } from './tipos.ts'
 
-export interface Duracao {
+interface Duracao {
   /** Em minutos. */
   de: number
   ate: number

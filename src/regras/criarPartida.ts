@@ -25,8 +25,7 @@ export type ErroDePartida =
   /** `jogador` é a posição no cadastro, a partir de 0. */
   | { tipo: 'jogador-sem-nome'; time: TimeId; jogador: number }
 
-export type ResultadoDeCriar =
-  { ok: true; partida: Partida } | { ok: false; erros: ErroDePartida[] }
+type ResultadoDeCriar = { ok: true; partida: Partida } | { ok: false; erros: ErroDePartida[] }
 
 export function criarPartida({ tamanho, apimentado, times }: NovaPartida): ResultadoDeCriar {
   const limpos = times.map(({ id, nome, jogadores }) => ({

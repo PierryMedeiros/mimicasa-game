@@ -14,7 +14,7 @@ interface Medidas {
   faixa: number
 }
 
-export interface Centro {
+interface Centro {
   x: number
   y: number
   /** Direção de quem anda, em graus: 0 é para a direita, e -90 é para cima. */

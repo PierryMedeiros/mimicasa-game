@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useConfiguracoes, type ModoDaPalavra } from '../../estado/configuracoes.ts'
 import type { Rodada } from '../../regras/tipos.ts'
 
-export interface AjustesDaRodada {
+interface AjustesDaRodada {
   /** Em segundos. */
   tempo: number
   modo: ModoDaPalavra

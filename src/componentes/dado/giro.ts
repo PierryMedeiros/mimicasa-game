@@ -6,7 +6,7 @@ const VOLTAS = 2
 const PARTE_GIRANDO = 0.8
 const QUIQUE = 0.14
 
-export interface QuadroDoGiro {
+interface QuadroDoGiro {
   graus: number
   escala: number
   /** De 0 a `TROCAS_DE_FACE`. Na última, a face é a que vale. */

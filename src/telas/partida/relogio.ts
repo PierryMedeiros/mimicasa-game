@@ -1,5 +1,5 @@
 /** Tempos em milissegundos. Quem chama diz que horas são, com `performance.now()`. */
-export interface Relogio {
+interface Relogio {
   /** Quanto faltava na última pausa. */
   restante: number
   /** Instante em que o tempo acaba, ou nulo se está parado. */

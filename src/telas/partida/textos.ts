@@ -33,7 +33,7 @@ export function pedidoDePalpite(nomeDoTime: string): string {
 
 const QUANTOS = ['', '', 'os dois', 'os três', 'os quatro']
 
-export interface TextosDoAnuncio {
+interface TextosDoAnuncio {
   titulo: string
   apoio: string
 }

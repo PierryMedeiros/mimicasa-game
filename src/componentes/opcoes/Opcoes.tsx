@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import estilos from './Opcoes.module.css'
 
-export interface Opcao<Valor> {
+interface Opcao<Valor> {
   valor: Valor
   titulo: string
   apoio: string
