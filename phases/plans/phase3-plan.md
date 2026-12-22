@@ -39,7 +39,7 @@ Nas tarefas 2 a 5, o teste vem primeiro e precisa falhar antes de o código ser 
 - Como verificar: testes para 400 livres e 25 apimentadas por categoria, letra do arquivo igual à do registro, nenhuma repetida entre as 2.550 sem diferenciar maiúsculas, de 1 a 35 letras, sem espaço nas pontas nem dobrado, primeira letra maiúscula e, em Ação e Difícil, uma palavra só. A falha diz qual é a palavra.
 - Commit: `feat(palavras): carrega as listas com teste de conteúdo`
 
-### [ ] 3. Sorteio
+### [x] 3. Sorteio
 
 - Arquivos: criar `src/palavras/sortear.ts` e `src/palavras/sortear.test.ts`; alterar `src/regras/apoioDeTeste.ts` e `src/regras/simulacao.test.ts`
 - O que fazer: `sortear`, com categoria, pacote, histórico e gerador de números por parâmetro, seguindo as cinco regras de `docs/palavras.md`. Devolve a palavra e o histórico novo, sem alterar o que recebeu.
