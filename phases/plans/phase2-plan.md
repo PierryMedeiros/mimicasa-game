@@ -50,7 +50,7 @@ Nas tarefas 2 a 10, o teste vem primeiro e precisa falhar antes de a regra ser e
 - Como verificar: testes para os três tamanhos com a lista exata de casas especiais, Fim em 53, 37 e 25, e nenhuma casa nas duas listas.
 - Commit: `feat(regras): adiciona os três tabuleiros`
 
-### [ ] 3. Criar partida
+### [x] 3. Criar partida
 
 - Arquivos: criar `src/regras/criarPartida.ts` e `src/regras/criarPartida.test.ts`
 - O que fazer: validar de 2 a 4 times, cor sem repetir, de 2 a 8 jogadores por time, nome de time e de jogador preenchidos. Tirar espaços das pontas dos nomes. Todos os erros saem de uma vez, cada um com o seu time. Partida válida começa na fase `ordem`, com todos na casa 0.
