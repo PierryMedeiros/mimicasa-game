@@ -51,7 +51,8 @@ function PartidaAberta({ partida, aoSair }: Props & { partida: Partida }) {
     <>
       {/* Continua montada com o menu aberto, para não perder o tempo nem os dados que rolam. */}
       <div inert={menuAberto}>
-        <AnimatePresence initial={false} custom={fase === 'movimento'}>
+        {/* Sem `initial={false}`: ele desligaria também as animações de dentro, como as cortinas. */}
+        <AnimatePresence custom={fase === 'movimento'}>
           <motion.div
             key={tela}
             className={estilos.tela}
