@@ -48,7 +48,7 @@ No fim, "Abrir as cortinas" leva ao tabuleiro de verdade: os times rolam o dado 
 
 A lógica que não depende de tela começa pelo teste, nas tarefas 1 a 3.
 
-### [ ] 1. Geometria da trilha e lugares na casa
+### [x] 1. Geometria da trilha e lugares na casa
 
 - Arquivos: criar `src/componentes/tabuleiro/geometria.ts`, `src/componentes/tabuleiro/lugares.ts` e os testes
 - O que fazer: caminho em SVG, comprimento, centro e direção de cada casa nos três tamanhos, com as medidas de `docs/design-artistico.md`. Lugar e escala de cada peão quando 1, 2, 3 ou 4 dividem a casa.
