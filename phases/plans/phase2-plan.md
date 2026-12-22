@@ -95,7 +95,7 @@ Nas tarefas 2 a 10, o teste vem primeiro e precisa falhar antes de a regra ser e
 - Como verificar: os quatro casos da seção 7, mais a vitória depois de um desempate.
 - Commit: `feat(regras): decide a chegada ao fim e a vitória`
 
-### [ ] 9. Desfazer
+### [x] 9. Desfazer
 
 - Arquivos: alterar `reduzir.ts` e `docs/regras.md`; criar `src/regras/reduzir.desfazer.test.ts`
 - O que fazer: guardar em `anterior` a situação para onde voltar, sempre com o `anterior` dela vazio. Limpar ao definir a categoria e, no desempate, ao apertar "Começar". Registrar o desfazer do empate na seção 8 das regras.

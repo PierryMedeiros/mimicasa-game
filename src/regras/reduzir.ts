@@ -2,6 +2,8 @@ import { buscarTime, mimicosDaRodada, timeDepoisDaVez, tipoDaRodada } from './se
 import { casaFinal } from './tabuleiros.ts'
 import type { Acao, Categoria, Partida, TimeId } from './tipos.ts'
 
+type FaseDeVolta = 'carta' | 'confirmacao'
+
 /**
  * Única porta de entrada das regras de `docs/regras.md`.
  * Ação fora de hora ou com valor impossível devolve a mesma partida, sem cópia.
@@ -28,8 +30,8 @@ export function reduzir(partida: Partida, acao: Acao): Partida {
       return desistir(partida)
     case 'MOVIMENTO_CONCLUIDO':
       return concluirMovimento(partida)
-    default:
-      return partida
+    case 'DESFAZER':
+      return partida.anterior ?? partida
   }
 }
 
@@ -44,6 +46,7 @@ function definirCategoria(partida: Partida, categoria: Categoria, palavra: strin
   return {
     ...partida,
     fase: 'carta',
+    anterior: null,
     rodada: {
       tipo: tipoDaRodada(partida),
       categoria,
@@ -56,7 +59,7 @@ function definirCategoria(partida: Partida, categoria: Categoria, palavra: strin
 
 function comecar(partida: Partida): Partida {
   if (partida.fase !== 'carta') return partida
-  return { ...partida, fase: 'mimica' }
+  return { ...partida, fase: 'mimica', anterior: null }
 }
 
 function esgotarTempo(partida: Partida): Partida {
@@ -87,18 +90,19 @@ function confirmarEmpate(partida: Partida, times: TimeId[], palavra: string): Pa
   return {
     ...partida,
     fase: 'carta',
+    anterior: voltarPara('confirmacao', partida),
     rodada: { ...rodada, palavra, participantes: empatados, desempate: true },
   }
 }
 
 function confirmarNinguem(partida: Partida): Partida {
   if (partida.fase !== 'confirmacao') return partida
-  return perderRodada(partida)
+  return perderRodada(partida, 'confirmacao')
 }
 
 function desistir(partida: Partida): Partida {
   if (partida.fase !== 'carta' && partida.fase !== 'mimica') return partida
-  return perderRodada(partida)
+  return perderRodada(partida, 'carta')
 }
 
 function concluirMovimento(partida: Partida): Partida {
@@ -108,7 +112,7 @@ function concluirMovimento(partida: Partida): Partida {
 
 /** O vencedor fica com a vez. Fora do Fim, ele anda. No Fim, só vence se a vez já era dele. */
 function vencerRodada(partida: Partida, vencedor: TimeId, dado: number): Partida {
-  const encerrada = { ...encerrarRodada(partida), timeDaVez: vencedor }
+  const encerrada = { ...encerrarRodada(partida, 'confirmacao'), timeDaVez: vencedor }
   const fim = casaFinal(partida.tamanho)
   const de = buscarTime(partida, vencedor).posicao
 
@@ -131,16 +135,16 @@ function vencerRodada(partida: Partida, vencedor: TimeId, dado: number): Partida
 }
 
 /** Ninguém anda, e a vez passa para depois do time da vez. */
-function perderRodada(partida: Partida): Partida {
+function perderRodada(partida: Partida, volta: FaseDeVolta): Partida {
   return {
-    ...encerrarRodada(partida),
+    ...encerrarRodada(partida, volta),
     timeDaVez: timeDepoisDaVez(partida).id,
     fase: 'categoria',
   }
 }
 
-/** Troca o mímico de cada time que atuou e guarda a carta. */
-function encerrarRodada(partida: Partida): Partida {
+/** Troca o mímico de cada time que atuou, guarda a carta e deixa o resultado pronto para desfazer. */
+function encerrarRodada(partida: Partida, volta: FaseDeVolta): Partida {
   const atuou = (id: TimeId) => partida.rodada?.tipo === 'todos' || id === partida.timeDaVez
   return {
     ...partida,
@@ -150,7 +154,13 @@ function encerrarRodada(partida: Partida): Partida {
         : time,
     ),
     rodada: null,
+    anterior: voltarPara(volta, partida),
   }
+}
+
+/** Situação que "Desfazer" devolve. Sem o `anterior` dela, porque só há um nível. */
+function voltarPara(fase: FaseDeVolta, partida: Partida): Partida {
+  return { ...partida, fase, anterior: null }
 }
 
 function disputa(partida: Partida, id: TimeId): boolean {

@@ -100,6 +100,7 @@ A vez passa para o próximo time na ordem dos turnos. **O dado de números só r
 - Fica disponível desde o resultado até a próxima categoria ser definida.
 - Volta para a pergunta do resultado, com a mesma palavra, para marcar de novo. Na rodada normal é "Seu time acertou?", na especial é "Quem acertou primeiro?".
 - Se o último resultado foi "Desistir", volta para a carta, com a mesma palavra e o tempo cheio.
+- "Empate" também pode ser desfeito, até alguém apertar "Começar" no desempate. Volta para "Quem acertou primeiro?", com a palavra de antes.
 - Só um nível. A vitória também pode ser desfeita, enquanto a tela de vitória estiver aberta.
 
 ## 9. O que vale na mímica
