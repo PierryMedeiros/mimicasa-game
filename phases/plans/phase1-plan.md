@@ -83,7 +83,7 @@ O conjunto foi ensaiado em 22/12/2026 fora do projeto, a partir do modelo do Vit
 - Como verificar: cada cor de `tokens.css` é igual à do documento. O build gera os arquivos `.woff2` das duas fontes em `dist/assets/`.
 - Commit: `feat(estilo): adiciona cores, fontes e tamanhos do jogo`
 
-### [ ] 6. Cálculo da escala, com teste
+### [x] 6. Cálculo da escala, com teste
 
 - Arquivos: criar `src/componentes/palco/escala.ts` e `src/componentes/palco/escala.test.ts`; alterar `package.json`
 - O que fazer:
