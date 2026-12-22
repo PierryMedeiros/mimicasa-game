@@ -1,4 +1,4 @@
-import { guardar, ler } from '../armazenamento.ts'
+import { campo, guardar, ler } from '../armazenamento.ts'
 import type { Categoria } from '../regras/tipos.ts'
 import { LISTAS, type NomeDaLista } from './listas.ts'
 import { NENHUMA_USADA, sortear, type Usadas } from './sortear.ts'
@@ -54,10 +54,4 @@ function conhecidas(dados: unknown, categoria: Categoria, lista: NomeDaLista): s
   if (!Array.isArray(guardadas)) return []
   const daLista = new Set<unknown>(LISTAS[categoria][lista])
   return guardadas.filter((palavra) => daLista.has(palavra))
-}
-
-function campo(valor: unknown, nome: string): unknown {
-  return typeof valor === 'object' && valor !== null
-    ? (valor as Record<string, unknown>)[nome]
-    : undefined
 }

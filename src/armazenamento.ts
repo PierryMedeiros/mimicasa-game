@@ -21,3 +21,10 @@ export function guardar(chave: string, versao: number, dados: unknown): void {
     // Perder o que seria guardado é melhor que parar a partida.
   }
 }
+
+/** Lê um campo de um dado que ainda não se sabe o que é. Se não der, devolve `undefined`. */
+export function campo(valor: unknown, nome: string): unknown {
+  return typeof valor === 'object' && valor !== null
+    ? (valor as Record<string, unknown>)[nome]
+    : undefined
+}
