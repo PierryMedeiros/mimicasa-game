@@ -173,3 +173,4 @@ O resto do teste manual eu faço no navegador. A leitura na TV fica para a fase 
 - "Depois: ..." some na escolha da categoria, para os seis botões caberem com nomes longos.
 - Nome que não cabe em 28 px quebra em duas linhas, em vez de encolher mais.
 - As tarefas 7 a 11 foram para o mesmo commit das telas, porque uma depende da outra. As cortinas têm commit próprio.
+- Depois do teste do usuário, a rodada especial ganhou a pergunta "Quem acertou primeiro?" sobre os botões, e o texto passou a dizer que cada mímico faz para o seu time. Antes, "faz a mímica com pierry" parecia dizer que os dois eram do mesmo time.

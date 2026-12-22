@@ -60,7 +60,7 @@ Imagens: `01`, `02` e `03`.
 - À esquerda, a trilha com os peões. À direita, sob o holofote: time, nome do mímico, peão grande e botão.
 - Casa comum: "Sortear categoria". O dado de letras rola e a categoria aparece por extenso.
 - Escolha a categoria: seis botões com letra e nome.
-- Em casa especial, um aviso diz "Todos jogam" ou "Escolha a categoria", e o painel lista os outros mímicos.
+- Em casa especial, um aviso diz "Todos jogam" ou "Escolha a categoria", e o painel explica quem faz para quem: "Marise" e, embaixo, "e Pierry fazem a mímica, cada um para o seu time". Os botões de resultado ficam sob a pergunta "Quem acertou primeiro?".
 - Embaixo: "Depois: Pedro, do Time Azul". Some na escolha da categoria, para caber a lista.
 - Nome longo diminui até 28 px e, se ainda não couber, quebra em duas linhas. Time sem "Time" no nome ganha a palavra nas frases: "Depois: Pedro, do Time Os Bons".
 - Logo depois de um resultado: "Desfazer" e "A palavra era Guarda-chuva".
