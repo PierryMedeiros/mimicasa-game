@@ -20,8 +20,19 @@
   font-size: var(--tamanho-botao);
 }
 
+.grande {
+  height: 132px;
+  padding: 0 90px;
+  font-size: var(--tamanho-botao-grande);
+}
+
 .principal {
   background: var(--luz);
+  color: var(--palco-900);
+}
+
+.certo {
+  background: var(--certo);
   color: var(--palco-900);
 }
 
@@ -40,6 +51,7 @@
   font-weight: 600;
 }
 
-.principal .tecla {
+.principal .tecla,
+.certo .tecla {
   background: rgb(from var(--palco-900) r g b / 0.16);
 }
