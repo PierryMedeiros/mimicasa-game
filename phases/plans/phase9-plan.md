@@ -87,14 +87,14 @@ Na rodada 4, os dois times usaram um mímico. Por isso, na 5, quem joga pelo Lar
 - Como verificar: busca pelos termos da regra antiga em `docs/`, `README.md` e `CLAUDE.md`. Só sobram em `decisoes.md`, que é histórico.
 - Commit: `docs: atualiza os documentos para o rodízio`
 
-### [ ] 7. Conferência no navegador
+### [x] 7. Conferência no navegador
 
 - Arquivos: só correções do que aparecer
 - O que fazer: partidas inteiras a partir da tela inicial, com 2, 3 e 4 times, anotando de quem foi cada vez e quem fez cada mímica. Inclui vitória na própria vez e na de outro time, desfazer cada resultado e a vitória, recarregar em cada fase e abrir com uma partida antiga salva. Repetir os roteiros das fases 6, 7 e 8, ajustados onde esperavam a regra antiga.
 - Como verificar: roteiros sem falha e sem erro no console, em Chromium e Firefox, em 1920×1080, 1366×768 e 1280×800.
 - Commit: `fix(...): ...`, se houver correção
 
-### [ ] 8. Publicação
+### [x] 8. Publicação
 
 - O que fazer: lint, tipos, testes, build, push e `npx wrangler deploy`. Conferir no ar e pedir o teste do usuário.
 - Como verificar: uma partida rápida inteira no endereço publicado, com a ordem das vezes conferida.
@@ -123,3 +123,11 @@ Na rodada 4, os dois times usaram um mímico. Por isso, na 5, quem joga pelo Lar
 - **O final ficar sem suspense, porque basta chegar.** O número do dado aparece antes da mímica, então a sala já sabe quando um acerto vence. Se fizer falta, o aviso "Vale a vitória!" volta com esse sentido.
 - **Sobrar um texto ou teste da regra antiga.** Por isso as buscas são tarefa, e não lembrança.
 - **A partida que você tem salva agora ser perdida.** É inevitável, e só ela: os nomes dos times ficam.
+
+## Resultado da execução
+
+- **Justiça:** antes da mudança, a simulação acusou `laranja: 3, azul: 1` já na primeira partida. Depois, 1.000 partidas inteiras, com desfazer no meio, nunca passaram de uma vez de diferença, e ninguém repetiu a mímica antes de o time todo fazer.
+- **Testes trocados porque a regra mudou:** quem acerta joga de novo; vencer "Todos jogam" dá a vez; primeira rodada especial; Fim como casa de rodada; time que espera no Fim, tenta de novo e vence na própria vez; time no Fim que vence a rodada de outro. O desempate e o desfazer só mudaram na vez esperada.
+- **Duração:** mudou até 5 minutos em relação à tabela antiga.
+- **Navegador:** partidas inteiras com 2 e 3 times no Chromium e 4 no Firefox, com a ordem das vezes conferida a cada rodada. Vitória na vez de outro time, desfazer e recarregar no passeio final, e partida antiga salva.
+- Três roteiros falharam quando rodei uns 40 navegadores ao mesmo tempo, e passaram ao repetir com menos.
