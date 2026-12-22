@@ -1,0 +1,54 @@
+.grupo {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legenda {
+  margin-bottom: 16px;
+  padding: 0;
+  font-size: var(--tamanho-destaque);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.opcoes {
+  display: flex;
+  gap: 18px;
+}
+
+.opcao {
+  position: relative;
+  flex: 1;
+  padding: 24px 12px;
+  border-radius: 20px;
+  background: var(--palco-900);
+  font-size: 30px;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+}
+
+.opcao:has(:checked) {
+  background: var(--luz);
+  color: var(--palco-900);
+}
+
+.opcao:has(:focus-visible) {
+  outline: 6px solid var(--creme);
+  outline-offset: 6px;
+}
+
+/* Continua existindo para o teclado e a leitura de tela. */
+.marca {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.titulo {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: 34px;
+}

@@ -1,0 +1,23 @@
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 30px;
+  border-radius: 999px;
+  background: var(--palco-600);
+  font-size: var(--tamanho-destaque);
+  font-weight: 600;
+}
+
+.letra {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: var(--creme);
+  color: var(--palco-900);
+  font-family: var(--fonte-titulo);
+  font-weight: 400;
+}

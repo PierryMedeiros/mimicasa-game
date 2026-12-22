@@ -1,0 +1,6 @@
+.pergunta {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: var(--tamanho-texto);
+}

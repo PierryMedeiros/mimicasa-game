@@ -1,0 +1,36 @@
+/* Quem usa o campo pode ajustar as medidas por estas variáveis. */
+.campo {
+  width: 100%;
+  min-width: 0;
+  height: var(--altura-do-campo, 70px);
+  border: 0;
+  border-radius: 14px;
+  text-overflow: ellipsis;
+}
+
+.campo:focus-visible {
+  outline-width: 4px;
+  outline-offset: 0;
+}
+
+.texto {
+  padding: 0 var(--folga-do-campo, 22px);
+  background: var(--palco-900);
+  font-size: var(--letra-do-campo, 30px);
+}
+
+.titulo {
+  padding: 0 12px;
+  background: transparent;
+  font-family: var(--fonte-titulo);
+  font-size: var(--letra-do-titulo, 42px);
+}
+
+.titulo::placeholder {
+  color: var(--texto-suave);
+  opacity: 1;
+}
+
+.titulo:hover {
+  background: var(--palco-600);
+}

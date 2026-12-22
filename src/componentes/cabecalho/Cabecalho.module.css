@@ -1,0 +1,18 @@
+.cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 34px;
+}
+
+.titulo {
+  font-size: var(--tamanho-titulo);
+  white-space: nowrap;
+}
+
+.botoes {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  font-size: var(--tamanho-destaque);
+}

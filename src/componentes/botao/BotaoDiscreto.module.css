@@ -1,0 +1,11 @@
+.discreto {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--texto-suave);
+  font-size: max(1em, var(--tamanho-minimo));
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  cursor: pointer;
+}
