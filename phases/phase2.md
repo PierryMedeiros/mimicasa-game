@@ -45,7 +45,7 @@ Tela, sorteio de palavras, armazenamento e relógio.
 
 ## Teste manual
 
-Não há tela. Rode `pnpm test` e confira a lista de testes com os nomes das regras.
+Não há tela. O Claude roda `pnpm test` e mostra a lista de testes com os nomes das regras. O usuário só confere se alguma regra está errada ou faltando.
 
 ## Registro
 

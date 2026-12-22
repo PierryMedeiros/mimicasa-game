@@ -30,7 +30,7 @@ Tela, edição de palavras pelo usuário e palavras novas.
 
 ## Teste manual
 
-Rode `pnpm test`. Se quiser revisar as palavras, abra os arquivos de `conteudo/palavras/` e troque as que não combinam com a família, mantendo a quantidade.
+O Claude roda `pnpm test`. Se o usuário quiser revisar as palavras, elas estão em `conteudo/palavras/`: basta dizer quais não combinam com a família, e o Claude troca, mantendo a quantidade.
 
 ## Registro
 

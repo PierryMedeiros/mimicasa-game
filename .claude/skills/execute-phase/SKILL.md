@@ -8,7 +8,9 @@ argument-hint: "[número da fase]"
 
 Fase pedida: $ARGUMENTS
 
-Chamar esta skill vale como aprovação do plano da fase.
+Chamar esta skill vale como aprovação do plano da fase. "Pode executar", dito depois do resumo do plano, vale o mesmo.
+
+**Tudo o que você conseguir fazer, você faz.** Só peça ao usuário para autorizar um login no navegador, testar em celular ou TV de verdade e decidir. Nunca mande o usuário rodar um comando que você pode rodar.
 
 ## 1. Antes de começar
 
@@ -40,14 +42,20 @@ Não enfraqueça um teste para ele passar. Se o teste estiver errado, explique p
 
 1. Rode `pnpm typecheck`, `pnpm lint`, `pnpm test` e `pnpm build`. Os quatro precisam passar.
 2. Percorra os critérios de pronto um por um, com a prova de cada um. "Deve funcionar" não é prova.
-3. Se a fase tiver tela, abra o jogo em 1920×1080 e compare com a imagem de `docs/referencias/`. Sem acesso a um navegador, diga isso e deixe a comparação no teste manual.
+3. Se a fase tiver tela, abra o jogo em 1920×1080 e compare com a imagem de `docs/referencias/`. Use o Chromium do Playwright, com o `playwright-core` instalado fora do projeto. Só se nenhum navegador abrir, diga isso e deixe a comparação no teste manual.
 4. Confira as "Regras que não podem ser quebradas" do `CLAUDE.md`.
 
-## 4. Peça o teste manual
+## 4. Publique para o teste
 
-Mostre ao usuário o roteiro "Teste manual" da fase, com o que ele deve ver em cada passo. Diga também o que você não conseguiu verificar. Espere o ok. Se ele achar problema, corrija e repita a etapa 3.
+1. Com lint, tipos, testes e build passando, faça o push e rode `npx wrangler deploy`.
+2. Se o login do Wrangler tiver expirado, rode `npx wrangler login --device --scopes account:read user:read workers:write workers_scripts:write` e mostre o link. O usuário só autoriza.
+3. Abra o endereço publicado no navegador: a página abre, as fontes carregam e o palco aparece certo em vários tamanhos.
 
-## 5. Encerre a fase
+## 5. Peça só o que depende do usuário
+
+Percorra o "Teste manual" da fase e faça você mesmo tudo o que der no navegador. Ao usuário, mostre o endereço publicado e a lista curta do que sobrou: celular ou TV de verdade, gosto e decisões. Diga o que ele deve ver em cada item e o que você não conseguiu verificar. Espere o ok. Se ele achar problema, corrija e repita as etapas 3 e 4.
+
+## 6. Encerre a fase
 
 Depois do ok, siga a lista "Ao terminar uma fase" do `CLAUDE.md`, sem pular itens:
 
@@ -55,6 +63,12 @@ Depois do ok, siga a lista "Ao terminar uma fase" do `CLAUDE.md`, sem pular iten
 2. `git mv phases/phaseN.md phases/phaseN-completed.md`
 3. Atualize a tabela de status e a "Fase atual" no `CLAUDE.md`.
 4. Registre decisões novas em `docs/decisoes.md` e corrija documentos que ficaram desatualizados.
-5. Commit e, se houver repositório remoto, push.
+5. Rode lint, tipos, testes e build. Os quatro precisam passar.
+6. Commit e push.
+7. `npx wrangler deploy` e conferência da página no ar.
 
-Termine com um resumo de até cinco linhas: o que ficou pronto, o que mudou em relação ao plano e qual é a próxima fase. **Não comece a próxima fase.**
+Resuma em até cinco linhas o que ficou pronto e o que mudou em relação ao plano.
+
+## 7. Planeje a próxima fase
+
+Logo depois de encerrar, sem esperar pedido, siga a skill `plan-phase` para a próxima fase. Mostre um resumo curto do plano e espere o "pode executar". **Não execute a próxima fase antes disso.** Se era a última fase, diga que o projeto terminou.

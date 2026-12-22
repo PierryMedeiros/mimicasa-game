@@ -20,13 +20,26 @@ Fase atual: **1**
 | 8 | Sons e acabamento visual | pendente |
 | 9 | Teste na TV e ajustes | pendente |
 
+## Quem faz o quê
+
+Regra permanente: **tudo o que o Claude conseguir fazer, ele faz.** Isso inclui rodar comandos, abrir a página no navegador, fazer commit, push e deploy.
+
+Só peça ao usuário o que depende dele:
+
+- autorizar um login no navegador;
+- testar em celular ou TV de verdade;
+- decidir.
+
+Nunca mande o usuário rodar um comando que o Claude pode rodar.
+
 ## Fluxo de trabalho
 
 1. `/plan-phase` lê a próxima fase, tira dúvidas e escreve o plano em `phases/plans/phaseN-plan.md`. Não escreve código.
-2. O usuário lê o plano e pede ajustes, se quiser.
-3. `/execute-phase` executa o plano, verifica cada critério e encerra a fase.
+2. O usuário lê o resumo do plano e pede ajustes, se quiser. "Pode executar" vale como `/execute-phase`.
+3. `/execute-phase` executa o plano, verifica cada critério, publica e pede só os testes que dependem do usuário.
+4. Com o ok do usuário, o Claude encerra a fase, publica e já planeja a próxima. Mostra um resumo curto do plano e espera o "pode executar".
 
-Uma fase por vez, na ordem. Nunca comece a fase seguinte sem o usuário pedir.
+Uma fase por vez, na ordem. O planejamento da próxima é automático, mas a execução nunca começa sem o "pode executar".
 
 ### Ao terminar uma fase
 
@@ -36,7 +49,10 @@ Só depois de todos os critérios de pronto cumpridos e do ok do usuário no tes
 2. Renomeie: `git mv phases/phaseN.md phases/phaseN-completed.md`.
 3. Neste arquivo, troque o status para `concluída em AAAA-MM-DD` e atualize a "Fase atual".
 4. Registre em `docs/decisoes.md` qualquer decisão nova.
-5. Faça o commit seguindo a skill `commit-e-push`.
+5. Rode `pnpm lint`, `pnpm typecheck`, `pnpm test` e `pnpm build`. Os quatro precisam passar.
+6. Faça o commit e o push seguindo a skill `commit-e-push`.
+7. Publique com `npx wrangler deploy` e confira a página no ar.
+8. Planeje a próxima fase com a skill `plan-phase` e espere o "pode executar".
 
 Um arquivo `phaseN.md` sem `-completed` é uma fase que ainda não terminou, mesmo que já tenha código.
 
@@ -69,6 +85,7 @@ Disponíveis a partir da fase 1.
 | `pnpm typecheck` | Checagem de tipos |
 | `pnpm lint` | Lint |
 | `pnpm build` | Gera o site estático em `dist/` |
+| `npx wrangler deploy` | Publica o `dist/`. Rode sempre depois do `pnpm build` |
 
 ## Regras que não podem ser quebradas
 

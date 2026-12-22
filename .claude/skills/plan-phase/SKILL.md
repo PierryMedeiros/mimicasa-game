@@ -10,6 +10,8 @@ Fase pedida: $ARGUMENTS
 
 O resultado desta skill é um plano em `phases/plans/phaseN-plan.md`. **Não crie nem altere código do jogo aqui.**
 
+Esta skill roda quando o usuário pede e também sozinha, logo depois de encerrar uma fase.
+
 ## 1. Escolha a fase
 
 - Sem número: use o menor N que ainda tenha `phases/phaseN.md` sem `-completed`.
@@ -56,6 +58,9 @@ Duas ou três frases sobre o que vai existir no fim.
 ## Critérios de pronto
 Copie os da fase e diga ao lado como cada um será comprovado.
 
+## Só o usuário pode fazer
+Testes em aparelho de verdade, autorizações e decisões.
+
 ## Riscos
 O que pode dar errado e o plano B.
 ```
@@ -66,7 +71,10 @@ Regras do plano:
 - Lógica de `src/regras/` e `src/palavras/` começa pelo teste.
 - Cada tarefa e cada critério de pronto da fase aparecem no plano.
 - Nada fora do escopo da fase.
+- Tudo o que o Claude consegue fazer é tarefa dele: comandos, conferência no navegador, push e deploy. Para o usuário ficam só autorizar login, testar em celular ou TV de verdade e decidir.
+- Separe no plano, em "Só o usuário pode fazer", o que sobrar para ele. Se não sobrar nada, diga isso.
+- A última tarefa é sempre publicar: lint, tipos, testes, build, push, deploy e conferência da página no ar.
 
 ## 6. Apresente e pare
 
-Mostre no chat o resumo, as decisões que você tomou e a lista de tarefas, em poucas linhas. Diga que `/execute-phase N` começa a execução. Não execute.
+Mostre no chat o resumo, as decisões que você tomou e a lista de tarefas, em poucas linhas. Termine pedindo o "pode executar", que vale como `/execute-phase N`. Não execute antes disso.
