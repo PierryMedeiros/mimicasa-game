@@ -1,5 +1,11 @@
 import { describe, expect, test } from 'vitest'
-import { duracaoDoPasseio, MS_POR_CASA, quadroDoDeslize, quadroDoPulo } from './pulo.ts'
+import {
+  casasPisadas,
+  duracaoDoPasseio,
+  MS_POR_CASA,
+  quadroDoDeslize,
+  quadroDoPulo,
+} from './pulo.ts'
 
 const PONTOS = [
   { x: 0, y: 0, escala: 1 },
@@ -44,6 +50,15 @@ describe('pulo', () => {
       expect(Math.abs(agora.escalaY - antes.escalaY)).toBeLessThan(0.02)
       antes = agora
     }
+  })
+
+  test('pisa em cada casa no instante em que toca o chão, e não na de saída', () => {
+    expect(casasPisadas(PONTOS, 0)).toBe(0)
+    for (const casa of [1, 2, 3]) {
+      expect(casasPisadas(PONTOS, casa * MS_POR_CASA - 1)).toBe(casa - 1)
+      expect(casasPisadas(PONTOS, casa * MS_POR_CASA)).toBe(casa)
+    }
+    expect(casasPisadas(PONTOS, FIM + 500)).toBe(3)
   })
 
   test.each([0, 1, 500])('%i ms depois do fim, está parado no último lugar', (sobra) => {

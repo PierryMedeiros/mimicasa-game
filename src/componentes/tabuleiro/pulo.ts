@@ -23,7 +23,7 @@ export function duracaoDoPasseio(lugares: Lugar[]): number {
 
 export function quadroDoPulo(lugares: Lugar[], alturaDoPulo: number, ms: number): Quadro {
   const ultima = lugares.length - 1
-  const saida = Math.min(Math.floor(ms / MS_POR_CASA), ultima)
+  const saida = casasPisadas(lugares, ms)
   const desdeOChao = ms - saida * MS_POR_CASA
   const progresso = saida === ultima ? 0 : desdeOChao / MS_POR_CASA
   const chao = entre(lugares[saida], lugares[Math.min(saida + 1, ultima)], progresso)
@@ -43,6 +43,11 @@ export function quadroDoPulo(lugares: Lugar[], alturaDoPulo: number, ms: number)
     escalaX: chao.escala * (1 - (deforma * ESTREITA) / ESTICA),
     escalaY: chao.escala * (1 + deforma),
   }
+}
+
+/** Em quantas casas ele já pisou. Muda no mesmo quadro em que toca o chão. */
+export function casasPisadas(lugares: Lugar[], ms: number): number {
+  return Math.min(Math.floor(ms / MS_POR_CASA), lugares.length - 1)
 }
 
 /** Para quem prefere menos movimento: linha reta até a chegada. `progresso` vai de 0 a 1. */

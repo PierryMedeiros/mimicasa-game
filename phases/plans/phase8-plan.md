@@ -38,28 +38,28 @@ No fim, cada momento do jogo tem o seu som: dados, passo do peão, ampulheta, 10
 
 ## Tarefas
 
-### [ ] 1. Script dos sons
+### [x] 1. Script dos sons
 
 - Arquivos: criar `scripts/gerar-sons.mjs`, `public/sons/*.wav` e `src/sons/arquivos.test.ts`
 - O que fazer: as dez receitas de `docs/animacoes-e-sons.md`, em WAV mono, 44,1 kHz, 16 bits.
 - Como verificar: o teste lê cada arquivo e confere formato, duração, ataque, fim, pico e o alarme como o de maior energia. Rodar duas vezes dá os mesmos bytes.
 - Commit: `feat(sons): gera os dez sons do jogo`
 
-### [ ] 2. Controle de som
+### [x] 2. Controle de som
 
 - Arquivos: criar `src/sons/sons.ts` e o teste; alterar `src/telas/Jogo.tsx`
 - O que fazer: lista dos sons, `tocar(nome)`, corte de tudo, volume ligado às configurações e falha silenciosa. Carregar ao abrir o jogo.
 - Como verificar: teste com um tocador falso para volume 0, mudança na hora e falha ao tocar. No navegador, com os arquivos bloqueados, uma partida continua. A página do celular não baixa o Howler.
 - Commit: `feat(sons): toca os sons com o volume das configurações`
 
-### [ ] 3. Sons da rodada
+### [x] 3. Sons da rodada
 
 - Arquivos: alterar `Mimica.tsx`, `Cronometro.tsx`, `FimDoTempo.tsx`, `QuemAcertou.tsx`, `SeuTimeAcertou.tsx` e `Carta.tsx`, em `src/telas/partida/rodada/`, e `src/telas/partida/Menu.tsx`
 - O que fazer: ampulheta, tique, alarme, acerto e erro. Corte ao abrir o menu.
 - Como verificar: um roteiro grava o nome e o instante de cada som e compara com o esperado em acerto, tempo esgotado, desistência e pausa. São dez tiques, nem mais nem menos.
 - Commit: `feat(sons): liga os sons da rodada`
 
-### [ ] 4. Sons do tabuleiro, do anúncio e da vitória
+### [x] 4. Sons do tabuleiro, do anúncio e da vitória
 
 - Arquivos: alterar `src/componentes/tabuleiro/pulo.ts` com teste, `PeaoNoTabuleiro.tsx`, `Dado.tsx`, `Anuncio.tsx`, `Vitoria.tsx` e `src/atalhos/Atalhos.tsx`
 - O que fazer: passo a cada casa, um som para os dois dados juntos, "Todos jogam", fanfarra e clique.

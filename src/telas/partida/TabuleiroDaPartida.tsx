@@ -9,6 +9,7 @@ import { Peoes } from '../../componentes/tabuleiro/Peoes.tsx'
 import { Tabuleiro } from '../../componentes/tabuleiro/Tabuleiro.tsx'
 import { agirSobre } from '../../estado/partida.ts'
 import type { Movimento, Partida } from '../../regras/tipos.ts'
+import { tocar } from '../../sons/sons.ts'
 import { BotaoDoMenu } from './BotaoDoMenu.tsx'
 import { cenaDaVez } from './cena.ts'
 import { DefinirCategoria } from './DefinirCategoria.tsx'
@@ -24,6 +25,9 @@ interface Props {
   aoAbrirCortinas: () => void
   aoAbrirMenu: () => void
 }
+
+/** Quanto o som do passo fica mais agudo a cada casa. */
+const SOBE_POR_CASA = 0.06
 
 /** Apaga em 0,3 s e acende em 0,4 s: a troca da vez leva 0,7 s. */
 const LUZ = {
@@ -59,6 +63,7 @@ export function TabuleiroDaPartida({
           <Peoes
             partida={partida}
             andando={movimento !== null && andando === movimento}
+            aoPisar={(casas) => tocar('passo', 1 + SOBE_POR_CASA * (casas - 1))}
             aoChegar={() => setChegou(movimento)}
           />
           {!cortinasAbertas && <AberturaDasCortinas aoAbrir={aoAbrirCortinas} />}

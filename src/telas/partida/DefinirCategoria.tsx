@@ -8,6 +8,7 @@ import { agirSobre } from '../../estado/partida.ts'
 import { buscarTime } from '../../regras/seletores.ts'
 import { tipoDaCasa } from '../../regras/tabuleiros.ts'
 import type { Categoria, Partida, TimeId } from '../../regras/tipos.ts'
+import { useSom } from '../../sons/useSom.ts'
 import { BotaoDeLista } from './BotaoDeLista.tsx'
 import { Depois } from './Depois.tsx'
 import estilos from './Painel.module.css'
@@ -68,6 +69,8 @@ interface PropsDoRolando {
 function Rolando({ rolagem, escolhida, aoTerminar }: PropsDoRolando) {
   const [parou, setParou] = useState(false)
   const terminar = useEffectEvent(aoTerminar)
+  // Um só, para os dois dados.
+  useSom('dado')
   useEffect(() => {
     if (!parou) return
     const leitura = setTimeout(() => terminar(), LEITURA_EM_MS)

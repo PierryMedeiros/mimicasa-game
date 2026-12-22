@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Atalhos } from '../atalhos/Atalhos.tsx'
 import { useBloqueio } from '../atalhos/useBloqueio.ts'
+import { prepararSons, tocar } from '../sons/sons.ts'
 import { ComoJogar } from './como-jogar/ComoJogar.tsx'
 import { Configuracoes } from './configuracoes/Configuracoes.tsx'
 import { Inicio } from './inicio/Inicio.tsx'
@@ -12,9 +13,10 @@ type Tela = 'inicio' | 'nova-partida' | 'como-jogar' | 'configuracoes' | 'partid
 export function Jogo() {
   const [tela, setTela] = useState<Tela>('inicio')
   const aoInicio = () => setTela('inicio')
+  useEffect(prepararSons, [])
 
   return (
-    <Atalhos>
+    <Atalhos aoAgir={() => tocar('clique')}>
       <BloqueioNaTroca tela={tela} />
       {tela === 'inicio' && (
         <Inicio

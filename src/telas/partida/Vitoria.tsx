@@ -5,6 +5,7 @@ import { Palco } from '../../componentes/palco/Palco.tsx'
 import { Peao } from '../../componentes/peao/Peao.tsx'
 import { TextoAjustado } from '../../componentes/texto-ajustado/TextoAjustado.tsx'
 import type { Partida, Time } from '../../regras/tipos.ts'
+import { useSom } from '../../sons/useSom.ts'
 import { CONFETE } from './confete.ts'
 import { Desfazer } from './UltimoResultado.tsx'
 import { comTime, emLista } from './textos.ts'
@@ -20,6 +21,7 @@ interface Props {
 /** Fase `fim`. */
 export function Vitoria({ partida, vencedor, aoJogarDeNovo, aoSair }: Props) {
   const parado = useReducedMotion()
+  useSom('vitoria')
   return (
     <Palco luz={{ centro: 960, topo: 300, base: 820 }}>
       {!parado &&

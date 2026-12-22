@@ -8,6 +8,7 @@ import { Peao } from '../../componentes/peao/Peao.tsx'
 import { TextoAjustado } from '../../componentes/texto-ajustado/TextoAjustado.tsx'
 import { buscarTime, mimicosDaRodada, valeVitoria } from '../../regras/seletores.ts'
 import type { Partida } from '../../regras/tipos.ts'
+import { useSom } from '../../sons/useSom.ts'
 import estilos from './Anuncio.module.css'
 import { BotaoDoMenu } from './BotaoDoMenu.tsx'
 import { comTime, textosDoAnuncio } from './textos.ts'
@@ -43,6 +44,7 @@ function Cena({ partida, pausado, aoFechar, aoAbrirMenu }: Props) {
   const parado = useReducedMotion()
   useAtalho('Espaço', aoFechar)
   useBloqueio('anuncio')
+  useSom('todos')
   useRelogio({ total: DURACAO_EM_MS, correndo: !pausado, aoEsgotar: aoFechar })
 
   const mimicos = mimicosDaRodada(partida)

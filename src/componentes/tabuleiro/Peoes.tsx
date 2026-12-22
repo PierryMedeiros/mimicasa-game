@@ -10,13 +10,14 @@ interface Props {
   partida: Partida
   /** O peão do movimento já pode ir. */
   andando: boolean
+  aoPisar: (casas: number) => void
   aoChegar: () => void
 }
 
 /** Altura do pulo, em larguras da faixa. */
 const ALTURA_DO_PULO = 0.3
 
-export function Peoes({ partida, andando, aoChegar }: Props) {
+export function Peoes({ partida, andando, aoPisar, aoChegar }: Props) {
   const { tamanho, times, movimento } = partida
 
   const { lugares, passeio } = useMemo(() => {
@@ -58,6 +59,7 @@ export function Peoes({ partida, andando, aoChegar }: Props) {
               lugar={lugar}
               passeio={movimento?.time === id ? passeio : undefined}
               alturaDoPulo={MEDIDAS[tamanho].faixa * ALTURA_DO_PULO}
+              aoPisar={aoPisar}
               aoChegar={aoChegar}
             />
           )

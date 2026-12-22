@@ -1,12 +1,22 @@
-import { useEffect, useState, type MouseEvent, type ReactNode } from 'react'
+import { useEffect, useEffectEvent, useState, type MouseEvent, type ReactNode } from 'react'
 import { criarCentral } from './central.ts'
 import { ContextoDosAtalhos } from './contexto.ts'
 import { teclaApertada } from './regras.ts'
 import { alternarTelaCheia } from './telaCheia.ts'
 
+interface Props {
+  /** Cada tecla ou clique que faz alguma coisa. */
+  aoAgir: () => void
+  children: ReactNode
+}
+
+/** O que responde a um clique. Clicar no rótulo de uma opção também clica nela. */
+const CLICAVEIS = 'button, input[type="radio"]'
+
 /** Único ouvinte de teclado do jogo. */
-export function Atalhos({ children }: { children: ReactNode }) {
+export function Atalhos({ aoAgir, children }: Props) {
   const [central] = useState(criarCentral)
+  const agir = useEffectEvent(aoAgir)
 
   useEffect(() => {
     function aoApertar(evento: KeyboardEvent) {
@@ -14,7 +24,9 @@ export function Atalhos({ children }: { children: ReactNode }) {
       const tecla = teclaApertada(evento, digitando(evento.target))
       if (!tecla || central.bloqueada()) return
       const acao = tecla === 'F' ? alternarTelaCheia : central.acaoDe(tecla)
-      acao?.()
+      if (!acao) return
+      agir()
+      acao()
     }
 
     window.addEventListener('keydown', aoApertar)
@@ -25,15 +37,18 @@ export function Atalhos({ children }: { children: ReactNode }) {
     }
   }, [central])
 
-  function segurarClique(evento: MouseEvent) {
-    if (!central.bloqueada()) return
-    evento.preventDefault()
-    evento.stopPropagation()
+  function aoClicar(evento: MouseEvent) {
+    if (central.bloqueada()) {
+      evento.preventDefault()
+      evento.stopPropagation()
+    } else if (evento.target instanceof Element && evento.target.closest(CLICAVEIS)) {
+      aoAgir()
+    }
   }
 
   return (
     <ContextoDosAtalhos value={central.controle}>
-      <div onClickCapture={segurarClique}>{children}</div>
+      <div onClickCapture={aoClicar}>{children}</div>
     </ContextoDosAtalhos>
   )
 }

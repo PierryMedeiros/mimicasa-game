@@ -10,6 +10,7 @@ import { sortearOrdem } from '../../estado/ordem.ts'
 import { agirSobre } from '../../estado/partida.ts'
 import { buscarTime } from '../../regras/seletores.ts'
 import type { Partida, TimeId } from '../../regras/tipos.ts'
+import { useSom } from '../../sons/useSom.ts'
 import estilos from './Painel.module.css'
 import linhas from './QuemComeca.module.css'
 import { comTime } from './textos.ts'
@@ -42,6 +43,7 @@ export function QuemComeca({ partida, pronto }: Props) {
   const rodada = terminou ? rolagens.length - 1 : fila[parados].rodada
 
   useBloqueio(terminou ? 'terminou' : 'rolando')
+  useSom(pronto && !terminou ? 'dado' : null, parados)
   const mostrarResultado = () => pronto && !terminou && setParados(fila.length)
 
   /** O último dado que o time rolou, ou o que está rolando agora. */
