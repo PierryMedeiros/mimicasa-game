@@ -125,14 +125,14 @@ A lógica que não depende de tela começa pelo teste, nas tarefas 1 a 3.
 - Como verificar: capturas em sequência. O painel que está saindo não aceita toque.
 - Commit: `feat(telas): abre as cortinas e troca a vez com o holofote`
 
-### [ ] 12. Conferência no navegador
+### [x] 12. Conferência no navegador
 
 - Arquivos: só correções do que aparecer
 - O que fazer: um roteiro com o Chromium do Playwright, fora do projeto, percorre os critérios e o teste manual. Inclui Espaço repetido em todas as etapas, recarga em cada fase, movimento reduzido, medida dos quadros por segundo e, de novo, textos com 28 px ou mais e margem de 48 px. As partes rodam em paralelo.
 - Como verificar: roteiro sem falhas e sem erro no console, em 1920×1080, 1366×768 e 1280×800.
 - Commit: `fix(tabuleiro): ...`, se houver correção
 
-### [ ] 13. Publicação
+### [x] 13. Publicação
 
 - Arquivos: `docs/ux-ui.md`, `docs/arquitetura.md` e `docs/decisoes.md`, com o que foi decidido aqui
 - O que fazer: lint, tipos, testes, build, push e `npx wrangler deploy`. Repetir o essencial do roteiro no endereço publicado. O encerramento da fase espera o ok do usuário.
@@ -166,3 +166,10 @@ O resto do teste manual eu faço no navegador. A leitura na TV fica para a fase 
 - **Uma animação que não termina travar a partida.** Se a aba ficar escondida, o navegador pausa os quadros, e tudo continua quando ela volta. Se algo falhar, recarregar e continuar repete o movimento.
 - **Peões altos cobrirem casas da linha de cima.** Já acontece nas imagens aprovadas e é aceito. Se atrapalhar na prática, diminuo a escala deles.
 - **Os botões provisórios confundirem.** Eles ficam em arquivos com "Provisoria" no nome, para as fases 6 e 7 removerem sem sobra.
+
+## Ajustes durante a execução
+
+- Os peões passam na frente da sanefa. Na linha de cima da partida completa, ela cobria a cabeça deles.
+- "Depois: ..." some na escolha da categoria, para os seis botões caberem com nomes longos.
+- Nome que não cabe em 28 px quebra em duas linhas, em vez de encolher mais.
+- As tarefas 7 a 11 foram para o mesmo commit das telas, porque uma depende da outra. As cortinas têm commit próprio.

@@ -130,3 +130,16 @@ Consequência: o push na `main` não publica mais. O site também é publicado a
 | Partida nova | Substitui a salva sem perguntar | Com partida salva, o botão principal do Início é "Continuar partida" |
 | Confirmações | Aparecem no lugar do botão, sem `<dialog>` | O `<dialog>` sai da escala do palco e fecha com Esc |
 | Navegação | Estado do React, sem biblioteca de rotas | O endereço com `#` fica livre para a carta do celular |
+
+### 22/12/2026: tabuleiro, dados e peões
+
+**Propostas no plano da fase 5 e aprovadas pelo usuário**
+
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Quem começa | Os dados rolam sozinhos, e "Vamos jogar" começa a partida | Ninguém perde o resultado |
+| Espaço nas animações | Não faz nada com o dado girando ou o peão andando | Um toque repetido não pode pular etapa |
+| Recarregar no movimento | Repete o dado e o passeio | O motor já sabe a casa de chegada |
+| Cortinas | Abrem ao começar e ao continuar uma partida | Nos dois casos, o palco estava fechado |
+| Nome do time nas frases | Ganha "Time" quando não tem | A frase fica certa com qualquer nome |
+| Peões e sanefa | Os peões passam na frente da sanefa | Na linha de cima da partida completa, ela cobria a cabeça deles |

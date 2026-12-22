@@ -39,7 +39,7 @@ src/
   regras/                 Motor puro: tipos, tabuleiros, ações e testes
   palavras/               Carregar, sortear e lembrar as usadas
   estado/                 Stores da partida, das configurações e do cadastro dos times, e o baralho
-  atalhos/                Único ouvinte de teclado e bloqueio na troca de tela
+  atalhos/                Único ouvinte de teclado e bloqueio na troca de tela ou de etapa
   telas/                  Uma pasta por tela
   componentes/            Palco, Peao, Dado, Ampulheta, Botao...
   carta/                  Página do celular e código do QR
@@ -67,7 +67,11 @@ Os tipos ficam em `src/regras/tipos.ts`. O que não é óbvio neles:
 
 `anterior` guarda o estado para onde "Desfazer" volta: a pergunta do resultado ou, se o time desistiu, a carta. O `anterior` dele fica vazio, para não crescer sem limite.
 
-A posição do peão muda na ação do acerto. A tela anima de `movimento.de` até `movimento.para` e, no fim, manda `MOVIMENTO_CONCLUIDO`. Ao desfazer, ela precisa cancelar a animação, para um aviso atrasado não encerrar o movimento seguinte.
+A posição do peão muda na ação do acerto. A tela anima de `movimento.de` até `movimento.para` e, no fim, manda `MOVIMENTO_CONCLUIDO`. Ao desfazer, ela precisa cancelar a animação, para um aviso atrasado não encerrar o movimento seguinte. No Motion, `stop()` cancela sem chamar `onComplete`.
+
+A tela age com `agirSobre(partida, ...acoes)`, de `src/estado/partida.ts`: se a partida já não é a que ela mostrou, nada acontece. Isso protege contra toque repetido e animação atrasada.
+
+A posição das casas e o pulo do peão são funções puras em `src/componentes/tabuleiro/`, testadas sem navegador.
 
 ## Relógio
 
