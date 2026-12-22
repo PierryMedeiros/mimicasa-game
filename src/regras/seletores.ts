@@ -1,4 +1,4 @@
-import { tipoDaCasa } from './tabuleiros.ts'
+import { casaFinal, tipoDaCasa } from './tabuleiros.ts'
 import type { Movimento, Participante, Partida, Time, TimeId, TipoDeRodada } from './tipos.ts'
 
 export function buscarTime(partida: Partida, id: TimeId): Time {
@@ -26,6 +26,21 @@ export function mimicosDaRodada(partida: Partida): Participante[] {
   const times =
     tipoDaRodada(partida) === 'todos' ? partida.times : [buscarTime(partida, partida.timeDaVez)]
   return times.map((time) => ({ time: time.id, mimico: time.jogadores[time.proximoMimico] }))
+}
+
+/** O time da vez está no Fim e vence a partida se acertar primeiro. */
+export function valeVitoria(partida: Partida): boolean {
+  const { id, posicao } = buscarTime(partida, partida.timeDaVez)
+  // Se ele ficou fora do desempate, ninguém pode vencer nesta rodada.
+  return (
+    posicao === casaFinal(partida.tamanho) &&
+    mimicosDaRodada(partida).some(({ time }) => time === id)
+  )
+}
+
+/** Número do time nos botões: o da ordem do cadastro, o mesmo a partida inteira. */
+export function numeroDoTime(partida: Partida, id: TimeId): number {
+  return partida.times.findIndex((time) => time.id === id) + 1
 }
 
 /** Quem faz a próxima mímica se a vez passar ao fim desta rodada. */
