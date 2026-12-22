@@ -22,11 +22,11 @@ Tela, edição de palavras pelo usuário e palavras novas.
 
 ## Critérios de pronto
 
-- [ ] Sortear 400 vezes a mesma categoria, sem o pacote, devolve 400 palavras diferentes.
-- [ ] O sorteio 401 funciona e não repete a última.
-- [ ] Sem o pacote, nenhuma apimentada sai em 5.000 sorteios.
-- [ ] Com o pacote, a proporção de apimentadas fica perto de 25% em um teste semeado.
-- [ ] `localStorage` vazio, quebrado ou bloqueado não derruba o jogo.
+- [x] Sortear 400 vezes a mesma categoria, sem o pacote, devolve 400 palavras diferentes.
+- [x] O sorteio 401 funciona e não repete a última.
+- [x] Sem o pacote, nenhuma apimentada sai em 5.000 sorteios.
+- [x] Com o pacote, a proporção de apimentadas fica perto de 25% em um teste semeado.
+- [x] `localStorage` vazio, quebrado ou bloqueado não derruba o jogo.
 
 ## Teste manual
 
@@ -34,4 +34,13 @@ O Claude roda `pnpm test`. Se o usuário quiser revisar as palavras, elas estão
 
 ## Registro
 
-Preencher ao concluir: data, o que mudou em relação ao plano, pendências.
+Concluída em 22/12/2026. A fase não tinha nada que dependesse do usuário, e ele pediu a fase 4 em sequência.
+
+**O que mudou em relação ao plano:** nada no resultado. Os testes ganharam `src/armazenamentoFalso.ts`, que imita o `localStorage` funcionando e bloqueado.
+
+**Para as próximas fases**
+
+- Fase 4: crie um baralho só, com `criarBaralho(Math.random)`. O botão "Zerar palavras usadas" chama `zerar()`.
+- Fase 5: no empate, sorteie a palavra nova com a mesma categoria. O nome por extenso de cada categoria está em `LISTAS`.
+
+**Pendências:** nenhuma.

@@ -105,3 +105,14 @@ Consequência: o push na `main` não publica mais. O site também é publicado a
 | Mímico de quem sai no empate | Também roda | Ele já atuou na primeira palavra |
 | Desistir antes de "Começar" | Também roda o mímico | Vale como erro |
 | "Depois: Pedro, do Time Azul" | Mostra quem vai jogar se a vez passar. Em "Todos jogam", pula o mímico que já está atuando | É quem vai mesmo jogar |
+
+### 22/12/2026: sorteio e histórico das palavras
+
+**Propostas no plano da fase 3 e aprovadas pelo usuário**
+
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Peso do pacote apimentado | 25% de chance em cada sorteio, e não uma apimentada fixa a cada quatro | Ninguém prevê quando ela vem |
+| Histórico | Guarda as palavras, e não a posição delas na lista | Trocar uma palavra não estraga o resto do histórico |
+| Navegador que bloqueia o armazenamento | O histórico vale só até recarregar a página | O jogo não pode parar por isso |
+| Fases 3 e 4 | Executadas em sequência, com um só "pode executar" | Pedido do usuário. A fase 3 não tinha teste que dependesse dele |

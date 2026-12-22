@@ -71,7 +71,7 @@ Nas tarefas 2 a 5, o teste vem primeiro e precisa falhar antes de o código ser 
   - `zerar` esvazia a memória e o armazenamento.
 - Commit: `feat(palavras): lembra as palavras usadas entre partidas`
 
-### [ ] 6. Publicação e encerramento
+### [x] 6. Publicação e encerramento
 
 - Arquivos: `phases/phase3.md`, `CLAUDE.md`, `docs/decisoes.md`
 - O que fazer: lint, tipos, testes e build. Push e `npx wrangler deploy`. Depois, a lista "Ao terminar uma fase" do `CLAUDE.md`.
