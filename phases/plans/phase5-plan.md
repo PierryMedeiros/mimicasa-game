@@ -55,7 +55,7 @@ A lógica que não depende de tela começa pelo teste, nas tarefas 1 a 3.
 - Como verificar: casas à mesma distância ao longo do caminho; Início e Fim onde as imagens mostram; tudo dentro da área do tabuleiro; linhas que vão e voltam; peões da mesma casa sem posição repetida.
 - Commit: `feat(tabuleiro): calcula o centro e a direção das casas`
 
-### [ ] 2. Pulo do peão
+### [x] 2. Pulo do peão
 
 - Arquivos: criar `src/componentes/tabuleiro/pulo.ts` e teste
 - O que fazer: a receita de `docs/animacoes-e-sons.md`: 0,34 s por casa, altura em seno, estica no ar e achata 8% ao tocar o chão, por 80 ms. A variante de movimento reduzido vai em linha reta.
