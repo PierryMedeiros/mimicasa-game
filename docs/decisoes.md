@@ -143,3 +143,13 @@ Consequência: o push na `main` não publica mais. O site também é publicado a
 | Cortinas | Abrem ao começar e ao continuar uma partida | Nos dois casos, o palco estava fechado |
 | Nome do time nas frases | Ganha "Time" quando não tem | A frase fica certa com qualquer nome |
 | Peões e sanefa | Os peões passam na frente da sanefa | Na linha de cima da partida completa, ela cobria a cabeça deles |
+
+### 22/12/2026: dado de números junto com a categoria
+
+**Decidido pelo usuário**
+
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Dado de números | Rola junto com o de letras, no começo da rodada. Antes, rolava depois do acerto | Gera expectativa: a sala já sabe quanto a rodada vale |
+
+Consequências: no empate, o desempate vale as mesmas casas. Na casa de escolha, o dado rola depois da escolha. Desfazer um resultado não muda o número. As partidas salvas com o formato anterior são descartadas.

@@ -58,8 +58,8 @@ O tabuleiro aparece e cada time rola o dado, um depois do outro, automaticamente
 ### 4. Tabuleiro
 Imagens: `01`, `02` e `03`.
 - À esquerda, a trilha com os peões. À direita, sob o holofote: time, nome do mímico, peão grande e botão.
-- Casa comum: "Sortear categoria". O dado de letras rola e a categoria aparece por extenso.
-- Escolha a categoria: seis botões com letra e nome.
+- Casa comum: "Sortear categoria". Os dois dados rolam juntos, lado a lado. A categoria aparece por extenso, com "vale 4 casas".
+- Escolha a categoria: seis botões com letra e nome. Depois da escolha, rola só o dado de números.
 - Em casa especial, um aviso diz "Todos jogam" ou "Escolha a categoria", e o painel explica quem faz para quem: "Marise" e, embaixo, "e Pierry fazem a mímica, cada um para o seu time". Os botões de resultado ficam sob a pergunta "Quem acertou primeiro?".
 - Embaixo: "Depois: Pedro, do Time Azul". Some na escolha da categoria, para caber a lista.
 - Nome longo diminui até 28 px e, se ainda não couber, quebra em duas linhas. Time sem "Time" no nome ganha a palavra nas frases: "Depois: Pedro, do Time Os Bons".
@@ -82,7 +82,7 @@ Imagem: `05-mimica.png`. Ampulheta, cronômetro, time que adivinha, mímico e ca
 - **Todos jogam:** imagem `08-quem-acertou.png`. Um cartão por time, "Empate" e "Ninguém". Empate abre a marcação dos times empatados, com no mínimo dois.
 
 ### 9. Movimento
-Volta ao tabuleiro. O dado de números rola grande no painel, o peão anda casa por casa e a casa de chegada pisca uma vez. Sem botão, e Espaço não faz nada. Recarregar no meio repete o dado e o passeio.
+Volta ao tabuleiro. O painel mostra "Acertou!", o dado da rodada e "Anda 4 casas". Depois de um instante, o peão anda casa por casa e a casa de chegada pisca uma vez. Sem botão, e Espaço não faz nada. Recarregar no meio repete o passeio.
 
 ### 10. Vitória
 Imagem: `09-vitoria.png`. Peão gigante, confete, nome do time e dos jogadores. Botões "Jogar de novo", que leva à nova partida com os mesmos times, e "Início". "Desfazer" aparece menor.

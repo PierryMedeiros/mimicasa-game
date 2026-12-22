@@ -15,7 +15,7 @@
 | Abrir as cortinas | As duas metades correm para os lados e revelam o tabuleiro | 1,2 s |
 | Troca da vez | O holofote apaga, o painel troca e o holofote acende no novo mímico | 0,7 s |
 | Dado de letras | Gira trocando de face e para com um quique | 1,0 s |
-| Dado de números | Igual, maior, no centro do painel | 1,0 s |
+| Dado de números | Igual, ao lado do de letras e ao mesmo tempo | 1,0 s |
 | Peão andando | Um pulo por casa, em arco | 0,34 s por casa |
 | Chegada do peão | A casa acende e o peão assenta | 0,3 s |
 | Anúncio "Todos jogam" | O fundo vermelho entra de baixo e os mímicos saltam para a cena, um por vez | 0,8 s |
