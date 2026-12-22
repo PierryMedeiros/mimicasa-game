@@ -43,7 +43,7 @@ Nas tarefas 2 a 10, o teste vem primeiro e precisa falhar antes de a regra ser e
 - Como verificar: `pnpm typecheck` e `pnpm lint`.
 - Commit: `feat(regras): define os tipos da partida`
 
-### [ ] 2. Tabuleiros
+### [x] 2. Tabuleiros
 
 - Arquivos: criar `src/regras/tabuleiros.ts` e `src/regras/tabuleiros.test.ts`
 - O que fazer: os três tamanhos com as casas da seção 2 das regras, `casaFinal(tamanho)` e `tipoDaCasa(tamanho, casa)`.
