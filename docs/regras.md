@@ -6,7 +6,7 @@ Este documento manda na lógica da partida. O motor em `src/regras/` implementa 
 
 - De 2 a 4 times: Laranja, Azul, Verde e Rosa. O nome do time pode ser trocado, a cor não.
 - Cada time tem no mínimo 2 e no máximo 8 jogadores. Os times podem ter tamanhos diferentes.
-- O mímico roda dentro do time, na ordem do cadastro. O próximo assume sempre que o time termina uma rodada em que fez mímica, tenha acertado ou não.
+- O mímico roda dentro do time, na ordem do cadastro. O próximo assume sempre que o time termina uma rodada em que fez mímica, tenha acertado ou não. Vale para toda mímica, inclusive as de "Todos jogam" na vez de outro time.
 
 ## 2. Tabuleiro
 
@@ -25,9 +25,10 @@ Tipos de casa:
 | Comum | Só o time da vez | Dado de letras |
 | Todos jogam | Todos os times | Dado de letras |
 | Escolha a categoria | Todos os times | O time da vez escolhe |
-| Início e Fim | Todos os times | Dado de letras |
+| Início | Só o time da vez, como em casa comum | Dado de letras |
+| Fim | Ninguém: quem chega vence | |
 
-**O tipo da rodada depende sempre da casa onde está o peão do time da vez.** Um time que continua numa casa especial faz outra rodada especial na próxima vez que jogar.
+**O tipo da rodada depende sempre da casa onde está o peão do time da vez.** Um time que continua numa casa especial faz outra rodada especial na próxima vez dele.
 
 Vários peões podem ocupar a mesma casa.
 
@@ -51,7 +52,7 @@ O baralho é de **palavras, não de frases**. Os critérios estão em `docs/pala
 1. Todos os peões ficam no Início.
 2. Cada time rola o dado de números. O maior resultado começa. Empate no maior: só os empatados rolam de novo.
 3. A ordem dos turnos é a do cadastro, a partir do time que começou, em círculo.
-4. A primeira rodada é "Todos jogam", porque o Início é uma casa especial.
+4. A primeira rodada é comum, só do time que tirou o maior dado.
 
 ## 5. Rodada normal
 
@@ -65,11 +66,11 @@ Resultado:
 
 | O que aconteceu | Efeito |
 |---|---|
-| "Acertou!" antes do tempo | O tempo para. O peão anda o que o dado de números já mostrou, e **o mesmo time joga de novo**, já com outro mímico |
-| O tempo acabou | Toca o alarme e o jogo pergunta "Seu time acertou?". Sim vale como acerto. Não passa a vez |
+| "Acertou!" antes do tempo | O tempo para. O peão anda o que o dado de números já mostrou, e a vez passa |
+| O tempo acabou | Toca o alarme e o jogo pergunta "Seu time acertou?". Sim vale como acerto, e não, como erro |
 | "Desistir" | Vale como erro, antes ou depois de "Começar". O peão fica e a vez passa |
 
-A vez passa para o próximo time na ordem dos turnos. **O número do dado só vale para quem acertar.** Se ninguém acertar, ele se perde, e a próxima rodada tem outro. Quem recebe a vez joga da casa em que está.
+**A vez passa sempre para o próximo time na ordem dos turnos, com acerto ou erro.** Assim, todos os times têm o mesmo número de vezes, com no máximo uma de diferença. **O número do dado só vale para quem acertar.** Se ninguém acertar, ele se perde, e a próxima rodada tem outro. Quem recebe a vez joga da casa em que está.
 
 ## 6. Rodada "Todos jogam"
 
@@ -80,24 +81,38 @@ A vez passa para o próximo time na ordem dos turnos. **O número do dado só va
 
 | Resposta | Efeito |
 |---|---|
-| Um time | Esse time anda o que o dado da rodada mostrou e **fica com a vez**, mesmo que a casa fosse de outro time |
+| Um time | Esse time anda o que o dado da rodada mostrou, mesmo que a vez fosse de outro |
 | Empate | O jogo pede para marcar os times empatados. Nova palavra, **da mesma categoria**, só entre eles, com os mesmos mímicos e valendo as mesmas casas |
-| Ninguém | Ninguém anda. A vez passa para o próximo time depois do time da vez |
+| Ninguém | Ninguém anda |
+
+Em todos os casos, terminada a rodada, a vez passa para o próximo time depois do time da vez. Acertar não dá a vez, e errar não tira.
 
 "Todos desistem" vale como "Ninguém". Os mímicos só rodam quando a rodada termina de vez, depois do desempate. Roda o de todos os times, uma vez só, inclusive o de quem saiu no empate, porque ele atuou na primeira palavra.
 
 ## 7. Vitória
 
-- Não é preciso número exato para chegar ao Fim. O que sobrar do dado é ignorado.
-- Chegar ao Fim não vence. O time no Fim precisa **estar com a vez e ser o primeiro a acertar** uma rodada "Todos jogam".
-- Como quem acerta continua jogando, o time que acaba de chegar ao Fim já tenta a vitória na rodada seguinte.
-- Se outro time acertar primeiro, a vez vai para ele. O time no Fim tenta de novo na próxima vez que jogar.
-- Se um time que está no Fim acertar primeiro numa rodada de outro time, ele não vence nem anda. Ele ganha a vez e tenta a vitória na rodada seguinte.
+- **Vence o primeiro time que chegar ao Fim, na hora.** A partida acaba quando o peão termina o passeio.
+- Não é preciso número exato. O que sobrar do dado é ignorado.
+- Vale também na vez de outro time: quem acerta primeiro em "Todos jogam" e chega ao Fim vence.
+- Os outros times não completam a volta.
+
+### Exemplo
+
+Time Laranja com Mirella e Pierry, Time Azul com Beto e Marise. O Laranja tirou o maior dado.
+
+| Rodada | Casa de quem joga | Quem faz a mímica | Resultado | Efeito |
+|---|---|---|---|---|
+| 1 | Início | Mirella | Acertou | O Laranja anda. A vez passa |
+| 2 | Início | Beto | Errou | O Azul fica. A vez passa |
+| 3 | Comum | Pierry | Acertou | O Laranja anda. A vez passa |
+| 4 | Todos jogam, do Azul | Marise e Mirella | O Laranja acerta primeiro | O Laranja anda. A vez passa |
+| 5 | Comum | Pierry | Acertou | O Laranja chega ao Fim e vence |
 
 ## 8. Desfazer
 
 - Corrige um clique errado no resultado da última rodada.
 - Fica disponível desde o resultado até a próxima categoria ser definida.
+- Devolve também a vez, os mímicos e o peão para como estavam.
 - Volta para a pergunta do resultado, com a mesma palavra, para marcar de novo. Na rodada normal é "Seu time acertou?", na especial é "Quem acertou primeiro?".
 - Se o último resultado foi "Desistir", volta para a carta, com a mesma palavra e o tempo cheio. Por isso, a palavra não aparece sozinha: quem escolhe "Ver a palavra" não pode mais desfazer.
 - "Empate" também pode ser desfeito, até alguém apertar "Começar" no desempate. Volta para "Quem acertou primeiro?", com a palavra de antes.
@@ -120,14 +135,15 @@ O jogo mostra estas regras em "Como jogar". Quem cobra é a sala.
 | `categoria` | Tabuleiro, time da vez e botão de sortear ou escolher | `carta` |
 | `carta` | QR code ou "olhos fechados" | `mimica`, ou `categoria` se desistir |
 | `mimica` | Ampulheta correndo | `movimento`, `confirmacao` ou `categoria` se desistir |
-| `confirmacao` | "Seu time acertou?" ou "Quem acertou primeiro?" | `movimento`, `carta` (empate), `categoria` ou `fim` |
-| `movimento` | Peão anda | `categoria` |
+| `confirmacao` | "Seu time acertou?" ou "Quem acertou primeiro?" | `movimento`, `carta` (empate) ou `categoria` |
+| `movimento` | Peão anda | `categoria`, ou `fim` se chegou ao Fim |
 | `fim` | Vitória | nova partida |
 
 Detalhes que costumam gerar erro:
 
 - Na rodada especial, "Acertou!" para o tempo e vai para `confirmacao`. Na normal, vai direto para `movimento`.
-- Um time no Fim que ganha a vez vai direto para `categoria`, sem movimento: o número do dado se perde.
+- A vez passa já no resultado. Durante o `movimento`, quem anda pode não ser o time da vez.
+- A vitória só vale no fim do `movimento`. Desfazer durante o passeio de chegada também volta para a pergunta.
 - Na casa "Escolha a categoria", o dado de números rola logo depois da escolha.
 - Uma partida retomada no meio da mímica volta para `carta`, com a mesma palavra e o tempo cheio.
 - O histórico de palavras não volta atrás ao desfazer.
