@@ -102,7 +102,7 @@ Nas tarefas 2 a 10, o teste vem primeiro e precisa falhar antes de a regra ser e
 - Como verificar: um teste para cada resultado, "Acertou!", "Sim", "Não", "Desistir" na carta, "Desistir" na mímica, time, "Empate", "Ninguém" e vitória. Cada um confere fase, palavra, posições, vez e mímicos. Desfazer duas vezes não faz nada na segunda.
 - Commit: `feat(regras): desfaz o último resultado`
 
-### [ ] 10. Seletores e retomada
+### [x] 10. Seletores e retomada
 
 - Arquivos: alterar `src/regras/seletores.ts`; criar `src/regras/seletores.test.ts`, `src/regras/retomar.ts` e `src/regras/retomar.test.ts`
 - O que fazer: `proximoAJogar` e `casasDoCaminho`, que lista as casas por onde o peão passa, da seguinte até a de chegada. Completar os testes dos seletores da tarefa 4. `retomar` devolve a partida para a carta se ela parou na mímica e não mexe nas outras fases.

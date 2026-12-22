@@ -1,5 +1,5 @@
 import { tipoDaCasa } from './tabuleiros.ts'
-import type { Participante, Partida, Time, TimeId, TipoDeRodada } from './tipos.ts'
+import type { Movimento, Participante, Partida, Time, TimeId, TipoDeRodada } from './tipos.ts'
 
 export function buscarTime(partida: Partida, id: TimeId): Time {
   const time = partida.times.find((candidato) => candidato.id === id)
@@ -26,4 +26,18 @@ export function mimicosDaRodada(partida: Partida): Participante[] {
   const times =
     tipoDaRodada(partida) === 'todos' ? partida.times : [buscarTime(partida, partida.timeDaVez)]
   return times.map((time) => ({ time: time.id, mimico: time.jogadores[time.proximoMimico] }))
+}
+
+/** Quem faz a próxima mímica se a vez passar ao fim desta rodada. */
+export function proximoAJogar(partida: Partida): Participante {
+  const time = timeDepoisDaVez(partida)
+  // Em "Todos jogam", o mímico atual desse time já está atuando e vai dar lugar ao seguinte.
+  const avanco = tipoDaRodada(partida) === 'todos' ? 1 : 0
+  const mimico = time.jogadores[(time.proximoMimico + avanco) % time.jogadores.length]
+  return { time: time.id, mimico }
+}
+
+/** Casas por onde o peão passa, da seguinte até a de chegada. */
+export function casasDoCaminho({ de, para }: Movimento): number[] {
+  return Array.from({ length: para - de }, (_, i) => de + i + 1)
 }
