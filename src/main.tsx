@@ -4,13 +4,24 @@ import '@fontsource/bowlby-one'
 import '@fontsource-variable/lexend'
 import './estilos/tokens.css'
 import './estilos/base.css'
+import { codigoNoEndereco } from './carta/endereco.ts'
 import { NOME_DO_JOGO } from './marca.ts'
-import { Jogo } from './telas/Jogo.tsx'
 
 document.title = NOME_DO_JOGO
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <Jogo />
-  </StrictMode>,
-)
+const raiz = createRoot(document.getElementById('root')!)
+
+/** O celular baixa só a carta, e o notebook, só o jogo. */
+async function abrir() {
+  const ehCarta = codigoNoEndereco(window.location.hash) !== null
+  const Pagina = ehCarta
+    ? (await import('./carta/Carta.tsx')).Carta
+    : (await import('./telas/Jogo.tsx')).Jogo
+  raiz.render(
+    <StrictMode>
+      <Pagina />
+    </StrictMode>,
+  )
+}
+
+void abrir()

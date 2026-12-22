@@ -80,7 +80,7 @@ A lógica sem tela começa pelo teste, nas tarefas 1 a 4.
 - Como verificar: testes com "Time Azul" e "Os Bons". Depois de acerto, "Não" e desistência, na carta e na mímica.
 - Commit: `feat(partida): escreve as frases da rodada`
 
-### [ ] 5. Página do celular
+### [x] 5. Página do celular
 
 - Arquivos: criar `src/carta/Carta.tsx`, `src/carta/Carta.module.css` e `src/carta/tamanho.ts` com teste; alterar `src/main.tsx`
 - O que fazer: `main.tsx` escolhe entre jogo e carta com `import()`. A carta abre escondida, com "Mostrar palavra" e "Esconder palavra", categoria e lembrete das regras. Link inválido mostra a mensagem de `docs/ux-ui.md`.
