@@ -105,7 +105,7 @@ O conjunto foi ensaiado em 22/12/2026 fora do projeto, a partir do modelo do Vit
 - Como verificar: junto com a tarefa 8, que coloca o palco na tela. Aqui, tipos, lint, teste e build.
 - Commit: `feat(telas): cria o palco com cortina e holofote`
 
-### [ ] 8. Página provisória
+### [x] 8. Página provisória
 
 - Arquivos: criar `src/telas/provisoria/Provisoria.tsx` e `Provisoria.module.css`; alterar `src/main.tsx`
 - O que fazer: `Palco` com o holofote em `centro 960, topo 220, base 620`, os valores da tela da carta, e o `NOME_DO_JOGO` em um `h1`, Bowlby One, 170 px, `--creme`, centralizado. Uma linha de apoio em Lexend, "Em breve, a mímica sobe ao palco.", em 42 px e `--texto-suave`, para provar a segunda fonte. `main.tsx` passa a mostrar essa tela.
