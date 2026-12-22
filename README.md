@@ -1,0 +1,34 @@
+# Mimicasa
+
+Jogo de mímica com tabuleiro para jogar em família. O notebook roda o jogo no navegador, a TV mostra a imagem por HDMI e quem faz a mímica vê a palavra secreta no próprio celular, por QR code.
+
+É um site estático: sem servidor, sem conta e sem banco de dados.
+
+O jogo está em construção. Por enquanto, a página mostra só o palco com o logo.
+
+## Como rodar
+
+Você precisa do Node, na versão do arquivo `.node-version`, e do pnpm, na versão do campo `packageManager` do `package.json`.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Depois, abra `http://localhost:5173` no navegador.
+
+## Comandos
+
+| Comando          | O que faz                          |
+| ---------------- | ---------------------------------- |
+| `pnpm dev`       | Roda o jogo no notebook            |
+| `pnpm test`      | Roda os testes                     |
+| `pnpm typecheck` | Confere os tipos                   |
+| `pnpm lint`      | Procura problemas no código        |
+| `pnpm format`    | Formata o código                   |
+| `pnpm build`     | Gera o site estático em `dist/`    |
+| `pnpm preview`   | Abre no navegador o site já gerado |
+
+## Publicação
+
+Cada push na `main` publica o site no Cloudflare Workers.

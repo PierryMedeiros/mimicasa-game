@@ -115,7 +115,7 @@ O conjunto foi ensaiado em 22/12/2026 fora do projeto, a partir do modelo do Vit
   - Fontes: todas as requisições vão para o próprio endereço, `document.fonts.check` confirma as duas famílias e o console não tem erro.
 - Commit: `feat(telas): mostra o logo na página provisória`
 
-### [ ] 9. README
+### [x] 9. README
 
 - Arquivos: criar `README.md`
 - O que fazer: o que é o jogo, o que é preciso ter (Node e pnpm), como rodar e a tabela de comandos. Sem citar ferramenta de IA.
