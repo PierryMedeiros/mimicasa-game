@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { comTime, emLista, quantasCasas } from './textos.ts'
+import { comTime, emLista, mimicaEmGrupo, quantasCasas } from './textos.ts'
 
 test.each([
   ['Time Azul', 'Time Azul'],
@@ -21,4 +21,13 @@ test.each([
 test('casas no singular e no plural', () => {
   expect(quantasCasas(1)).toBe('1 casa')
   expect(quantasCasas(6)).toBe('6 casas')
+})
+
+// Lido logo abaixo do nome de quem está com a vez.
+test.each([
+  [['Pierry'], 'e Pierry fazem a mímica, cada um para o seu time'],
+  [['Pierry', 'Caio'], 'com Pierry e Caio, cada um para o seu time'],
+  [['Pierry', 'Caio', 'Eva'], 'com Pierry, Caio e Eva, cada um para o seu time'],
+])('com %o, a rodada especial explica quem faz para quem', (outros, texto) => {
+  expect(mimicaEmGrupo(outros)).toBe(texto)
 })

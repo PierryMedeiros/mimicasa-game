@@ -4,7 +4,7 @@ import { tipoDaCasa } from '../../regras/tabuleiros.ts'
 import type { Partida } from '../../regras/tipos.ts'
 import { NomeDoTime } from './NomeDoTime.tsx'
 import estilos from './Painel.module.css'
-import { emLista } from './textos.ts'
+import { mimicaEmGrupo } from './textos.ts'
 
 /** Topo do painel: o time da vez e quem faz a mímica. */
 export function QuemJoga({ partida }: { partida: Partida }) {
@@ -12,7 +12,9 @@ export function QuemJoga({ partida }: { partida: Partida }) {
   const mimicos = mimicosDaRodada(partida)
   const mimico = mimicos.find((participante) => participante.time === time.id)?.mimico ?? ''
   const outros = mimicos.filter((participante) => participante.time !== time.id)
-  const escolhe = tipoDaCasa(partida.tamanho, time.posicao) === 'escolha'
+  // Depois da escolha, é uma rodada "Todos jogam" como as outras.
+  const escolhe =
+    partida.fase === 'categoria' && tipoDaCasa(partida.tamanho, time.posicao) === 'escolha'
 
   return (
     <>
@@ -25,7 +27,7 @@ export function QuemJoga({ partida }: { partida: Partida }) {
       ) : (
         <>
           <p className={`${estilos.apoio} ${estilos.companhia}`}>
-            faz a mímica com {emLista(outros.map((outro) => outro.mimico))}
+            {mimicaEmGrupo(outros.map((outro) => outro.mimico))}
           </p>
           <p
             className={estilos.aviso}

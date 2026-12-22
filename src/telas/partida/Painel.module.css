@@ -34,6 +34,12 @@
   font-size: var(--tamanho-mimico-grande);
 }
 
+/* Nas rodadas especiais há mais texto embaixo do nome. */
+.mimico:has(+ .companhia) {
+  height: 96px;
+  margin: 16px 0 6px;
+}
+
 .apoio {
   color: var(--texto-suave);
   font-size: 38px;
@@ -101,6 +107,16 @@
   align-items: center;
   gap: 18px;
   font-size: 44px;
+}
+
+.pergunta {
+  margin-top: 12px;
+  font-size: 32px;
+  white-space: nowrap;
+}
+
+.pergunta + .lista {
+  margin-top: 14px;
 }
 
 .lista {

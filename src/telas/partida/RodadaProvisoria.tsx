@@ -32,6 +32,7 @@ export function RodadaProvisoria({ partida }: { partida: Partida }) {
           />
         </h2>
       </div>
+      {rodada.tipo === 'todos' && <h2 className={estilos.pergunta}>Quem acertou primeiro?</h2>}
       <div className={estilos.lista}>
         {rodada.tipo === 'normal' ? (
           <>
