@@ -4,7 +4,7 @@ Jogo de mímica com tabuleiro para jogar em família. O notebook roda o jogo no 
 
 É um site estático: sem servidor, sem conta e sem banco de dados.
 
-O jogo está em construção. Por enquanto, a página mostra só o palco com o logo.
+Jogam de 2 a 4 times, com 2 a 8 pessoas em cada. As regras estão em `docs/regras.md`, e o jogo tem um resumo em "Como jogar".
 
 ## Como rodar
 

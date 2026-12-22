@@ -70,6 +70,7 @@ Leia só o que a tarefa pede. Cada arquivo de fase diz quais ler.
 | `docs/animacoes-e-sons.md` | Antes de animar algo ou mexer em som |
 | `docs/palavras.md` | Antes de mexer nas palavras ou no sorteio |
 | `docs/decisoes.md` | Para saber por que algo é como é |
+| `docs/teste-na-tv.md` | Para testar na sala, com TV, som e celulares |
 | `docs/referencias/` | Imagens de cada tela e `telas.html`, com o desenho em SVG |
 
 Em caso de conflito: `regras.md` vence nas regras do jogo e `design-artistico.md` vence na aparência. Se dois documentos se contradisserem, pare e pergunte.
