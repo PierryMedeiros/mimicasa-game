@@ -86,3 +86,11 @@ O resto da decisão anterior continua valendo: publicar na fase 1, plano gratuit
 | Fluxo entre fases | Com o ok do usuário, a fase é encerrada e publicada, e a próxima já é planejada. A execução espera o "pode executar" | Menos idas e vindas |
 
 Consequência: o push na `main` não publica mais. O site também é publicado antes do teste do usuário, para ele testar no endereço real.
+
+### 22/12/2026: subdomínio da Cloudflare
+
+**Decidido pelo usuário**
+
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Subdomínio da conta | Fica `mimicasa`, e o jogo abre em `mimicasa.mimicasa.workers.dev` | O Wrangler registrou o nome no primeiro deploy, e o usuário aprovou o resultado. Trocar depois quebra os links já usados |

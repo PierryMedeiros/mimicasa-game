@@ -20,6 +20,8 @@
 
 Conjunto instalado, compilado e testado em 22/12/2026 com: React 19.3.1, Vite 8.4.5, TypeScript 7.1.2, Motion 15.0.3, Zustand 5.1.1, Howler 2.2.4, qrcode.react 4.2.0, Vitest 5.1.2, pnpm 10.28 e Node 22. O Wrangler 4.176.1 foi testado no mesmo dia, com pnpm 11.7.0 e Node 24.11.1, e exige Node 22.19 ou mais novo.
 
+Na fase 1 foram instalados Zustand 5.1.0 e o resto igual, porque o pnpm 11 segura versões recém-lançadas. Vale o que está no `pnpm-lock.yaml`.
+
 São versões recentes. Confira a documentação da versão instalada antes de usar uma API.
 
 **Hospedagem:** Cloudflare Workers, só com arquivos estáticos, no plano gratuito, desde a fase 1. Veja a seção Publicação.

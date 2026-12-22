@@ -52,13 +52,13 @@ Regras, telas reais, som, domínio próprio e divulgação.
 
 ## Critérios de pronto
 
-- [ ] `pnpm dev`, `pnpm build`, `pnpm test`, `pnpm typecheck` e `pnpm lint` terminam sem erro. O teste pode ser um só, simples.
-- [ ] `CLAUDE.md`, `.claude/`, `docs/`, `phases/` e `conteudo/` continuam intactos.
-- [ ] O palco mantém a proporção em janela larga, estreita e em tela cheia, sem barra de rolagem.
-- [ ] As duas fontes carregam com a internet desligada.
-- [ ] Nada do exemplo padrão do Vite sobrou.
-- [ ] `npx wrangler deploy --dry-run` passa depois do `pnpm build`.
-- [ ] O jogo abre no endereço publicado, e um novo `npx wrangler deploy` atualiza o site.
+- [x] `pnpm dev`, `pnpm build`, `pnpm test`, `pnpm typecheck` e `pnpm lint` terminam sem erro. O teste pode ser um só, simples.
+- [x] `CLAUDE.md`, `.claude/`, `docs/`, `phases/` e `conteudo/` continuam intactos.
+- [x] O palco mantém a proporção em janela larga, estreita e em tela cheia, sem barra de rolagem.
+- [x] As duas fontes carregam com a internet desligada.
+- [x] Nada do exemplo padrão do Vite sobrou.
+- [x] `npx wrangler deploy --dry-run` passa depois do `pnpm build`.
+- [x] O jogo abre no endereço publicado, e um novo `npx wrangler deploy` atualiza o site.
 
 ## Teste manual
 
@@ -71,4 +71,16 @@ Só o usuário pode testar:
 
 ## Registro
 
-Preencher ao concluir: data, o que mudou em relação ao plano, pendências.
+Concluída em 22/12/2026, com o ok do usuário.
+
+**No ar:** https://mimicasa.mimicasa.workers.dev
+
+**O que mudou em relação ao plano**
+
+- A publicação passou do Workers Builds, no painel, para `npx wrangler deploy`, no terminal. O push não publica.
+- O login comum do Wrangler não completou no WSL. Funcionou o login por código, com `--device`.
+- O Wrangler registrou sozinho o subdomínio `mimicasa` no primeiro deploy, antes de o usuário escolher. O usuário manteve o nome.
+
+**Pendências**
+
+- Consultar o nome "Mimicasa" no registro de marcas antes de divulgar o jogo.
