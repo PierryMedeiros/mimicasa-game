@@ -30,35 +30,35 @@ No fim, o jogo está provado na sala de verdade: TV, som, celulares e família. 
 
 ### Parte 1: preparar
 
-### [ ] 1. Tela sempre acesa
+### [x] 1. Tela sempre acesa
 
 - Arquivos: criar `src/telas/partida/telaAcesa.ts` com teste e `useTelaAcesa.ts`; alterar `src/telas/partida/TelaDaPartida.tsx`
 - O que fazer: pedir o bloqueio ao abrir a partida, pedir de novo quando a aba volta e soltar ao sair. Recusa do navegador é ignorada.
 - Como verificar: teste com um navegador falso para pedir, perder, pedir de novo, soltar e recusar. No site publicado, conferir que o bloqueio está ativo durante a partida e solto no Início.
 - Commit: `feat(telas): mantém a tela acesa durante a partida`
 
-### [ ] 2. Partida longa
+### [x] 2. Partida longa
 
 - Arquivos: só correções do que aparecer
 - O que fazer: uma partida completa, de 52 casas e 4 times, jogada pelo roteiro no navegador. Medir memória, quadros por segundo e elementos na página no começo e no fim.
 - Como verificar: a memória não cresce rodada após rodada, e os quadros do fim são como os do começo. O tempo de mímica é curto no roteiro, e isso fica dito.
 - Commit: `fix(...): ...`, se houver correção
 
-### [ ] 3. Limpeza
+### [x] 3. Limpeza
 
 - Arquivos: `src/estilos/tokens.css` e o que mais sobrar
 - O que fazer: tirar código, estilos e dependências sem uso. O levantamento achou um tamanho de fonte sem uso e alguns tipos exportados à toa. Todas as dependências estão em uso.
 - Como verificar: o levantamento repetido volta vazio. Lint, tipos, testes e build passam.
 - Commit: `refactor: remove o que ficou sem uso`
 
-### [ ] 4. Roteiro de teste
+### [x] 4. Roteiro de teste
 
 - Arquivos: criar `docs/teste-na-tv.md`; alterar a tabela de documentos do `CLAUDE.md`
 - O que fazer: ensaio e partida, passo a passo, com o que deve acontecer em cada item e um lugar para anotar. Inclui como ligar a tela cheia, como espelhar no Windows, como desligar o corte de imagem nas TVs e o que fazer se o som sair pelo notebook.
 - Como verificar: cada critério e pendência tem um item no roteiro. Seguir o roteiro no navegador, do começo ao fim, para ver se os nomes dos botões batem.
 - Commit: `docs: escreve o roteiro de teste na TV`
 
-### [ ] 5. Publicação para o ensaio
+### [x] 5. Publicação para o ensaio
 
 - O que fazer: lint, tipos, testes, build, push e `npx wrangler deploy`. Conferir no ar e entregar o roteiro ao usuário.
 - Como verificar: uma partida rápida no endereço publicado, com a tela acesa.
@@ -111,3 +111,11 @@ Quase toda a prova desta fase:
 - **O som atrasar pelo HDMI.** Muitas TVs têm um modo de jogo que reduz o atraso. Plano B: adiantar o passo do peão.
 - **A partida completa passar de 2 horas** e cansar. O roteiro sugere começar pela rápida. A duração da tabela foi simulada, e essa partida vai mostrar se está certa.
 - **Um celular antigo não abrir a carta.** "Olhos fechados" resolve na hora, e o modelo fica anotado para correção.
+
+## Resultado da parte 1
+
+- **Partida completa simulada:** 4 times, 65 rodadas, até a vitória, em 8 minutos de roteiro. A memória foi de 5,2 MB no começo a 6,6 MB no fim, e ficou entre 6,8 e 7,3 no meio. Sempre 62 quadros por segundo, sem erro no console. As mímicas duraram cerca de 1 segundo: aquecimento e horas de uso só aparecem na partida de verdade.
+- **Tela acesa:** a trava liga ao entrar na partida e solta ao encerrar, conferida no endereço publicado.
+- **Limpeza:** saíram um tamanho de fonte e 13 exportações sem uso. As cores dos times aparecem no levantamento, mas são usadas por nome montado no código.
+- **README:** ainda dizia que o jogo estava em construção. Foi corrigido já aqui.
+- O roteiro está em `docs/teste-na-tv.md`. As partes 2 e 3 esperam o ensaio do usuário.
