@@ -54,30 +54,16 @@ test('os pedidos ao time ficam certos com qualquer nome', () => {
 })
 
 test.each([
-  [2, 'A mesma palavra para os dois. Quem acertar primeiro leva a vez.'],
-  [3, 'A mesma palavra para os três. Quem acertar primeiro leva a vez.'],
-  [4, 'A mesma palavra para os quatro. Quem acertar primeiro leva a vez.'],
-])('com %i mímicos, o anúncio explica a rodada', (mimicos, apoio) => {
-  expect(textosDoAnuncio({ mimicos, desempate: false, podeVencer: null })).toEqual({
+  [2, 'os dois'],
+  [3, 'os três'],
+  [4, 'os quatro'],
+])('com %i mímicos, o anúncio explica a rodada', (mimicos, quantos) => {
+  expect(textosDoAnuncio(mimicos, false)).toEqual({
     titulo: 'Todos jogam!',
-    apoio,
+    apoio: `A mesma palavra para ${quantos}. Quem acertar primeiro anda.`,
   })
-})
-
-test('na rodada final, o anúncio diz quem pode vencer', () => {
-  expect(textosDoAnuncio({ mimicos: 2, desempate: false, podeVencer: 'Os Bons' })).toEqual({
-    titulo: 'Vale a vitória!',
-    apoio: 'A mesma palavra para os dois. Se o Time Os Bons acertar primeiro, vence!',
-  })
-})
-
-test('o desempate avisa que a palavra é nova', () => {
-  const base = { mimicos: 2, desempate: true }
-  expect(textosDoAnuncio({ ...base, podeVencer: null })).toEqual({
+  expect(textosDoAnuncio(mimicos, true)).toEqual({
     titulo: 'Desempate!',
-    apoio: 'Nova palavra, só para os dois. Quem acertar primeiro leva a vez.',
+    apoio: `Nova palavra, só para ${quantos}. Quem acertar primeiro anda.`,
   })
-  expect(textosDoAnuncio({ ...base, podeVencer: 'Time Azul' }).apoio).toBe(
-    'Nova palavra, só para os dois. Se o Time Azul acertar primeiro, vence!',
-  )
 })

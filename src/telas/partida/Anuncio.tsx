@@ -6,7 +6,7 @@ import { ALTURA_DO_PALCO, LARGURA_DO_PALCO } from '../../componentes/palco/escal
 import { Palco } from '../../componentes/palco/Palco.tsx'
 import { Peao } from '../../componentes/peao/Peao.tsx'
 import { TextoAjustado } from '../../componentes/texto-ajustado/TextoAjustado.tsx'
-import { buscarTime, mimicosDaRodada, valeVitoria } from '../../regras/seletores.ts'
+import { buscarTime, mimicosDaRodada } from '../../regras/seletores.ts'
 import type { Partida } from '../../regras/tipos.ts'
 import { useSom } from '../../sons/useSom.ts'
 import estilos from './Anuncio.module.css'
@@ -31,7 +31,7 @@ const CENAS: Record<number, { centros: number[]; facho: number; escala: number; 
   4: { centros: [270, 730, 1190, 1650], facho: 228, escala: 2.4, nome: 60 },
 }
 
-/** "Todos jogam!", "Vale a vitória!" ou "Desempate!", por cima da tela que vem depois. */
+/** "Todos jogam!" ou "Desempate!", por cima da tela que vem depois. */
 export function Anuncio(props: Props) {
   return (
     <CamadaDeAtalhos>
@@ -49,12 +49,7 @@ function Cena({ partida, pausado, aoFechar, aoAbrirMenu }: Props) {
 
   const mimicos = mimicosDaRodada(partida)
   const daVez = buscarTime(partida, partida.timeDaVez)
-  const podeVencer = valeVitoria(partida)
-  const { titulo, apoio } = textosDoAnuncio({
-    mimicos: mimicos.length,
-    desempate: partida.rodada?.desempate ?? false,
-    podeVencer: podeVencer ? daVez.nome : null,
-  })
+  const { titulo, apoio } = textosDoAnuncio(mimicos.length, partida.rodada?.desempate ?? false)
   const { centros, facho, escala, nome } = CENAS[mimicos.length]
 
   /** Cada mímico salta para a cena depois do anterior. */
@@ -99,7 +94,7 @@ function Cena({ partida, pausado, aoFechar, aoAbrirMenu }: Props) {
           <p className={estilos.apoio}>
             <TextoAjustado texto={apoio} tamanho={42} largura={1780} />
           </p>
-          {!podeVencer && <p className={estilos.vez}>A vez é do {comTime(daVez.nome)}</p>}
+          <p className={estilos.vez}>A vez é do {comTime(daVez.nome)}</p>
         </motion.div>
         {mimicos.map(({ time, mimico }, i) => (
           <motion.div

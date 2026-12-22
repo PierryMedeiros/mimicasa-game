@@ -1,5 +1,5 @@
 import { TextoAjustado } from '../../componentes/texto-ajustado/TextoAjustado.tsx'
-import { buscarTime, mimicosDaRodada, valeVitoria } from '../../regras/seletores.ts'
+import { buscarTime, mimicosDaRodada } from '../../regras/seletores.ts'
 import { tipoDaCasa } from '../../regras/tabuleiros.ts'
 import type { Partida } from '../../regras/tipos.ts'
 import { NomeDoTime } from './NomeDoTime.tsx'
@@ -28,11 +28,7 @@ export function QuemJoga({ partida }: { partida: Partida }) {
             {mimicaEmGrupo(outros.map((outro) => outro.mimico))}
           </p>
           <p className={`${estilos.aviso} ${escolhe ? estilos.escolha : ''}`}>
-            {escolhe
-              ? 'Escolha a categoria'
-              : valeVitoria(partida)
-                ? 'Vale a vitória!'
-                : 'Todos jogam'}
+            {escolhe ? 'Escolha a categoria' : 'Todos jogam'}
           </p>
         </>
       )}

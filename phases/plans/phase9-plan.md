@@ -45,28 +45,28 @@ Na rodada 4, os dois times usaram um mímico. Por isso, na 5, quem joga pelo Lar
 
 ## Tarefas
 
-### [ ] 1. Regras escritas
+### [x] 1. Regras escritas
 
 - Arquivos: `docs/regras.md`
 - O que fazer: reescrever as seções 2, 4, 5, 6, 7, 8 e 10 com a regra nova e o exemplo deste plano. A seção 11 fica para a tarefa 5.
 - Como verificar: reler contra as quatro decisões do usuário. Os testes da tarefa 2 saem deste texto.
 - Commit: `docs: escreve a regra do rodízio entre os times`
 
-### [ ] 2. Motor
+### [x] 2. Motor
 
 - Arquivos: `src/regras/reduzir.ts`, `src/regras/seletores.ts` e os testes de `src/regras/`
 - O que fazer: começar pelos testes. A vez passa em todo resultado. Início vira rodada comum. O passeio que termina no Fim leva à vitória. Sai `valeVitoria`.
 - Como verificar: cada regra com teste de nome próprio, e o exemplo da tabela como teste inteiro. A simulação de 1.000 partidas ganha três provas: a diferença de vezes entre os times nunca passa de uma, ninguém repete a mímica antes de o time todo fazer, e o vencedor é sempre quem acabou de chegar ao Fim. Os testes da regra antiga são trocados porque a regra mudou, e a lista deles fica anotada neste plano.
 - Commit: `feat(regras)!: alterna os times a cada rodada`
 
-### [ ] 3. Partida salva
+### [x] 3. Partida salva
 
 - Arquivos: `src/estado/partida.ts`, `src/estado/validarPartida.ts` e os testes
 - O que fazer: versão 3. Peão no Fim só é válido no passeio de chegada e na vitória.
 - Como verificar: partida da versão 2 é ignorada, e o Início mostra "Jogar". Recarregar em cada fase continua funcionando, inclusive no passeio que vence.
 - Commit: `feat(estado): descarta partidas com a regra antiga`
 
-### [ ] 4. Telas e textos
+### [x] 4. Telas e textos
 
 - Arquivos: em `src/telas/partida/`, `textos.ts`, `cena.ts`, `Anuncio.tsx`, `QuemJoga.tsx`, `PeaoAndando.tsx` e `rodada/QuemAcertou.tsx`, com os testes; `src/telas/como-jogar/ComoJogar.tsx`
 - O que fazer: tirar "leva a vez", "ganha a vez" e "Vale a vitória!". A luz do painel acompanha quem anda e depois acende no próximo time. "Como jogar" explica o rodízio e a chegada: "Acertando ou não, a vez passa" e "Quem chegar primeiro ao Fim vence".

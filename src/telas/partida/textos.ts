@@ -38,20 +38,15 @@ interface TextosDoAnuncio {
   apoio: string
 }
 
-interface Anuncio {
-  mimicos: number
-  desempate: boolean
-  /** Time que vence a partida se acertar primeiro. */
-  podeVencer: string | null
-}
-
-export function textosDoAnuncio({ mimicos, desempate, podeVencer }: Anuncio): TextosDoAnuncio {
-  const palavra = desempate
-    ? `Nova palavra, só para ${QUANTOS[mimicos]}.`
-    : `A mesma palavra para ${QUANTOS[mimicos]}.`
-  const premio = podeVencer
-    ? `Se o ${comTime(podeVencer)} acertar primeiro, vence!`
-    : 'Quem acertar primeiro leva a vez.'
-  const titulo = desempate ? 'Desempate!' : podeVencer ? 'Vale a vitória!' : 'Todos jogam!'
-  return { titulo, apoio: `${palavra} ${premio}` }
+export function textosDoAnuncio(mimicos: number, desempate: boolean): TextosDoAnuncio {
+  const quantos = QUANTOS[mimicos]
+  return desempate
+    ? {
+        titulo: 'Desempate!',
+        apoio: `Nova palavra, só para ${quantos}. Quem acertar primeiro anda.`,
+      }
+    : {
+        titulo: 'Todos jogam!',
+        apoio: `A mesma palavra para ${quantos}. Quem acertar primeiro anda.`,
+      }
 }

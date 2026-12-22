@@ -3,7 +3,7 @@ import type { Partida } from '../../regras/tipos.ts'
 import estilos from './Painel.module.css'
 import { comTime } from './textos.ts'
 
-/** Quem se prepara para jogar, se a vez passar. */
+/** Quem se prepara para jogar. */
 export function Depois({ partida }: { partida: Partida }) {
   const { time, mimico } = proximoAJogar(partida)
   return (

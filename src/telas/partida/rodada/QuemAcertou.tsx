@@ -6,7 +6,7 @@ import { RetratoDoPeao } from '../../../componentes/peao/RetratoDoPeao.tsx'
 import { TextoAjustado } from '../../../componentes/texto-ajustado/TextoAjustado.tsx'
 import { baralho } from '../../../estado/baralho.ts'
 import { agirSobre } from '../../../estado/partida.ts'
-import { buscarTime, numeroDoTime, valeVitoria } from '../../../regras/seletores.ts'
+import { buscarTime, numeroDoTime } from '../../../regras/seletores.ts'
 import type { Partida, Rodada, Time, TimeId } from '../../../regras/tipos.ts'
 import { tocar } from '../../../sons/sons.ts'
 import { CenaDaRodada } from './CenaDaRodada.tsx'
@@ -42,9 +42,8 @@ export function QuemAcertou({ partida, rodada, esgotada, aoAbrirMenu }: Props) {
       setMarcados(alternar(marcados, time))
       return
     }
-    // "Acertou!" já fez o som do acerto, e a vitória tem o dela.
-    const vence = valeVitoria(partida) && time === partida.timeDaVez
-    if (esgotada && !vence) tocar('acerto')
+    // "Acertou!" já fez o som do acerto.
+    if (esgotada) tocar('acerto')
     agirSobre(partida, { tipo: 'CONFIRMAR_TIME', time })
   }
 

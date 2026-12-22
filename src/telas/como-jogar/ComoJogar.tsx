@@ -32,7 +32,7 @@ const PASSOS = [
   {
     Desenho: DesenhoDoPasso,
     titulo: 'Acertou? Ande',
-    texto: 'O peão anda o que o dado vale e o time joga de novo. Errou, passa a vez.',
+    texto: 'O peão anda o que o dado vale. Acertando ou não, a vez passa.',
   },
   {
     Desenho: DesenhoDasCasas,
@@ -42,8 +42,8 @@ const PASSOS = [
   },
   {
     Desenho: DesenhoDoFim,
-    titulo: 'Vença no Fim',
-    texto: 'Com o peão no Fim, acerte primeiro na sua vez.',
+    titulo: 'Chegue ao Fim',
+    texto: 'O primeiro peão que chegar ao Fim vence, na hora.',
   },
 ]
 
