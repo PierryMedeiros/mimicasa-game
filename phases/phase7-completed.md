@@ -28,13 +28,13 @@ Sons e ajustes finos de acabamento.
 
 ## Critérios de pronto
 
-- [ ] Uma partida rápida vai do início à vitória sem nenhum elemento provisório.
-- [ ] O anúncio fica equilibrado com 2, 3 e 4 times.
-- [ ] Empate entre dois de três times leva só os dois para o desempate.
-- [ ] Time que vence a rodada de outro aparece claramente com a vez.
-- [ ] Time no Fim que perde a rodada tenta de novo na próxima vez.
-- [ ] Desfazer a vitória volta para a pergunta.
-- [ ] "Jogar de novo" abre a nova partida com os mesmos times.
+- [x] Uma partida rápida vai do início à vitória sem nenhum elemento provisório.
+- [x] O anúncio fica equilibrado com 2, 3 e 4 times.
+- [x] Empate entre dois de três times leva só os dois para o desempate.
+- [x] Time que vence a rodada de outro aparece claramente com a vez.
+- [x] Time no Fim que perde a rodada tenta de novo na próxima vez.
+- [x] Desfazer a vitória volta para a pergunta.
+- [x] "Jogar de novo" abre a nova partida com os mesmos times.
 
 ## Teste manual
 
@@ -44,4 +44,18 @@ Sons e ajustes finos de acabamento.
 
 ## Registro
 
-Preencher ao concluir: data, o que mudou em relação ao plano, pendências.
+Concluída em 22/12/2026, com o ok do usuário.
+
+**O que mudou em relação ao plano**
+
+- O anúncio abre por cima da tela seguinte, como o menu, e segura as teclas dela.
+- Com três ou quatro mímicos, o título da carta é "Mímicos, leiam o QR code", e os nomes ficam embaixo, com a cor de cada time.
+- Se a página não carregar, aparece "A página não abriu. Recarregue."
+
+**Para as próximas fases**
+
+- Fase 8: `Anuncio.tsx` e `Vitoria.tsx` são os lugares dos sons `todos.wav` e `vitoria.wav`.
+
+**Pendências**
+
+- As partidas inteiras foram jogadas só no Chromium. No Firefox, passaram os critérios de cada tela.
