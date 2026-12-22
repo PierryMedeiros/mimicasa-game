@@ -51,9 +51,9 @@ describe('desempate (regras, seção 6)', () => {
     expect(jogar(naPerguntaDoDesempate, venceu('laranja'))).toBe(naPerguntaDoDesempate)
   })
 
-  test('quem vence o desempate anda e fica com a vez', () => {
+  test('quem vence o desempate anda, e a vez segue a ordem de antes', () => {
     const partida = jogar(valendo(naPerguntaDoDesempate, 3), venceu('verde'))
-    expect(partida).toMatchObject({ fase: 'movimento', timeDaVez: 'verde' })
+    expect(partida).toMatchObject({ fase: 'movimento', timeDaVez: 'azul' })
     expect(posicoes(partida)).toEqual({ laranja: 3, azul: 4, verde: 10 })
   })
 
@@ -63,7 +63,7 @@ describe('desempate (regras, seção 6)', () => {
   })
 
   test('pode empatar de novo, com ainda menos times', () => {
-    const quatro = partidaCom({ laranja: 0, azul: 0, verde: 0, rosa: 0 })
+    const quatro = partidaCom({ laranja: 3, azul: 0, verde: 0, rosa: 0 })
     const partida = jogar(
       ateAPergunta(quatro),
       empate(['laranja', 'azul', 'rosa']),

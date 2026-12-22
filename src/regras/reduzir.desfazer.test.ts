@@ -16,12 +16,11 @@ const normal = partidaCom({ laranja: 1, azul: 4, verde: 7 })
 const cartaNormal = jogar(normal, CATEGORIA)
 const perguntaNormal = ateAPergunta(normal)
 
-const todos = partidaCom({ laranja: 3, azul: 25, verde: 7 })
+const todos = partidaCom({ laranja: 3, azul: 24, verde: 7 })
 const cartaTodos = jogar(todos, CATEGORIA)
 const perguntaTodos = ateAPergunta(todos)
 
-const noFim = partidaCom({ laranja: 25, azul: 4 })
-const perguntaDoFim = ateAPergunta(noFim)
+const perguntaDoFim = ateAPergunta(partidaCom({ laranja: 24, azul: 4 }))
 
 const cartaDoDesempate = jogar(perguntaTodos, EMPATE)
 const perguntaDoDesempate = jogar(cartaDoDesempate, COMECAR, TEMPO)
@@ -65,7 +64,7 @@ const RESULTADOS = [
     volta: perguntaTodos,
   },
   {
-    nome: 'time no Fim que ganhou a vez volta para "Quem acertou primeiro?"',
+    nome: 'quem vai chegar ao Fim na vez de outro volta para "Quem acertou primeiro?"',
     antes: perguntaTodos,
     acao: venceu('azul'),
     volta: perguntaTodos,
@@ -95,7 +94,7 @@ const RESULTADOS = [
     volta: perguntaDoDesempate,
   },
   {
-    nome: 'a vitória volta para "Quem acertou primeiro?"',
+    nome: 'o passeio da vitória volta para "Seu time acertou?"',
     antes: perguntaDoFim,
     acao: venceu('laranja'),
     volta: perguntaDoFim,
@@ -115,6 +114,15 @@ describe('desfazer (regras, seção 8)', () => {
   test('continua disponível depois que o peão termina de andar', () => {
     const partida = jogar(perguntaNormal, venceu('laranja'), ANDOU, DESFAZER)
     expect(partida).toEqual(perguntaNormal)
+  })
+
+  test.each([
+    { casa: 'comum', antes: perguntaDoFim, quem: 'laranja' as const },
+    { casa: 'especial, na vez de outro', antes: perguntaTodos, quem: 'azul' as const },
+  ])('a vitória em casa $casa volta para a pergunta, com a vez de antes', ({ antes, quem }) => {
+    const vitoria = jogar(antes, venceu(quem), ANDOU)
+    expect(vitoria).toMatchObject({ fase: 'fim', vencedor: quem })
+    expect(jogar(vitoria, DESFAZER)).toEqual(antes)
   })
 
   test('dá para marcar outro resultado depois de desfazer', () => {

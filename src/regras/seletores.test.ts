@@ -6,10 +6,8 @@ import {
   numeroDoTime,
   proximoAJogar,
   tipoDaRodada,
-  valeVitoria,
 } from './seletores.ts'
-import { casaFinal } from './tabuleiros.ts'
-import type { Acao, Tamanho, TimeId } from './tipos.ts'
+import type { Acao } from './tipos.ts'
 
 const DESISTIR: Acao = { tipo: 'DESISTIR' }
 
@@ -18,6 +16,10 @@ describe('tipo e mímicos da rodada, antes de a categoria sair', () => {
     const partida = partidaCom({ laranja: 1, azul: 3 })
     expect(tipoDaRodada(partida)).toBe('normal')
     expect(mimicosDaRodada(partida)).toEqual([{ time: 'laranja', mimico: 'Ana' }])
+  })
+
+  test('no Início, a rodada é comum', () => {
+    expect(tipoDaRodada(partidaCom({ laranja: 0, azul: 0 }))).toBe('normal')
   })
 
   test('em casa especial, mostra um mímico por time', () => {
@@ -30,7 +32,7 @@ describe('tipo e mímicos da rodada, antes de a categoria sair', () => {
   })
 })
 
-describe('próximo a jogar, se a vez passar', () => {
+describe('próximo a jogar', () => {
   test('na rodada normal, é o próximo mímico do próximo time', () => {
     expect(proximoAJogar(partidaCom({ laranja: 1, azul: 1 }))).toEqual({
       time: 'azul',
@@ -50,7 +52,7 @@ describe('próximo a jogar, se a vez passar', () => {
     expect(proximoAJogar(partida)).toEqual({ time: 'laranja', mimico: 'Ana' })
   })
 
-  test.each([1, 3])('é mesmo quem joga quando a vez passa, com o time na casa %i', (casa) => {
+  test.each([1, 3])('é mesmo quem joga em seguida, com o time na casa %i', (casa) => {
     const partida = partidaCom({ laranja: casa, azul: 1, verde: 1 })
     const esperado = proximoAJogar(partida)
     expect(proximoAJogar(jogar(partida, CATEGORIA))).toEqual(esperado)
@@ -68,29 +70,8 @@ describe('casas do caminho', () => {
   })
 })
 
-describe('rodada que vale a vitória', () => {
-  test.each<Tamanho>(['completa', 'media', 'rapida'])(
-    'só com o time da vez no Fim, na partida %s',
-    (tamanho) => {
-      const fim = casaFinal(tamanho)
-      expect(valeVitoria(partidaCom({ laranja: fim, azul: 1 }, { tamanho }))).toBe(true)
-      expect(valeVitoria(partidaCom({ laranja: fim - 1, azul: 1 }, { tamanho }))).toBe(false)
-      // O Fim do outro time não conta: a vez não é dele.
-      expect(valeVitoria(partidaCom({ laranja: 1, azul: fim }, { tamanho }))).toBe(false)
-    },
-  )
-
-  test('no desempate, só se o time da vez ainda disputa', () => {
-    const pergunta = ateAPergunta(partidaCom({ laranja: 25, azul: 1, verde: 1 }))
-    const empatar = (...times: TimeId[]) =>
-      jogar(pergunta, { tipo: 'CONFIRMAR_EMPATE', times, palavra: 'Pular' })
-    expect(valeVitoria(empatar('laranja', 'azul'))).toBe(true)
-    expect(valeVitoria(empatar('azul', 'verde'))).toBe(false)
-  })
-})
-
 test('o número do time não muda quando outro sai no empate', () => {
-  const pergunta = ateAPergunta(partidaCom({ laranja: 0, azul: 0, verde: 0 }))
+  const pergunta = ateAPergunta(partidaCom({ laranja: 3, azul: 0, verde: 0 }))
   const desempate = jogar(pergunta, {
     tipo: 'CONFIRMAR_EMPATE',
     times: ['laranja', 'verde'],

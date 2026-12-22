@@ -28,22 +28,22 @@ describe('resultado de "Todos jogam" (regras, seção 6)', () => {
     expect(jogar(naMimica, { tipo: 'ACERTOU' })).toEqual(naPergunta)
   })
 
-  test('o time da vez vence, anda e continua com a vez', () => {
+  test('o time da vez acerta primeiro e anda, e a vez passa', () => {
     const partida = jogar(naPergunta, venceu('laranja'))
     expect(partida).toMatchObject({
       fase: 'movimento',
-      timeDaVez: 'laranja',
+      timeDaVez: 'azul',
       movimento: { time: 'laranja', dado: 2, de: 3, para: 5 },
     })
   })
 
-  test('quem vence fica com a vez, mesmo sem ser o dono da casa', () => {
+  test('outro time acerta primeiro e anda, mas não ganha a vez', () => {
     const partida = jogar(valendo(naPergunta, 3), venceu('verde'), ANDOU)
-    expect(partida).toMatchObject({ fase: 'categoria', timeDaVez: 'verde' })
+    expect(partida).toMatchObject({ fase: 'categoria', timeDaVez: 'azul' })
     expect(posicoes(partida)).toEqual({ laranja: 3, azul: 4, verde: 10 })
   })
 
-  test('"Ninguém": ninguém anda e a vez vai para depois do time da vez', () => {
+  test('"Ninguém": ninguém anda, e a vez passa igual', () => {
     const partida = jogar(naPergunta, NINGUEM)
     expect(partida).toMatchObject({ fase: 'categoria', timeDaVez: 'azul', movimento: null })
     expect(posicoes(partida)).toEqual(posicoes(inicio))

@@ -72,6 +72,40 @@ function proximaAcao(partida: Partida, sorteio: Sorteio): Acao {
   }
 }
 
+/** Quantas vezes cada time teve a vez, e quantas mímicas cada pessoa fez. */
+interface Contas {
+  vezes: Record<string, number>
+  mimicas: Record<string, number[]>
+}
+
+function contasZeradas({ times }: Partida): Contas {
+  return {
+    vezes: Object.fromEntries(times.map(({ id }) => [id, 0])),
+    mimicas: Object.fromEntries(times.map(({ id, jogadores }) => [id, jogadores.map(() => 0)])),
+  }
+}
+
+/** `partida` é a situação de antes de a rodada terminar. */
+function somarRodada({ vezes, mimicas }: Contas, partida: Partida): Contas {
+  const atuou = (id: TimeId) => partida.rodada?.tipo === 'todos' || id === partida.timeDaVez
+  return {
+    vezes: { ...vezes, [partida.timeDaVez]: vezes[partida.timeDaVez] + 1 },
+    mimicas: Object.fromEntries(
+      partida.times.map(({ id, proximoMimico }) => [
+        id,
+        mimicas[id].map((feitas, i) => feitas + (atuou(id) && i === proximoMimico ? 1 : 0)),
+      ]),
+    ),
+  }
+}
+
+function injusticaEm({ vezes, mimicas }: Contas): string | null {
+  const diferenca = (numeros: number[]) => Math.max(...numeros) - Math.min(...numeros)
+  if (diferenca(Object.values(vezes)) > 1) return `vezes desiguais: ${JSON.stringify(vezes)}`
+  const repetiu = Object.entries(mimicas).find(([, feitas]) => diferenca(feitas) > 1)
+  return repetiu ? `alguém do ${repetiu[0]} repetiu a mímica antes dos outros` : null
+}
+
 function acaoForaDeHora(partida: Partida): Acao {
   return partida.fase === 'mimica' ? { tipo: 'COMECAR' } : { tipo: 'TEMPO_ESGOTADO' }
 }
@@ -87,11 +121,14 @@ function problemaEm(partida: Partida): string | null {
   if (!partida.times.some(({ id }) => id === partida.timeDaVez)) return 'time da vez não existe'
   if (partida.anterior?.anterior) return 'mais de um nível para desfazer'
   if ((partida.fase === 'fim') !== (partida.vencedor !== null)) return 'vencedor fora do fim'
+  const noFim = partida.times.filter(({ posicao }) => posicao === fim).map(({ id }) => id)
+  const podeEstar = partida.movimento?.time ?? partida.vencedor
+  if (noFim.some((id) => id !== podeEstar)) return `${noFim} no Fim, e a partida continua`
   return null
 }
 
 test(
-  '1.000 partidas inteiras terminam, sem travar nem tirar um peão do tabuleiro',
+  '1.000 partidas inteiras terminam, e todos os times têm a mesma chance de jogar',
   { timeout: 30_000 },
   () => {
     const visto: Record<string, number> = {}
@@ -105,6 +142,8 @@ test(
 
       let partida = novaPartida(semente, sorteio)
       let passos = 0
+      let contas = contasZeradas(partida)
+      let contasDeAntes = contas
       while (partida.fase !== 'fim' || (partida.anterior && sorteio.chance(0.1))) {
         if (++passos > LIMITE_DE_PASSOS) falhar('a partida não terminou')
 
@@ -114,10 +153,19 @@ test(
           partida.fase === 'fim' ? { tipo: 'DESFAZER' } : proximaAcao(partida, sorteio)
         const depois = reduzir(partida, acao)
         if (depois === partida) falhar(`${acao.tipo} não fez nada na fase ${partida.fase}`)
+        if (acao.tipo === 'DESFAZER') {
+          // Desfazer o empate não mexe nas contas: a rodada ainda não tinha terminado.
+          if (!partida.rodada) contas = contasDeAntes
+        } else if (partida.rodada && !depois.rodada) {
+          contasDeAntes = contas
+          contas = somarRodada(contas, partida)
+        }
+        if (depois.fase === 'fim' && partida.movimento?.time !== depois.vencedor)
+          falhar('venceu quem não acabou de chegar')
         partida = depois
         contar(acao.tipo)
 
-        const problema = problemaEm(partida)
+        const problema = problemaEm(partida) ?? injusticaEm(contas)
         if (problema) falhar(problema)
         if (passos % 10 === 0) expect(JSON.parse(JSON.stringify(partida))).toStrictEqual(partida)
       }

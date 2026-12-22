@@ -33,9 +33,9 @@ describe('acerto na rodada normal (regras, seção 5)', () => {
     expect(posicoes(partida)).toEqual({ laranja: 5, azul: 4, verde: 7 })
   })
 
-  test('quem acerta joga de novo, já com outro mímico', () => {
+  test('quem acerta anda, o mímico dele roda e a vez passa', () => {
     const partida = jogar(naMimica, ACERTOU, ANDOU)
-    expect(partida).toMatchObject({ fase: 'categoria', timeDaVez: 'laranja', movimento: null })
+    expect(partida).toMatchObject({ fase: 'categoria', timeDaVez: 'azul', movimento: null })
     expect(mimicosSeguintes(partida)).toEqual({ laranja: 'Marcos', azul: 'Pedro', verde: 'Caio' })
   })
 

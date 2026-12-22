@@ -14,18 +14,14 @@ describe('ordem dos turnos (regras, seção 4)', () => {
     expect(jogar(naOrdem, { tipo: 'DEFINIR_ORDEM', primeiro: 'rosa' })).toBe(naOrdem)
   })
 
-  test('a primeira rodada é "Todos jogam", porque o Início é casa especial', () => {
+  test('a primeira rodada é comum, só do time que começou', () => {
     const partida = jogar(naOrdem, { tipo: 'DEFINIR_ORDEM', primeiro: 'azul' }, CATEGORIA)
     expect(partida.rodada).toEqual({
-      tipo: 'todos',
+      tipo: 'normal',
       categoria: 'A',
       palavra: 'Correr',
       dado: 2,
-      participantes: [
-        { time: 'laranja', mimico: 'Ana' },
-        { time: 'azul', mimico: 'Pedro' },
-        { time: 'verde', mimico: 'Caio' },
-      ],
+      participantes: [{ time: 'azul', mimico: 'Pedro' }],
       desempate: false,
     })
   })
@@ -42,10 +38,8 @@ describe('categoria e carta (regras, seções 2 e 5)', () => {
   })
 
   test.each([
-    { casa: 0, nome: 'Início' },
     { casa: 3, nome: 'Todos jogam' },
     { casa: 6, nome: 'Escolha a categoria' },
-    { casa: 25, nome: 'Fim' },
   ])('na casa $nome, joga um mímico de cada time', ({ casa }) => {
     const partida = jogar(partidaCom({ laranja: casa, azul: 1 }), CATEGORIA)
     expect(partida.rodada).toMatchObject({

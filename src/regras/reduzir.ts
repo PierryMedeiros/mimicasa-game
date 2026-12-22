@@ -110,47 +110,41 @@ function desistir(partida: Partida): Partida {
   return perderRodada(partida, 'carta')
 }
 
+/** Quem chega ao Fim vence na hora. */
 function concluirMovimento(partida: Partida): Partida {
-  if (partida.fase !== 'movimento') return partida
-  return { ...partida, fase: 'categoria', movimento: null }
+  const { movimento } = partida
+  if (partida.fase !== 'movimento' || !movimento) return partida
+  return movimento.para === casaFinal(partida.tamanho)
+    ? { ...partida, fase: 'fim', movimento: null, vencedor: movimento.time }
+    : { ...partida, fase: 'categoria', movimento: null }
 }
 
-/** O vencedor fica com a vez. Fora do Fim, ele anda. No Fim, só vence se a vez já era dele. */
-function vencerRodada(partida: Partida, vencedor: TimeId): Partida {
+/** Quem acertou anda. O que sobra do dado depois do Fim é ignorado. */
+function vencerRodada(partida: Partida, time: TimeId): Partida {
   if (!partida.rodada) return partida
   const { dado } = partida.rodada
-  const encerrada = { ...encerrarRodada(partida, 'confirmacao'), timeDaVez: vencedor }
-  const fim = casaFinal(partida.tamanho)
-  const de = buscarTime(partida, vencedor).posicao
-
-  if (de === fim) {
-    return vencedor === partida.timeDaVez
-      ? { ...encerrada, fase: 'fim', vencedor }
-      : { ...encerrada, fase: 'categoria' }
-  }
-
-  // O que sobra do dado depois do Fim é ignorado.
-  const para = Math.min(de + dado, fim)
+  const de = buscarTime(partida, time).posicao
+  const para = Math.min(de + dado, casaFinal(partida.tamanho))
+  const encerrada = encerrarRodada(partida, 'confirmacao')
   return {
     ...encerrada,
-    times: encerrada.times.map((time) =>
-      time.id === vencedor ? { ...time, posicao: para } : time,
+    times: encerrada.times.map((outro) =>
+      outro.id === time ? { ...outro, posicao: para } : outro,
     ),
     fase: 'movimento',
-    movimento: { time: vencedor, dado, de, para },
+    movimento: { time, dado, de, para },
   }
 }
 
-/** Ninguém anda, e a vez passa para depois do time da vez. */
+/** Ninguém anda. */
 function perderRodada(partida: Partida, volta: FaseDeVolta): Partida {
-  return {
-    ...encerrarRodada(partida, volta),
-    timeDaVez: timeDepoisDaVez(partida).id,
-    fase: 'categoria',
-  }
+  return { ...encerrarRodada(partida, volta), fase: 'categoria' }
 }
 
-/** Troca o mímico de cada time que atuou, guarda a carta e deixa o resultado pronto para desfazer. */
+/**
+ * Passa a vez para o próximo time, com acerto ou erro, e troca o mímico de cada time que atuou.
+ * Guarda a carta e deixa o resultado pronto para desfazer.
+ */
 function encerrarRodada(partida: Partida, volta: FaseDeVolta): Partida {
   const atuou = (id: TimeId) => partida.rodada?.tipo === 'todos' || id === partida.timeDaVez
   return {
@@ -160,6 +154,7 @@ function encerrarRodada(partida: Partida, volta: FaseDeVolta): Partida {
         ? { ...time, proximoMimico: (time.proximoMimico + 1) % time.jogadores.length }
         : time,
     ),
+    timeDaVez: timeDepoisDaVez(partida).id,
     rodada: null,
     anterior: voltarPara(volta, partida),
   }

@@ -21,7 +21,7 @@ const ACOES: Record<Acao['tipo'], Acao> = {
 }
 
 const especial = partidaCom({ laranja: 3, azul: 4 })
-const noFim = partidaCom({ laranja: 25, azul: 4 })
+const pertoDoFim = partidaCom({ laranja: 24, azul: 4 })
 const naCarta = jogar(especial, CATEGORIA)
 
 const SITUACOES: Record<Fase, { partida: Partida; valem: Acao['tipo'][] }> = {
@@ -47,7 +47,7 @@ const SITUACOES: Record<Fase, { partida: Partida; valem: Acao['tipo'][] }> = {
     valem: ['MOVIMENTO_CONCLUIDO', 'DESFAZER'],
   },
   fim: {
-    partida: jogar(ateAPergunta(noFim), ACOES.CONFIRMAR_TIME),
+    partida: jogar(ateAPergunta(pertoDoFim), ACOES.CONFIRMAR_TIME, ACOES.MOVIMENTO_CONCLUIDO),
     valem: ['DESFAZER'],
   },
 }

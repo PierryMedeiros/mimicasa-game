@@ -1,4 +1,4 @@
-import { casaFinal, tipoDaCasa } from './tabuleiros.ts'
+import { tipoDaCasa } from './tabuleiros.ts'
 import type { Movimento, Participante, Partida, Time, TimeId, TipoDeRodada } from './tipos.ts'
 
 export function buscarTime(partida: Partida, id: TimeId): Time {
@@ -13,10 +13,11 @@ export function timeDepoisDaVez(partida: Partida): Time {
   return partida.times[(daVez + 1) % partida.times.length]
 }
 
-/** Depende só da casa onde está o peão do time da vez. */
+/** Depende só da casa onde está o peão do time da vez. O Início vale como casa comum. */
 export function tipoDaRodada(partida: Partida): TipoDeRodada {
   const { posicao } = buscarTime(partida, partida.timeDaVez)
-  return tipoDaCasa(partida.tamanho, posicao) === 'comum' ? 'normal' : 'todos'
+  const casa = tipoDaCasa(partida.tamanho, posicao)
+  return casa === 'todos' || casa === 'escolha' ? 'todos' : 'normal'
 }
 
 /** Quem faz a mímica agora. Vale também antes de a categoria ser definida. */
@@ -28,22 +29,12 @@ export function mimicosDaRodada(partida: Partida): Participante[] {
   return times.map((time) => ({ time: time.id, mimico: time.jogadores[time.proximoMimico] }))
 }
 
-/** O time da vez está no Fim e vence a partida se acertar primeiro. */
-export function valeVitoria(partida: Partida): boolean {
-  const { id, posicao } = buscarTime(partida, partida.timeDaVez)
-  // Se ele ficou fora do desempate, ninguém pode vencer nesta rodada.
-  return (
-    posicao === casaFinal(partida.tamanho) &&
-    mimicosDaRodada(partida).some(({ time }) => time === id)
-  )
-}
-
 /** Número do time nos botões: o da ordem do cadastro, o mesmo a partida inteira. */
 export function numeroDoTime(partida: Partida, id: TimeId): number {
   return partida.times.findIndex((time) => time.id === id) + 1
 }
 
-/** Quem faz a próxima mímica se a vez passar ao fim desta rodada. */
+/** Quem faz a mímica na rodada depois desta. */
 export function proximoAJogar(partida: Partida): Participante {
   const time = timeDepoisDaVez(partida)
   // Em "Todos jogam", o mímico atual desse time já está atuando e vai dar lugar ao seguinte.
