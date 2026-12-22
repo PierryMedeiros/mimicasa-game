@@ -1,0 +1,42 @@
+:root {
+  /* Cores */
+  --palco-900: #1b0d2b; /* fundo mais escuro e cor de tinta: contornos e textos sobre cor clara */
+  --palco-800: #2b1640; /* fundo das telas */
+  --palco-700: #3a2057; /* facho do holofote, cartões */
+  --palco-600: #472769; /* chão do palco, etiquetas */
+  --palco-500: #5e3888; /* contorno de botão secundário */
+  --cortina: #b9252f;
+  --cortina-escura: #8e1823;
+  --luz: #ffc23d; /* ação principal, borda da trilha, Início e Fim */
+  --creme: #fff3d6; /* texto principal */
+  --casa: #f6e7c8; /* casa comum */
+  --casa-seta: #d9be8c; /* seta de direção dentro da casa comum */
+  --papel: #fff8ec; /* rosto dos peões, fundo do QR code */
+  --texto-suave: #d9bff0; /* texto de apoio */
+  --todos: #ff5c4d; /* "Todos jogam" e tempo acabando */
+  --escolha: #35c4b5; /* "Escolha a categoria" */
+  --certo: #5fd38a; /* acerto */
+  --time-laranja: #ff8a1f;
+  --time-azul: #3b8cff;
+  --time-verde: #8bd62f;
+  --time-rosa: #ff7cbf;
+
+  /* Fontes: a de título é só para poucas palavras */
+  --fonte-titulo: 'Bowlby One', sans-serif;
+  --fonte-texto: 'Lexend Variable', sans-serif;
+
+  /* Tamanhos no palco de 1920×1080. Onde há faixa, os dois limites */
+  --tamanho-cronometro: 280px;
+  --tamanho-anuncio: 120px;
+  --tamanho-anuncio-grande: 170px;
+  --tamanho-mimico: 92px;
+  --tamanho-mimico-grande: 104px;
+  --tamanho-titulo: 80px;
+  --tamanho-botao: 36px;
+  --tamanho-botao-grande: 56px;
+  --tamanho-texto: 32px;
+  --tamanho-texto-grande: 42px;
+  --tamanho-destaque: 34px;
+  --tamanho-destaque-grande: 36px;
+  --tamanho-minimo: 28px; /* nenhum texto do palco pode ser menor */
+}

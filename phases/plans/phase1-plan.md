@@ -73,7 +73,7 @@ O conjunto foi ensaiado em 22/12/2026 fora do projeto, a partir do modelo do Vit
 - Como verificar: `pnpm typecheck` e `pnpm build` passam. Depois do `pnpm format`, `git status` só mostra arquivos de código e configuração. `pnpm dev` mostra os endereços "Local" e "Network".
 - Commits: `chore: configura o vite com o ip da rede` e `chore: configura o prettier`
 
-### [ ] 5. Cores, fontes e tamanhos
+### [x] 5. Cores, fontes e tamanhos
 
 - Arquivos: criar `src/estilos/tokens.css` e `src/estilos/base.css`; alterar `src/main.tsx`
 - O que fazer:
