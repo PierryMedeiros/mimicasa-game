@@ -24,7 +24,7 @@ Quem está perto do notebook aperta os botões, com mouse ou teclado.
 | Z | Desfazer |
 | F | Tela cheia |
 | Backspace | Abre e fecha o menu da partida |
-| V | Ver a palavra de novo, em "olhos fechados" |
+| V | Ver a palavra de novo, em "olhos fechados". Voltar, na marcação do empate |
 
 - Cada botão mostra a sua tecla.
 - Espaço faz a ação principal mesmo com o foco em outro botão. Quem navega com Tab usa Enter para apertar o botão em foco.
@@ -68,7 +68,7 @@ Imagens: `01`, `02` e `03`.
 - Quando os dados param, o resultado fica 1,2 segundo no painel antes da carta.
 
 ### 5. Todos jogam
-Imagem: `06-todos-jogam.png`. Tela cheia em `--todos`, com os mímicos lado a lado. Funciona com dois, três ou quatro. Fica 3 segundos ou até Espaço. Depois segue para a categoria e a carta.
+Imagem: `06-todos-jogam.png`. Tela cheia em `--todos`, com os mímicos lado a lado. Funciona com dois, três ou quatro. Fica 3 segundos ou até Espaço. Depois segue para a categoria e a carta. Diz também de quem é a vez. Com o time da vez no Fim, o título é "Vale a vitória!". No empate, "Desempate!", só com quem continua.
 
 ### 6. Carta secreta
 Imagem: `04-carta-qr.png`.
@@ -81,7 +81,7 @@ Imagem: `05-mimica.png`. Ampulheta, cronômetro, time que adivinha, mímico e ca
 
 ### 8. Resultado
 - **Rodada normal, tempo esgotado:** "Tempo! Seu time acertou?", com "Sim" e "Não" do mesmo tamanho.
-- **Todos jogam:** imagem `08-quem-acertou.png`. Um cartão por time, "Empate" e "Ninguém". Empate abre a marcação dos times empatados, com no mínimo dois.
+- **Todos jogam:** imagem `08-quem-acertou.png`. Um cartão por time, "Empate" e "Ninguém". Empate abre a marcação dos times empatados, com no mínimo dois. Se só dois disputam, vai direto para o desempate. Cada time mantém o mesmo número a partida inteira. Se o tempo acabou, "Tempo!" aparece em cima.
 
 ### 9. Movimento
 Volta ao tabuleiro. O painel mostra "Acertou!", o dado da rodada e "Anda 4 casas". Depois de um instante, o peão anda casa por casa e a casa de chegada pisca uma vez. Só "Desfazer", e Espaço não faz nada. Recarregar no meio repete o passeio.

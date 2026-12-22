@@ -166,3 +166,15 @@ Consequências: no empate, o desempate vale as mesmas casas. Na casa de escolha,
 | "Acertou!" | A partida muda na hora, e o clarão passa por cima | Recarregar nesse instante não perde o acerto |
 | Configurações no meio da rodada | Tempo e modo são os de quando ela começou | O que muda vale a partir da próxima |
 | Encerrar partida | Apaga a partida salva, com confirmação. Fechar a página a mantém | O "Início" discreto saiu, e o menu precisa dizer como continuar depois |
+
+### 22/12/2026: "Todos jogam" e vitória
+
+**Propostas no plano da fase 7 e aprovadas pelo usuário**
+
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Anúncio | Aparece em toda casa especial, antes da categoria, e diz de quem é a vez | Quem estava no Fim ganha a vez sem o peão andar, e a troca passaria batida |
+| Empate entre dois | Vai direto para o desempate, sem marcar | Só poderiam ser os dois |
+| Número do time | O da ordem do cadastro, também no desempate | Mudar a tecla no meio da partida causaria clique errado |
+| Rodada final | "Vale a vitória!" no anúncio e no painel | A sala precisa saber o que está em jogo |
+| Jogar de novo | Leva à nova partida com os mesmos times. Tamanho e pacote são escolhidos de novo | Como em toda partida |
