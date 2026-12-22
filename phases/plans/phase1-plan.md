@@ -129,7 +129,7 @@ O conjunto foi ensaiado em 22/12/2026 fora do projeto, a partir do modelo do Vit
 - Como verificar: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` e `npx wrangler deploy --dry-run` passam, nessa ordem. `.wrangler/` não aparece no `git status`.
 - Commit: `ci: configura a publicação no cloudflare workers`
 
-### [ ] 11. Publicação
+### [x] 11. Publicação
 
 Mudou em 22/12/2026, a pedido do usuário: publicação pelo terminal, feita pelo Claude, no lugar do Workers Builds.
 
