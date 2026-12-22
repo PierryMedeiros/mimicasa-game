@@ -12,16 +12,26 @@
     "lint": "oxlint"
   },
   "dependencies": {
+    "@fontsource-variable/lexend": "^5.3.1",
+    "@fontsource/bowlby-one": "^5.3.1",
+    "howler": "^2.2.4",
+    "motion": "^15.0.3",
+    "qrcode.react": "^4.2.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@types/howler": "^2.2.13",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.98.0",
+    "prettier": "^3.10.3",
     "typescript": "~7.1.2",
-    "vite": "^8.4.5"
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.1"
   }
 }

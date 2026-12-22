@@ -53,7 +53,7 @@ O conjunto foi ensaiado em 22/12/2026 fora do projeto, a partir do modelo do Vit
 - Como verificar: `pnpm install`, `pnpm typecheck`, `pnpm lint` e `pnpm build` passam. `git status` não mostra mudança em `CLAUDE.md`, `.claude/`, `docs/` ou `conteudo/`. Busca por `vite.svg`, `react.svg`, `hero`, `Get started` e `tmp-vite` não acha nada fora de `docs/` e `phases/`.
 - Commit: `chore: cria o projeto com vite, react e typescript`
 
-### [ ] 3. Dependências do jogo
+### [x] 3. Dependências do jogo
 
 - Arquivos: alterar `package.json` e `pnpm-lock.yaml`
 - O que fazer:
