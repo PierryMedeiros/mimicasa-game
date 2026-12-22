@@ -7,8 +7,8 @@ import type { Acao, Partida } from '../regras/tipos.ts'
 import { partidaValida } from './validarPartida.ts'
 
 const CHAVE = 'mimicasa:partida'
-/** 2: o dado de números passou a fazer parte da rodada. */
-const VERSAO = 2
+/** 3: os times se alternam, e nenhum peão espera no Fim. */
+const VERSAO = 3
 
 interface EstadoDaPartida {
   partida: Partida | null

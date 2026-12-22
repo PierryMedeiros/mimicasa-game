@@ -36,15 +36,32 @@ function situacaoValida(valor: unknown): boolean {
   const ids = times.map((time) => campo(time, 'id'))
   if (new Set(ids).size !== ids.length || !ids.includes(campo(valor, 'timeDaVez'))) return false
 
+  if (
+    !fimLivre(
+      times,
+      casaFinal(tamanho),
+      campo(campo(valor, 'movimento'), 'time') ?? campo(valor, 'vencedor'),
+    )
+  )
+    return false
+
   const conferir = {
     rodada: (rodada: unknown) => rodadaValida(rodada, ids),
     movimento: (movimento: unknown) => movimentoValido(movimento, times),
-    vencedor: (vencedor: unknown) => ids.includes(vencedor),
+    vencedor: (vencedor: unknown) =>
+      times.some(
+        (time) => campo(time, 'id') === vencedor && campo(time, 'posicao') === casaFinal(tamanho),
+      ),
   }
   return Object.entries(conferir).every(([nome, valido]) => {
     const parte = campo(valor, nome)
     return FASES[fase] === nome ? valido(parte) : parte === null
   })
+}
+
+/** Só está no Fim quem acabou de chegar, porque chegar vence. */
+function fimLivre(times: unknown[], fim: number, chegando: unknown): boolean {
+  return times.every((time) => campo(time, 'posicao') !== fim || campo(time, 'id') === chegando)
 }
 
 function timeValido(time: unknown, tamanho: Tamanho): boolean {

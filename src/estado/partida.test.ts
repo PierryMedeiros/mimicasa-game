@@ -28,7 +28,7 @@ async function abrirPagina() {
 
 const FIM = casaFinal('rapida')
 const NORMAL = partidaCom({ laranja: 1, azul: 4, verde: 9 })
-const ESPECIAL = partidaCom({ laranja: 0, azul: 4, verde: 9 })
+const ESPECIAL = partidaCom({ laranja: 3, azul: 4, verde: 9 })
 
 /** Uma partida de cada fase, feita pelo próprio motor. */
 const SITUACOES: Record<string, Partida> = {
@@ -44,10 +44,15 @@ const SITUACOES: Record<string, Partida> = {
   }),
   movimento: jogar(ateAPergunta(NORMAL), { tipo: 'CONFIRMAR_TIME', time: 'laranja' }),
   'categoria com desfazer': jogar(ateAPergunta(NORMAL), { tipo: 'CONFIRMAR_NINGUEM' }),
-  fim: jogar(ateAPergunta(partidaCom({ laranja: FIM, azul: 2 })), {
+  'movimento até o Fim': jogar(ateAPergunta(partidaCom({ laranja: FIM - 1, azul: 2 })), {
     tipo: 'CONFIRMAR_TIME',
     time: 'laranja',
   }),
+  fim: jogar(
+    ateAPergunta(partidaCom({ laranja: FIM - 1, azul: 2 })),
+    { tipo: 'CONFIRMAR_TIME', time: 'laranja' },
+    { tipo: 'MOVIMENTO_CONCLUIDO' },
+  ),
 }
 
 describe('a partida na store', () => {
@@ -80,13 +85,13 @@ describe('a partida na store', () => {
   })
 
   test('quem parou na mímica volta para a carta', async () => {
-    itens.set(CHAVE, JSON.stringify({ versao: 2, dados: SITUACOES.mimica }))
+    itens.set(CHAVE, JSON.stringify({ versao: 3, dados: SITUACOES.mimica }))
     const { usePartida } = await abrirPagina()
     expect(usePartida.getState().partida).toEqual({ ...SITUACOES.mimica, fase: 'carta' })
   })
 
   test('partida vencida não conta como em andamento', async () => {
-    itens.set(CHAVE, JSON.stringify({ versao: 2, dados: SITUACOES.fim }))
+    itens.set(CHAVE, JSON.stringify({ versao: 3, dados: SITUACOES.fim }))
     const { usePartida, temPartidaEmAndamento } = await abrirPagina()
     expect(usePartida.getState().partida?.vencedor).toBe('laranja')
     expect(temPartidaEmAndamento(usePartida.getState())).toBe(false)
@@ -126,13 +131,13 @@ describe('a partida na store', () => {
     expect(usePartida.getState().partida).toBe(atual)
   })
 
-  test('partida da versão anterior, sem o dado da rodada, é descartada', async () => {
-    itens.set(CHAVE, JSON.stringify({ versao: 1, dados: SITUACOES.carta }))
+  test.each([1, 2])('partida da versão %i, com outra regra, é descartada', async (versao) => {
+    itens.set(CHAVE, JSON.stringify({ versao, dados: SITUACOES.carta }))
     const { usePartida } = await abrirPagina()
     expect(usePartida.getState().partida).toBeNull()
   })
 
-  test.each(['{quebrado', '{"versao":2,"dados":{}}', '{"versao":9,"dados":null}'])(
+  test.each(['{quebrado', '{"versao":3,"dados":{}}', '{"versao":9,"dados":null}'])(
     'dado estragado abre o jogo sem partida: %s',
     async (conteudo) => {
       itens.set(CHAVE, conteudo)
@@ -184,6 +189,7 @@ describe('conferência da partida salva', () => {
     ['carta sem rodada', { fase: 'carta' }],
     ['fim sem vencedor', { fase: 'fim' }],
     ['movimento sem peão andando', { fase: 'movimento' }],
+    ['peão esperando no Fim', { times: partidaCom({ laranja: FIM, azul: 4, verde: 9 }).times }],
     ['dois níveis de desfazer', { anterior: { ...NORMAL, anterior: NORMAL } }],
   ])('recusa %s', (_, mudanca) => {
     expect(partidaValida({ ...NORMAL, ...mudanca })).toBe(false)
