@@ -1,10 +1,10 @@
 /* Medidas de docs/referencias/telas.html. */
 .carta {
   position: absolute;
-  inset: 78px 48px 0 150px;
+  inset: 78px 48px 0 116px;
   display: flex;
   align-items: center;
-  gap: 88px;
+  gap: 76px;
 }
 
 /* A margem de quatro módulos já vem no desenho: sem ela, a câmera não acha o código. */
@@ -19,7 +19,7 @@
   flex-direction: column;
   justify-content: center;
   gap: 28px;
-  width: 560px;
+  width: 500px;
   padding: 48px 40px;
   border: 4px dashed var(--palco-500);
   border-radius: 32px;
@@ -27,6 +27,15 @@
 
 .avisoDoEndereco {
   font-size: 56px;
+}
+
+/* "Todos desistem" é comprido e precisa caber ao lado de "Começar". */
+.instrucoes .botoes {
+  gap: 20px;
+}
+
+.instrucoes .botoes > button {
+  padding: 0 36px;
 }
 
 .instrucoes {
@@ -132,15 +141,45 @@
   pointer-events: none;
 }
 
-.fimDoTempo {
-  margin-top: 24px;
+.tempo {
+  color: var(--todos);
+  font-family: var(--fonte-titulo);
+  font-size: var(--tamanho-anuncio);
+  line-height: 1.05;
+}
+
+.pergunta {
+  margin-bottom: 28px;
   font-size: var(--tamanho-anuncio);
 }
 
-.tempo {
-  display: block;
-  color: var(--todos);
-  font-size: var(--tamanho-anuncio-grande);
+/* Dois por linha, cada um com a cor do time. */
+.mimicos {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 8px 48px;
+  justify-content: start;
+}
+
+.todos {
+  font-size: var(--tamanho-destaque-grande);
+  font-weight: 600;
+  line-height: 45px;
+}
+
+/* Dois nomes compridos precisam caber em até quatro linhas. */
+.menor {
+  font-size: 68px;
+}
+
+.mimicos + .apoio {
+  margin-top: 22px;
+}
+
+.desfazer {
+  position: absolute;
+  top: 92px;
+  left: 48px;
 }
 
 .resposta {

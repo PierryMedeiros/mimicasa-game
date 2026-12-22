@@ -1,5 +1,5 @@
 import { TextoAjustado } from '../../componentes/texto-ajustado/TextoAjustado.tsx'
-import { buscarTime, mimicosDaRodada } from '../../regras/seletores.ts'
+import { buscarTime, mimicosDaRodada, valeVitoria } from '../../regras/seletores.ts'
 import { tipoDaCasa } from '../../regras/tabuleiros.ts'
 import type { Partida } from '../../regras/tipos.ts'
 import { NomeDoTime } from './NomeDoTime.tsx'
@@ -12,9 +12,7 @@ export function QuemJoga({ partida }: { partida: Partida }) {
   const mimicos = mimicosDaRodada(partida)
   const mimico = mimicos.find((participante) => participante.time === time.id)?.mimico ?? ''
   const outros = mimicos.filter((participante) => participante.time !== time.id)
-  // Depois da escolha, é uma rodada "Todos jogam" como as outras.
-  const escolhe =
-    partida.fase === 'categoria' && tipoDaCasa(partida.tamanho, time.posicao) === 'escolha'
+  const escolhe = tipoDaCasa(partida.tamanho, time.posicao) === 'escolha'
 
   return (
     <>
@@ -29,11 +27,12 @@ export function QuemJoga({ partida }: { partida: Partida }) {
           <p className={`${estilos.apoio} ${estilos.companhia}`}>
             {mimicaEmGrupo(outros.map((outro) => outro.mimico))}
           </p>
-          <p
-            className={estilos.aviso}
-            style={{ background: escolhe ? 'var(--escolha)' : 'var(--todos)' }}
-          >
-            {escolhe ? 'Escolha a categoria' : 'Todos jogam'}
+          <p className={`${estilos.aviso} ${escolhe ? estilos.escolha : ''}`}>
+            {escolhe
+              ? 'Escolha a categoria'
+              : valeVitoria(partida)
+                ? 'Vale a vitória!'
+                : 'Todos jogam'}
           </p>
         </>
       )}

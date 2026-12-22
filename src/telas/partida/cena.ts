@@ -1,4 +1,4 @@
-import { buscarTime } from '../../regras/seletores.ts'
+import { buscarTime, tipoDaRodada } from '../../regras/seletores.ts'
 import type { Partida } from '../../regras/tipos.ts'
 
 /** Quem está sob o holofote. Quando muda, a luz apaga e acende no próximo. */
@@ -12,12 +12,17 @@ export function cenaDaVez(partida: Partida): string {
   return `${timeDaVez} ${(proximoMimico + recuo) % jogadores.length}`
 }
 
-export type Tela = 'tabuleiro' | 'carta' | 'mimica' | 'pergunta'
+export type Tela = 'tabuleiro' | 'carta' | 'mimica' | 'pergunta' | 'vitoria'
 
 /** O que ocupa a tela inteira em cada fase. */
-export function telaDaFase({ fase, rodada }: Partida): Tela {
-  // As telas finais de "Todos jogam" ainda não existem.
-  if (rodada?.tipo !== 'normal') return 'tabuleiro'
+export function telaDaFase({ fase }: Partida): Tela {
   if (fase === 'confirmacao') return 'pergunta'
+  if (fase === 'fim') return 'vitoria'
   return fase === 'carta' || fase === 'mimica' ? fase : 'tabuleiro'
+}
+
+/** Antes de uma rodada de todos os times e antes do desempate. */
+export function pedeAnuncio(partida: Partida): boolean {
+  if (partida.fase === 'categoria') return tipoDaRodada(partida) === 'todos'
+  return partida.fase === 'carta' && partida.rodada?.desempate === true
 }

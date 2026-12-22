@@ -18,7 +18,9 @@ export function mimicaEmGrupo(outros: string[]): string {
 }
 
 export function pedidoDeLeitura(mimicos: string[]): string {
-  return `${emLista(mimicos)}, ${mimicos.length === 1 ? 'leia' : 'leiam'} o QR code`
+  // Três nomes ou mais não cabem no título. Eles aparecem embaixo, com a cor de cada time.
+  const quem = mimicos.length > 2 ? 'Mímicos' : emLista(mimicos)
+  return `${quem}, ${mimicos.length === 1 ? 'leia' : 'leiam'} o QR code`
 }
 
 export function pedidoDeOlhosFechados(nomeDoTime: string): string {

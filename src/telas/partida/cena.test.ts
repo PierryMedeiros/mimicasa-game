@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { ateAPergunta, CATEGORIA, jogar, partidaCom } from '../../regras/apoioDeTeste.ts'
-import { cenaDaVez, telaDaFase } from './cena.ts'
+import { cenaDaVez, pedeAnuncio, telaDaFase } from './cena.ts'
 
 const NORMAL = partidaCom({ laranja: 1, azul: 4 })
 const ESPECIAL = partidaCom({ laranja: 0, azul: 4 })
@@ -40,5 +40,20 @@ test('carta, mímica e pergunta ocupam a tela, e o tabuleiro volta com o resulta
     'mimica',
     'pergunta',
     'tabuleiro',
+  ])
+})
+
+test('o anúncio vem antes da categoria, em casa especial, e antes do desempate', () => {
+  const carta = jogar(ESPECIAL, CATEGORIA)
+  const desempate = jogar(ateAPergunta(ESPECIAL), {
+    tipo: 'CONFIRMAR_EMPATE',
+    times: ['laranja', 'azul'],
+    palavra: 'Pular',
+  })
+  expect([ESPECIAL, desempate].map(pedeAnuncio)).toEqual([true, true])
+  expect([NORMAL, carta, jogar(desempate, { tipo: 'COMECAR' })].map(pedeAnuncio)).toEqual([
+    false,
+    false,
+    false,
   ])
 })

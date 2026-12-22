@@ -25,12 +25,16 @@ export function PeaoAndando({ partida, movimento, aoComecarAAndar }: Props) {
     return () => clearTimeout(pausa)
   }, [])
 
+  // A rodada era de outro time.
+  const ganhouAVez = partida.anterior?.timeDaVez !== movimento.time
+
   return (
     <>
       <NomeDoTime time={buscarTime(partida, movimento.time)} />
       <h1 className={estilos.mimico} style={{ fontSize: 80 }}>
         Acertou!
       </h1>
+      {ganhouAVez && <p className={estilos.aviso}>e ganha a vez</p>}
       <div className={estilos.destaque}>
         <Dado faces={[movimento.dado]} face={movimento.dado} tamanho={220} />
         <p className={estilos.categoria}>Anda {quantasCasas(movimento.para - movimento.de)}</p>

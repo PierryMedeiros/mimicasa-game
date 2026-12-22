@@ -50,13 +50,19 @@
   font-size: 30px;
 }
 
+/* Rodada de todos os times. */
 .aviso {
   margin-top: 14px;
   padding: 8px 24px;
   border-radius: 999px;
+  background: var(--todos);
   color: var(--palco-900);
   font-size: var(--tamanho-destaque);
   font-weight: 600;
+}
+
+.escolha {
+  background: var(--escolha);
 }
 
 /* Ocupa o que sobrar, para o botão ficar sempre na mesma altura. */
@@ -119,20 +125,7 @@
 }
 
 .categoria {
-  display: flex;
-  align-items: center;
-  gap: 18px;
   font-size: 44px;
-}
-
-.pergunta {
-  margin-top: 12px;
-  font-size: 32px;
-  white-space: nowrap;
-}
-
-.pergunta + .lista {
-  margin-top: 14px;
 }
 
 .lista {

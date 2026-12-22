@@ -29,7 +29,9 @@ export function Jogo() {
       )}
       {tela === 'como-jogar' && <ComoJogar aoVoltar={aoInicio} />}
       {tela === 'configuracoes' && <Configuracoes aoVoltar={aoInicio} />}
-      {tela === 'partida' && <TelaDaPartida aoSair={aoInicio} />}
+      {tela === 'partida' && (
+        <TelaDaPartida aoJogarDeNovo={() => setTela('nova-partida')} aoSair={aoInicio} />
+      )}
     </Atalhos>
   )
 }

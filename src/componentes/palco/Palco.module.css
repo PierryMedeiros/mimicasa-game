@@ -14,6 +14,11 @@
   background: var(--palco-800);
 }
 
+.transparente,
+.transparente .cena {
+  background: none;
+}
+
 .desenho {
   position: absolute;
   inset: 0;

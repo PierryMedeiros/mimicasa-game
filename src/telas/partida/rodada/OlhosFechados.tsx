@@ -36,12 +36,13 @@ export function OlhosFechados({
 
   const time = buscarTime(partida, partida.timeDaVez)
   const mimicos = emLista(rodada.participantes.map(({ mimico }) => mimico))
+  const todos = rodada.tipo === 'todos'
 
   if (etapa === 'palavra') {
     return (
       <Palavra
         palavra={rodada.palavra}
-        mimicos={mimicos}
+        pedido={`${mimicos}, ${todos ? 'leiam' : 'leia'} em silêncio`}
         pausado={pausado}
         aoEsconder={() => setEtapa('lida')}
       />
@@ -50,18 +51,24 @@ export function OlhosFechados({
 
   const desistir = (
     <Botao tecla="D" aoApertar={aoDesistir}>
-      Desistir
+      {todos ? 'Todos desistem' : 'Desistir'}
     </Botao>
   )
   return (
     <main className={estilos.centro}>
-      <NomeDoTime time={time} largura={900} />
+      {!todos && <NomeDoTime time={time} largura={900} />}
       {etapa === 'pedido' ? (
         <>
           <h1 className={estilos.pedido}>
-            <TextoAjustado texto={pedidoDeOlhosFechados(time.nome)} tamanho={92} largura={1700} />
+            <TextoAjustado
+              texto={todos ? 'Todos de olhos fechados!' : pedidoDeOlhosFechados(time.nome)}
+              tamanho={92}
+              largura={1700}
+            />
           </h1>
-          <p className={estilos.apoio}>Só {mimicos} olha para a TV.</p>
+          <p className={estilos.apoio}>
+            Só {mimicos} {todos ? 'olham' : 'olha'} para a TV.
+          </p>
           <Valor rodada={rodada} />
           <div className={estilos.botoes}>
             <Botao
@@ -81,7 +88,9 @@ export function OlhosFechados({
       ) : (
         <>
           <h1 className={estilos.pedido}>Podem abrir os olhos!</h1>
-          <p className={estilos.apoio}>{mimicos}, aperte Começar quando quiser.</p>
+          <p className={estilos.apoio}>
+            {mimicos}, {todos ? 'apertem Começar quando quiserem' : 'aperte Começar quando quiser'}.
+          </p>
           <Valor rodada={rodada} />
           <div className={estilos.botoes}>
             <Botao key="comecar" tipo="principal" tecla="Espaço" aoApertar={aoComecar}>
@@ -100,12 +109,12 @@ export function OlhosFechados({
 
 interface PropsDaPalavra {
   palavra: string
-  mimicos: string
+  pedido: string
   pausado: boolean
   aoEsconder: () => void
 }
 
-function Palavra({ palavra, mimicos, pausado, aoEsconder }: PropsDaPalavra) {
+function Palavra({ palavra, pedido, pausado, aoEsconder }: PropsDaPalavra) {
   const restante = useRelogio({
     total: TEMPO_DA_PALAVRA_EM_MS,
     correndo: !pausado,
@@ -113,7 +122,7 @@ function Palavra({ palavra, mimicos, pausado, aoEsconder }: PropsDaPalavra) {
   })
   return (
     <main className={estilos.centro}>
-      <p className={estilos.apoio}>{mimicos}, leia em silêncio</p>
+      <p className={estilos.apoio}>{pedido}</p>
       <h1 className={estilos.palavra}>
         <TextoAjustado texto={palavra} tamanho={170} menor={72} largura={1700} />
       </h1>

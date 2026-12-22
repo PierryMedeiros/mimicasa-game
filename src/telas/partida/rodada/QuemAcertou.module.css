@@ -1,0 +1,67 @@
+/* Medidas de docs/referencias/telas.html. */
+.pergunta {
+  max-width: 1200px;
+  font-size: var(--tamanho-anuncio);
+}
+
+/* Com "Tempo!" em cima, não há altura para duas linhas. */
+.umaLinha {
+  max-width: none;
+  font-size: 96px;
+}
+
+.cartoes {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  width: 100%;
+  margin-top: 48px;
+}
+
+.cartao {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  max-width: 560px;
+  height: 390px;
+  padding: 0;
+  border: 0;
+  border-radius: 32px;
+  background: var(--cor);
+  color: var(--palco-900);
+  cursor: pointer;
+}
+
+.desmarcado {
+  background: var(--palco-900);
+  box-shadow: inset 0 0 0 6px var(--cor);
+  color: var(--creme);
+}
+
+.nome {
+  display: flex;
+  align-items: center;
+  height: 62px;
+  font-family: var(--fonte-titulo);
+}
+
+.tecla {
+  padding: 6px 16px;
+  border-radius: 8px;
+  background: rgb(from var(--palco-900) r g b / 0.16);
+  font-family: var(--fonte-texto);
+  font-size: var(--tamanho-minimo);
+  font-weight: 600;
+}
+
+.desmarcado .tecla {
+  background: var(--palco-600);
+}
+
+.outras {
+  min-height: 100px;
+  margin-top: 40px;
+}

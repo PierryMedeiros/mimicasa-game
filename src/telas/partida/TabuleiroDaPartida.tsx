@@ -8,7 +8,6 @@ import { CasaAcesa } from '../../componentes/tabuleiro/CasaAcesa.tsx'
 import { Peoes } from '../../componentes/tabuleiro/Peoes.tsx'
 import { Tabuleiro } from '../../componentes/tabuleiro/Tabuleiro.tsx'
 import { agirSobre } from '../../estado/partida.ts'
-import { buscarTime } from '../../regras/seletores.ts'
 import type { Movimento, Partida } from '../../regras/tipos.ts'
 import { BotaoDoMenu } from './BotaoDoMenu.tsx'
 import { cenaDaVez } from './cena.ts'
@@ -16,9 +15,7 @@ import { DefinirCategoria } from './DefinirCategoria.tsx'
 import painel from './Painel.module.css'
 import { PeaoAndando } from './PeaoAndando.tsx'
 import { QuemComeca } from './QuemComeca.tsx'
-import { RodadaProvisoria } from './RodadaProvisoria.tsx'
 import estilos from './TabuleiroDaPartida.module.css'
-import { VitoriaProvisoria } from './VitoriaProvisoria.tsx'
 
 interface Props {
   partida: Partida
@@ -26,7 +23,6 @@ interface Props {
   cortinasAbertas: boolean
   aoAbrirCortinas: () => void
   aoAbrirMenu: () => void
-  aoSair: () => void
 }
 
 /** Apaga em 0,3 s e acende em 0,4 s: a troca da vez leva 0,7 s. */
@@ -42,7 +38,6 @@ export function TabuleiroDaPartida({
   cortinasAbertas,
   aoAbrirCortinas,
   aoAbrirMenu,
-  aoSair,
 }: Props) {
   const { tamanho, fase, movimento } = partida
   // Guardam o movimento, e não um sim ou não, para um aviso atrasado não valer para o seguinte.
@@ -90,7 +85,6 @@ export function TabuleiroDaPartida({
           <motion.div key={cena} className={painel.painel} {...LUZ}>
             {fase === 'ordem' && <QuemComeca partida={partida} pronto={cortinasAbertas} />}
             {fase === 'categoria' && <DefinirCategoria partida={partida} />}
-            {partida.rodada && <RodadaProvisoria partida={partida} rodada={partida.rodada} />}
             {movimento && cortinasAbertas && (
               <PeaoAndando
                 partida={partida}
@@ -98,14 +92,11 @@ export function TabuleiroDaPartida({
                 aoComecarAAndar={() => setAndando(movimento)}
               />
             )}
-            {partida.vencedor && (
-              <VitoriaProvisoria time={buscarTime(partida, partida.vencedor)} aoSair={aoSair} />
-            )}
           </motion.div>
         </AnimatePresence>
       </main>
 
-      {fase !== 'fim' && <BotaoDoMenu aoAbrir={aoAbrirMenu} />}
+      <BotaoDoMenu aoAbrir={aoAbrirMenu} />
     </Palco>
   )
 }

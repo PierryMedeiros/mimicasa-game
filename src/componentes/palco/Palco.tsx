@@ -7,6 +7,8 @@ import estilos from './Palco.module.css'
 interface Props {
   /** Sem luz, o palco fica sem holofote. */
   luz?: Luz
+  /** Deixa ver a tela de baixo, para o que abre por cima dela. */
+  transparente?: boolean
   /** Desenho atrás do conteúdo, em SVG, nas medidas do palco. */
   cenario?: ReactNode
   /** O que passa na frente até da sanefa. */
@@ -26,11 +28,11 @@ function escalaDaJanela() {
 const AREA_DO_DESENHO = `0 0 ${LARGURA_DO_PALCO} ${ALTURA_DO_PALCO}`
 
 /** Cena fixa de 1920×1080, escalada para caber inteira em qualquer janela. */
-export function Palco({ luz, cenario, frente, children }: Props) {
+export function Palco({ luz, transparente = false, cenario, frente, children }: Props) {
   const escala = useSyncExternalStore(ouvirJanela, escalaDaJanela)
 
   return (
-    <div className={estilos.sala}>
+    <div className={`${estilos.sala} ${transparente ? estilos.transparente : ''}`}>
       <div
         className={estilos.cena}
         style={{

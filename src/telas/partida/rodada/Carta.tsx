@@ -9,7 +9,9 @@ import { buscarTime } from '../../../regras/seletores.ts'
 import type { Partida, Rodada } from '../../../regras/tipos.ts'
 import { NomeDoTime } from '../NomeDoTime.tsx'
 import { pedidoDeLeitura } from '../textos.ts'
+import { Desfazer } from '../UltimoResultado.tsx'
 import { CenaDaRodada } from './CenaDaRodada.tsx'
+import { Mimicos } from './Mimicos.tsx'
 import { OlhosFechados } from './OlhosFechados.tsx'
 import estilos from './Rodada.module.css'
 import { Valor } from './Valor.tsx'
@@ -52,6 +54,12 @@ export function Carta({ partida, rodada, modo, aoTrocarModo, pausado, aoAbrirMen
           aoUsarQrCode={() => aoTrocarModo('qr')}
         />
       )}
+      {/* Só no desempate, até alguém apertar "Começar". */}
+      {partida.anterior && (
+        <div className={estilos.desfazer}>
+          <Desfazer partida={partida} />
+        </div>
+      )}
     </CenaDaRodada>
   )
 }
@@ -67,6 +75,7 @@ interface PropsDoQrCode {
 function PorQrCode({ partida, rodada, aoComecar, aoDesistir, aoFecharOsOlhos }: PropsDoQrCode) {
   const link = enderecoDaCarta(codificar(rodada), window.location.origin, __IP_DA_REDE__)
   const mimicos = rodada.participantes.map(({ mimico }) => mimico)
+  const todos = rodada.tipo === 'todos'
 
   return (
     <main className={estilos.carta}>
@@ -92,13 +101,22 @@ function PorQrCode({ partida, rodada, aoComecar, aoDesistir, aoFecharOsOlhos }: 
         </div>
       )}
       <div className={estilos.instrucoes}>
-        <NomeDoTime time={buscarTime(partida, partida.timeDaVez)} largura={760} />
-        <h1 className={estilos.pedido}>
-          {link ? pedidoDeLeitura(mimicos) : `${mimicos[0]}, a carta é sua`}
+        {!todos && <NomeDoTime time={buscarTime(partida, partida.timeDaVez)} largura={760} />}
+        <h1 className={`${estilos.pedido} ${todos ? estilos.menor : ''}`}>
+          {link ? pedidoDeLeitura(mimicos) : 'A carta está pronta'}
         </h1>
+        {todos && (
+          <Mimicos
+            partida={partida}
+            rodada={rodada}
+            soOsTimes={link !== null && mimicos.length === 2}
+          />
+        )}
         {link && (
           <p className={estilos.apoio}>
-            A palavra aparece só no seu celular.
+            {todos
+              ? 'A mesma palavra, só nos seus celulares.'
+              : 'A palavra aparece só no seu celular.'}
             <br />
             Aperte Começar quando quiser.
           </p>
@@ -115,7 +133,7 @@ function PorQrCode({ partida, rodada, aoComecar, aoDesistir, aoFecharOsOlhos }: 
             </Botao>
           )}
           <Botao tecla="D" aoApertar={aoDesistir}>
-            Desistir
+            {todos ? 'Todos desistem' : 'Desistir'}
           </Botao>
         </div>
         {link && (

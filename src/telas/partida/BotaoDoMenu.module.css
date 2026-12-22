@@ -21,3 +21,11 @@
   font-family: var(--fonte-texto);
   font-size: var(--tamanho-minimo);
 }
+
+.sobreCor {
+  color: var(--palco-900);
+}
+
+.sobreCor .tecla {
+  background: rgb(from var(--palco-900) r g b / 0.16);
+}

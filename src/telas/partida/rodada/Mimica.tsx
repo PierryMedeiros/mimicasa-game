@@ -12,6 +12,7 @@ import { pedidoDePalpite } from '../textos.ts'
 import { useRelogio } from '../useRelogio.ts'
 import { CenaDaRodada } from './CenaDaRodada.tsx'
 import { Cronometro } from './Cronometro.tsx'
+import { Mimicos } from './Mimicos.tsx'
 import estilos from './Rodada.module.css'
 import { Valor } from './Valor.tsx'
 
@@ -21,6 +22,7 @@ interface Props {
   /** Em segundos. */
   tempo: number
   pausado: boolean
+  aoEsgotar: () => void
   aoAbrirMenu: () => void
 }
 
@@ -28,10 +30,11 @@ const LUZ = { centro: 960, topo: 260, base: 760 }
 const ULTIMOS_SEGUNDOS_EM_MS = 10_000
 
 /** Fase `mimica`. O resultado vale na hora: o clarão passa enquanto a tela já está saindo. */
-export function Mimica({ partida, rodada, tempo, pausado, aoAbrirMenu }: Props) {
+export function Mimica({ partida, rodada, tempo, pausado, aoEsgotar, aoAbrirMenu }: Props) {
   const [acertou, setAcertou] = useState(false)
   const saindo = !useIsPresent()
   const time = buscarTime(partida, partida.timeDaVez)
+  const todos = rodada.tipo === 'todos'
 
   function acertar() {
     setAcertou(true)
@@ -55,16 +58,20 @@ export function Mimica({ partida, rodada, tempo, pausado, aoAbrirMenu }: Props) 
       }
     >
       <main>
-        <Tempo
-          total={tempo * 1000}
-          pausado={pausado}
-          aoEsgotar={() => agirSobre(partida, { tipo: 'TEMPO_ESGOTADO' })}
-        />
+        <Tempo total={tempo * 1000} pausado={pausado} aoEsgotar={aoEsgotar} />
         <div className={estilos.quem}>
-          <NomeDoTime time={time} texto={pedidoDePalpite(time.nome)} largura={860} />
+          {todos ? (
+            <p className={estilos.todos}>Times, adivinhem!</p>
+          ) : (
+            <NomeDoTime time={time} texto={pedidoDePalpite(time.nome)} largura={860} />
+          )}
         </div>
         <div className={estilos.mimica}>
-          <p className={estilos.apoio}>{rodada.participantes[0].mimico} está fazendo a mímica</p>
+          {todos ? (
+            <Mimicos partida={partida} rodada={rodada} />
+          ) : (
+            <p className={estilos.apoio}>{rodada.participantes[0].mimico} está fazendo a mímica</p>
+          )}
           <Valor rodada={rodada} />
         </div>
         <div className={`${estilos.botoes} ${estilos.embaixo}`}>
@@ -72,7 +79,7 @@ export function Mimica({ partida, rodada, tempo, pausado, aoAbrirMenu }: Props) 
             Acertou!
           </Botao>
           <Botao tecla="D" aoApertar={() => agirSobre(partida, { tipo: 'DESISTIR' })}>
-            Desistir
+            {todos ? 'Todos desistem' : 'Desistir'}
           </Botao>
         </div>
       </main>

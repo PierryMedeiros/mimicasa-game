@@ -44,6 +44,7 @@ test.each([
 test('a carta chama um ou mais mímicos pelo nome', () => {
   expect(pedidoDeLeitura(['Ana'])).toBe('Ana, leia o QR code')
   expect(pedidoDeLeitura(['Ana', 'Pedro'])).toBe('Ana e Pedro, leiam o QR code')
+  expect(pedidoDeLeitura(['Ana', 'Pedro', 'Caio'])).toBe('Mímicos, leiam o QR code')
 })
 
 test('os pedidos ao time ficam certos com qualquer nome', () => {
