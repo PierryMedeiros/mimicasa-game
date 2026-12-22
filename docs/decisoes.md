@@ -94,3 +94,14 @@ Consequência: o push na `main` não publica mais. O site também é publicado a
 | Tema | Decisão | Motivo |
 |---|---|---|
 | Subdomínio da conta | Fica `mimicasa`, e o jogo abre em `mimicasa.mimicasa.workers.dev` | O Wrangler registrou o nome no primeiro deploy, e o usuário aprovou o resultado. Trocar depois quebra os links já usados |
+
+### 22/12/2026: regras que estavam em aberto
+
+**Propostas no plano da fase 2 e aprovadas pelo usuário**
+
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Desfazer o empate | "Empate" pode ser desfeito até alguém apertar "Começar" no desempate | Sem isso, um clique errado não teria volta |
+| Mímico de quem sai no empate | Também roda | Ele já atuou na primeira palavra |
+| Desistir antes de "Começar" | Também roda o mímico | Vale como erro |
+| "Depois: Pedro, do Time Azul" | Mostra quem vai jogar se a vez passar. Em "Todos jogam", pula o mímico que já está atuando | É quem vai mesmo jogar |

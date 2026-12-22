@@ -65,7 +65,7 @@ Os tipos ficam em `src/regras/tipos.ts`. O que não é óbvio neles:
 
 `anterior` guarda o estado para onde "Desfazer" volta: a pergunta do resultado ou, se o time desistiu, a carta. O `anterior` dele fica vazio, para não crescer sem limite.
 
-A posição do peão muda na ação do acerto. A tela anima de `movimento.de` até `movimento.para` e, no fim, manda `MOVIMENTO_CONCLUIDO`.
+A posição do peão muda na ação do acerto. A tela anima de `movimento.de` até `movimento.para` e, no fim, manda `MOVIMENTO_CONCLUIDO`. Ao desfazer, ela precisa cancelar a animação, para um aviso atrasado não encerrar o movimento seguinte.
 
 ## Relógio
 

@@ -38,10 +38,10 @@ Tela, sorteio de palavras, armazenamento e relógio.
 
 ## Critérios de pronto
 
-- [ ] Todos os casos acima têm teste com nome claro, e todos passam.
-- [ ] `src/regras/` não importa React, DOM, `Math.random`, `Date` nem nada de outras pastas.
-- [ ] A simulação de 1.000 partidas termina em poucos segundos.
-- [ ] Uma partida convertida em JSON e de volta continua igual.
+- [x] Todos os casos acima têm teste com nome claro, e todos passam.
+- [x] `src/regras/` não importa React, DOM, `Math.random`, `Date` nem nada de outras pastas.
+- [x] A simulação de 1.000 partidas termina em poucos segundos.
+- [x] Uma partida convertida em JSON e de volta continua igual.
 
 ## Teste manual
 
@@ -49,4 +49,14 @@ Não há tela. O Claude roda `pnpm test` e mostra a lista de testes com os nomes
 
 ## Registro
 
-Preencher ao concluir: data, o que mudou em relação ao plano, pendências.
+Concluída em 22/12/2026, com o ok do usuário sobre as regras.
+
+**O que mudou em relação ao plano:** nada.
+
+**Para as próximas fases**
+
+- Fase 4: `criarPartida` devolve os erros como dados. O texto em português é da tela. Ao ler a partida salva, passe por `retomar`.
+- Fase 5: ao desfazer, cancele a animação do peão. Um `MOVIMENTO_CONCLUIDO` atrasado encerraria o movimento seguinte.
+- Fase 6: depois do resultado, a palavra de "A palavra era..." está em `partida.anterior.rodada`.
+
+**Pendências:** nenhuma.

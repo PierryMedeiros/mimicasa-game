@@ -6,12 +6,12 @@ Idioma do projeto: português do Brasil, em textos, nomes de arquivos, código e
 
 ## Status das fases
 
-Fase atual: **2**
+Fase atual: **3**
 
 | Fase | Entrega | Status |
 |---|---|---|
 | 1 | Base do projeto | concluída em 2026-12-22 |
-| 2 | Motor de regras, com testes | pendente |
+| 2 | Motor de regras, com testes | concluída em 2026-12-22 |
 | 3 | Banco de palavras e sorteio sem repetição | pendente |
 | 4 | Início, nova partida e configurações | pendente |
 | 5 | Tabuleiro, dados e animação dos peões | pendente |
