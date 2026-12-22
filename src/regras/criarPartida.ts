@@ -1,9 +1,7 @@
 import type { Partida, Tamanho, TimeId } from './tipos.ts'
 
-const MINIMO_DE_TIMES = 2
-const MAXIMO_DE_TIMES = 4
-const MINIMO_DE_JOGADORES = 2
-const MAXIMO_DE_JOGADORES = 8
+export const LIMITE_DE_TIMES = { minimo: 2, maximo: 4 }
+export const LIMITE_DE_JOGADORES = { minimo: 2, maximo: 8 }
 
 export interface NovoTime {
   id: TimeId
@@ -59,8 +57,8 @@ export function criarPartida({ tamanho, apimentado, times }: NovaPartida): Resul
 
 function errosDaLista(times: NovoTime[]): ErroDePartida[] {
   const erros: ErroDePartida[] = []
-  if (times.length < MINIMO_DE_TIMES) erros.push({ tipo: 'poucos-times' })
-  if (times.length > MAXIMO_DE_TIMES) erros.push({ tipo: 'times-demais' })
+  if (times.length < LIMITE_DE_TIMES.minimo) erros.push({ tipo: 'poucos-times' })
+  if (times.length > LIMITE_DE_TIMES.maximo) erros.push({ tipo: 'times-demais' })
 
   const cores = times.map((time) => time.id)
   const repetidas = new Set(cores.filter((cor, i) => cores.indexOf(cor) !== i))
@@ -72,9 +70,9 @@ function errosDoTime({ id: time, nome, jogadores }: NovoTime): ErroDePartida[] {
   const erros: ErroDePartida[] = []
   if (nome === '') erros.push({ tipo: 'time-sem-nome', time })
 
-  const faltam = MINIMO_DE_JOGADORES - jogadores.length
+  const faltam = LIMITE_DE_JOGADORES.minimo - jogadores.length
   if (faltam > 0) erros.push({ tipo: 'faltam-jogadores', time, faltam })
-  const sobram = jogadores.length - MAXIMO_DE_JOGADORES
+  const sobram = jogadores.length - LIMITE_DE_JOGADORES.maximo
   if (sobram > 0) erros.push({ tipo: 'jogadores-demais', time, sobram })
 
   jogadores.forEach((jogador, i) => {
