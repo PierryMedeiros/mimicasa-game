@@ -77,8 +77,15 @@
 
 /* Folga para o canto de um dado girando não bater no outro. */
 .dados {
-  flex-direction: row;
+  display: flex;
   gap: 60px;
+}
+
+/* Lugar reservado, para os dados não subirem quando o texto aparece. */
+.saiu {
+  height: 132px;
+  margin-top: 20px;
+  font-size: 44px;
 }
 
 .valor {
@@ -134,11 +141,4 @@
   gap: 8px;
   width: 100%;
   margin-top: 20px;
-}
-
-.sair {
-  position: absolute;
-  top: 100px;
-  right: 48px;
-  font-size: var(--tamanho-minimo);
 }

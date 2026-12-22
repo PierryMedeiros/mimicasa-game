@@ -11,3 +11,13 @@ export function cenaDaVez(partida: Partida): string {
   const recuo = fase === 'movimento' ? jogadores.length - 1 : 0
   return `${timeDaVez} ${(proximoMimico + recuo) % jogadores.length}`
 }
+
+export type Tela = 'tabuleiro' | 'carta' | 'mimica' | 'pergunta'
+
+/** O que ocupa a tela inteira em cada fase. */
+export function telaDaFase({ fase, rodada }: Partida): Tela {
+  // As telas finais de "Todos jogam" ainda não existem.
+  if (rodada?.tipo !== 'normal') return 'tabuleiro'
+  if (fase === 'confirmacao') return 'pergunta'
+  return fase === 'carta' || fase === 'mimica' ? fase : 'tabuleiro'
+}

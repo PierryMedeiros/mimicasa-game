@@ -87,35 +87,35 @@ A lógica sem tela começa pelo teste, nas tarefas 1 a 4.
 - Como verificar: captura em 390×844 ao lado da imagem 10. Todas as palavras em 320 px de largura, sem corte. Celular deitado rola sem esconder o botão. A página não baixa o código do jogo nem as listas.
 - Commit: `feat(carta): mostra a palavra no celular`
 
-### [ ] 6. Tela da carta
+### [x] 6. Tela da carta
 
 - Arquivos: criar `src/telas/partida/rodada/` com `Rodada.tsx`, `CartaComQr.tsx` e `OlhosFechados.tsx`; alterar `src/telas/partida/TelaDaPartida.tsx` e `src/telas/partida/DefinirCategoria.tsx`
 - O que fazer: separar o tabuleiro das telas cheias. QR code grande com time, mímico, categoria, casas, "Começar" e "Desistir". Em "olhos fechados", pedir, mostrar por 5 s com contagem e esconder, com "Ver de novo". Link de troca de modo. Aviso quando não há IP. Pausa com o resultado dos dados.
 - Como verificar: captura ao lado da imagem 04. O QR code da captura, lido por um decodificador fora do projeto, abre a carta certa. Em "olhos fechados", a palavra só está na página durante os 5 s.
 - Commit: `feat(telas): entrega a palavra por QR code ou de olhos fechados`
 
-### [ ] 7. Ampulheta e mímica
+### [x] 7. Ampulheta e mímica
 
 - Arquivos: criar `src/telas/partida/rodada/Mimica.tsx` e `Cronometro.tsx`; alterar `src/componentes/ampulheta/Ampulheta.tsx` e `src/componentes/botao/`
 - O que fazer: ampulheta que vira, areia pela fração do tempo e fio só com o tempo correndo. Dígitos de largura fixa. Nos 10 s finais, cor `--todos` e pulso por segundo. "Acertou!" em `--certo`, com o clarão, e "Desistir".
 - Como verificar: captura ao lado da imagem 05. Cronômetro de 90 s comparado com o relógio do roteiro. "Como jogar" continua com o mesmo desenho. A contagem não é lida em voz alta.
 - Commit: `feat(telas): vira a ampulheta e mostra o cronômetro`
 
-### [ ] 8. "Tempo! Seu time acertou?"
+### [x] 8. "Tempo! Seu time acertou?"
 
 - Arquivos: criar `src/telas/partida/rodada/SeuTimeAcertou.tsx`; alterar `src/telas/partida/RodadaProvisoria.tsx`, `src/telas/partida/resultadoProvisorio.ts` e o teste
 - O que fazer: o título cai e a tela treme de leve, sem isso no movimento reduzido. "Sim" (S) e "Não" (N) do mesmo tamanho, sem botão principal. Tirar a rodada normal dos arquivos provisórios.
 - Como verificar: Espaço não faz nada na pergunta. S anda, N passa a vez. Não sobra botão provisório em casa comum.
 - Commit: `feat(telas): pergunta se o time acertou no fim do tempo`
 
-### [ ] 9. "A palavra era..." e "Desfazer"
+### [x] 9. "A palavra era..." e "Desfazer"
 
 - Arquivos: criar `src/telas/partida/UltimoResultado.tsx`; alterar o painel da partida
 - O que fazer: a faixa no painel, durante o movimento e até a próxima categoria. Depois de "Desistir", "Ver a palavra".
 - Como verificar: desfazer depois de "Acertou!", "Sim", "Não" e "Desistir", na carta e na mímica. Desfazer no meio do passeio. A palavra de 31 letras cabe com os seis botões da escolha na tela.
 - Commit: `feat(telas): mostra a palavra e desfaz o último resultado`
 
-### [ ] 10. Menu da partida
+### [x] 10. Menu da partida
 
 - Arquivos: criar `src/telas/partida/Menu.tsx`; alterar `src/telas/partida/TelaDaPartida.tsx`
 - O que fazer: botão "Menu" no canto, com "Continuar", "Configurações", "Como jogar", "Tela cheia" e "Encerrar partida". Com o menu aberto, a partida embaixo fica `inert` e o tempo, parado, inclusive nos 5 s de "olhos fechados".

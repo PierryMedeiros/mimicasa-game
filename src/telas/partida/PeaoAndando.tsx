@@ -6,6 +6,7 @@ import type { Movimento, Partida } from '../../regras/tipos.ts'
 import { NomeDoTime } from './NomeDoTime.tsx'
 import estilos from './Painel.module.css'
 import { quantasCasas } from './textos.ts'
+import { UltimoResultado } from './UltimoResultado.tsx'
 
 interface Props {
   partida: Partida
@@ -13,8 +14,8 @@ interface Props {
   aoComecarAAndar: () => void
 }
 
-/** Tempo para a sala ler o painel e olhar para o tabuleiro. */
-const PAUSA_EM_MS = 700
+/** Tempo para a tela anterior sair, e a sala ler o painel e olhar para o tabuleiro. */
+const PAUSA_EM_MS = 1300
 
 /** Fase `movimento`. Sem botão: o peão anda sozinho o que o dado já tinha mostrado. */
 export function PeaoAndando({ partida, movimento, aoComecarAAndar }: Props) {
@@ -35,6 +36,7 @@ export function PeaoAndando({ partida, movimento, aoComecarAAndar }: Props) {
         <p className={estilos.categoria}>Anda {quantasCasas(movimento.para - movimento.de)}</p>
       </div>
       <RetratoDoPeao time={movimento.time} altura={200} />
+      <UltimoResultado partida={partida} />
     </>
   )
 }

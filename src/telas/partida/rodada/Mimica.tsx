@@ -1,0 +1,124 @@
+import { motion, useIsPresent, useReducedMotion } from 'motion/react'
+import { useState } from 'react'
+import { Ampulheta } from '../../../componentes/ampulheta/Ampulheta.tsx'
+import { Botao } from '../../../componentes/botao/Botao.tsx'
+import { ALTURA_DO_PALCO, LARGURA_DO_PALCO } from '../../../componentes/palco/escala.ts'
+import { agirSobre } from '../../../estado/partida.ts'
+import { buscarTime } from '../../../regras/seletores.ts'
+import type { Partida, Rodada } from '../../../regras/tipos.ts'
+import { NomeDoTime } from '../NomeDoTime.tsx'
+import { textoDoCronometro } from '../relogio.ts'
+import { pedidoDePalpite } from '../textos.ts'
+import { useRelogio } from '../useRelogio.ts'
+import { CenaDaRodada } from './CenaDaRodada.tsx'
+import { Cronometro } from './Cronometro.tsx'
+import estilos from './Rodada.module.css'
+import { Valor } from './Valor.tsx'
+
+interface Props {
+  partida: Partida
+  rodada: Rodada
+  /** Em segundos. */
+  tempo: number
+  pausado: boolean
+  aoAbrirMenu: () => void
+}
+
+const LUZ = { centro: 960, topo: 260, base: 760 }
+const ULTIMOS_SEGUNDOS_EM_MS = 10_000
+
+/** Fase `mimica`. O resultado vale na hora: o clarão passa enquanto a tela já está saindo. */
+export function Mimica({ partida, rodada, tempo, pausado, aoAbrirMenu }: Props) {
+  const [acertou, setAcertou] = useState(false)
+  const saindo = !useIsPresent()
+  const time = buscarTime(partida, partida.timeDaVez)
+
+  function acertar() {
+    setAcertou(true)
+    agirSobre(partida, { tipo: 'ACERTOU' })
+  }
+
+  return (
+    <CenaDaRodada
+      luz={LUZ}
+      aoAbrirMenu={aoAbrirMenu}
+      frente={
+        acertou &&
+        saindo && (
+          <motion.div
+            className={estilos.clarao}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: [0, 0.6, 0] }}
+            transition={{ duration: 0.6 }}
+          />
+        )
+      }
+    >
+      <main>
+        <Tempo
+          total={tempo * 1000}
+          pausado={pausado}
+          aoEsgotar={() => agirSobre(partida, { tipo: 'TEMPO_ESGOTADO' })}
+        />
+        <div className={estilos.quem}>
+          <NomeDoTime time={time} texto={pedidoDePalpite(time.nome)} largura={860} />
+        </div>
+        <div className={estilos.mimica}>
+          <p className={estilos.apoio}>{rodada.participantes[0].mimico} está fazendo a mímica</p>
+          <Valor rodada={rodada} />
+        </div>
+        <div className={`${estilos.botoes} ${estilos.embaixo}`}>
+          <Botao tipo="certo" grande tecla="Espaço" aoApertar={acertar}>
+            Acertou!
+          </Botao>
+          <Botao tecla="D" aoApertar={() => agirSobre(partida, { tipo: 'DESISTIR' })}>
+            Desistir
+          </Botao>
+        </div>
+      </main>
+    </CenaDaRodada>
+  )
+}
+
+interface PropsDoTempo {
+  /** Em milissegundos. */
+  total: number
+  pausado: boolean
+  aoEsgotar: () => void
+}
+
+/** Ampulheta e cronômetro, separados do resto porque são redesenhados a cada quadro. */
+function Tempo({ total, pausado, aoEsgotar }: PropsDoTempo) {
+  const semVirar = useReducedMotion()
+  const [virou, setVirou] = useState(semVirar === true)
+  const correndo = virou && !pausado
+  const restante = useRelogio({ total, correndo, aoEsgotar })
+
+  return (
+    <>
+      <svg
+        className={estilos.ampulheta}
+        viewBox={`0 0 ${LARGURA_DO_PALCO} ${ALTURA_DO_PALCO}`}
+        aria-hidden="true"
+      >
+        <g transform="translate(640 500) scale(2.9)">
+          {/* De cabeça para baixo, a areia cheia está toda embaixo. */}
+          <motion.g
+            initial={virou ? false : { rotate: 180 }}
+            animate={{ rotate: 360 }}
+            transition={{ duration: 0.6, ease: 'easeInOut' }}
+            onAnimationComplete={() => setVirou(true)}
+          >
+            <Ampulheta emCima={restante / total} caindo={correndo && restante > 0} />
+          </motion.g>
+        </g>
+      </svg>
+      <div className={estilos.cronometro}>
+        <Cronometro
+          texto={textoDoCronometro(restante)}
+          acabando={restante <= ULTIMOS_SEGUNDOS_EM_MS}
+        />
+      </div>
+    </>
+  )
+}

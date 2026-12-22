@@ -1,0 +1,51 @@
+.faixa {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 80px;
+  margin-top: 16px;
+  padding: 6px 10px 6px 20px;
+  border-radius: 22px;
+  background: var(--palco-900);
+  font-size: var(--tamanho-minimo);
+  line-height: 1.15;
+  text-align: left;
+}
+
+/* "Ver a palavra" fica à esquerda, no lugar dela. */
+.faixa > :first-child {
+  margin-left: 0;
+}
+
+.palavra {
+  flex: 1;
+  color: var(--texto-suave);
+  overflow-wrap: anywhere;
+}
+
+.palavra strong {
+  color: var(--creme);
+  font-weight: 600;
+}
+
+.desfazer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 60px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--palco-600);
+  font-size: var(--tamanho-minimo);
+  cursor: pointer;
+}
+
+.tecla {
+  font-family: var(--fonte-texto);
+  font-weight: 600;
+}

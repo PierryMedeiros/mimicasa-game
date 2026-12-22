@@ -1,0 +1,25 @@
+.cronometro {
+  font-family: var(--fonte-titulo);
+  font-size: var(--tamanho-cronometro);
+  line-height: 1.05;
+}
+
+.acabando {
+  color: var(--todos);
+}
+
+.digitos {
+  display: inline-flex;
+  transform-origin: left center;
+}
+
+/* A fonte não tem números de largura fixa, e sem isso ele tremeria. */
+.digito {
+  width: 0.79em;
+  text-align: center;
+}
+
+.pontos {
+  width: 0.4em;
+  text-align: center;
+}

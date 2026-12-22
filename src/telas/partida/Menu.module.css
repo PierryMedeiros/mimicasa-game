@@ -1,0 +1,28 @@
+.menu {
+  position: absolute;
+  inset: 78px 90px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+}
+
+.titulo {
+  font-size: var(--tamanho-anuncio);
+}
+
+.apoio {
+  margin-top: -20px;
+  font-size: 38px;
+}
+
+.outros {
+  display: flex;
+  gap: 28px;
+}
+
+.dica {
+  color: var(--texto-suave);
+  font-size: var(--tamanho-minimo);
+}

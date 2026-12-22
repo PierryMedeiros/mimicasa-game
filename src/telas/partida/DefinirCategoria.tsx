@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useEffectEvent, useState } from 'react'
 import { Botao } from '../../componentes/botao/Botao.tsx'
 import { Dado } from '../../componentes/dado/Dado.tsx'
 import { RetratoDoPeao } from '../../componentes/peao/RetratoDoPeao.tsx'
@@ -12,8 +12,12 @@ import { BotaoDeLista } from './BotaoDeLista.tsx'
 import { Depois } from './Depois.tsx'
 import estilos from './Painel.module.css'
 import { QuemJoga } from './QuemJoga.tsx'
+import { quantasCasas } from './textos.ts'
+import { UltimoResultado } from './UltimoResultado.tsx'
 
 const FACES = [1, 2, 3, 4, 5, 6]
+/** Tempo para a sala ler o que saiu, antes de a carta ocupar a tela. */
+const LEITURA_EM_MS = 1200
 
 interface Rolagem {
   letra: Categoria
@@ -40,16 +44,7 @@ export function DefinirCategoria({ partida }: { partida: Partida }) {
     <>
       <QuemJoga partida={partida} />
       {rolagem ? (
-        <div className={`${estilos.destaque} ${estilos.dados}`}>
-          <Dado
-            faces={LETRAS}
-            face={rolagem.letra}
-            tamanho={150}
-            // A letra que o time escolheu já aparece parada.
-            aoParar={escolhe ? undefined : () => {}}
-          />
-          <Dado faces={FACES} face={rolagem.dado} tamanho={150} aoParar={() => definir(rolagem)} />
-        </div>
+        <Rolando rolagem={rolagem} escolhida={escolhe} aoTerminar={() => definir(rolagem)} />
       ) : escolhe ? (
         <Escolha aoEscolher={rolar} />
       ) : (
@@ -57,7 +52,48 @@ export function DefinirCategoria({ partida }: { partida: Partida }) {
       )}
       {/* Com os seis botões na tela, não sobra lugar. */}
       {!(escolhe && !rolagem) && <Depois partida={partida} />}
+      {!rolagem && <UltimoResultado partida={partida} />}
     </>
+  )
+}
+
+interface PropsDoRolando {
+  rolagem: Rolagem
+  /** A letra que o time escolheu já aparece parada. */
+  escolhida: boolean
+  aoTerminar: () => void
+}
+
+/** Os dois dados e, quando param, o resultado por extenso. */
+function Rolando({ rolagem, escolhida, aoTerminar }: PropsDoRolando) {
+  const [parou, setParou] = useState(false)
+  const terminar = useEffectEvent(aoTerminar)
+  useEffect(() => {
+    if (!parou) return
+    const leitura = setTimeout(() => terminar(), LEITURA_EM_MS)
+    return () => clearTimeout(leitura)
+  }, [parou])
+
+  return (
+    <div className={estilos.destaque}>
+      <div className={estilos.dados}>
+        <Dado
+          faces={LETRAS}
+          face={rolagem.letra}
+          tamanho={150}
+          aoParar={escolhida ? undefined : () => {}}
+        />
+        <Dado faces={FACES} face={rolagem.dado} tamanho={150} aoParar={() => setParou(true)} />
+      </div>
+      <h2 className={estilos.saiu} role="status">
+        {parou && (
+          <>
+            {nomeDaCategoria(rolagem.letra)}
+            <span className={estilos.valor}>vale {quantasCasas(rolagem.dado)}</span>
+          </>
+        )}
+      </h2>
+    </div>
   )
 }
 

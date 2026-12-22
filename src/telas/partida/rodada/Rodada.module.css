@@ -1,0 +1,153 @@
+/* Medidas de docs/referencias/telas.html. */
+.carta {
+  position: absolute;
+  inset: 78px 48px 0 150px;
+  display: flex;
+  align-items: center;
+  gap: 88px;
+}
+
+/* A margem de quatro módulos já vem no desenho: sem ela, a câmera não acha o código. */
+.qrcode {
+  flex: none;
+  border-radius: 32px;
+}
+
+.semEndereco {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  width: 560px;
+  padding: 48px 40px;
+  border: 4px dashed var(--palco-500);
+  border-radius: 32px;
+}
+
+.avisoDoEndereco {
+  font-size: 56px;
+}
+
+.instrucoes {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.centro {
+  position: absolute;
+  inset: 78px 90px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.pedido {
+  margin: 20px 0 24px;
+  font-size: var(--tamanho-mimico);
+}
+
+.apoio {
+  font-size: 38px;
+  line-height: 1.45;
+}
+
+.valor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.botoes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 48px;
+}
+
+.troca {
+  margin-top: 30px;
+  font-size: var(--tamanho-minimo);
+}
+
+.palavra {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 420px;
+}
+
+.contagem {
+  font-family: var(--fonte-titulo);
+  font-size: 120px;
+  line-height: 1;
+  color: var(--luz);
+}
+
+.ampulheta {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.quem {
+  position: absolute;
+  top: 190px;
+  left: 900px;
+}
+
+.cronometro {
+  position: absolute;
+  top: 256px;
+  left: 900px;
+}
+
+.mimica {
+  position: absolute;
+  top: 562px;
+  left: 900px;
+  width: 960px;
+}
+
+.embaixo {
+  position: absolute;
+  right: 0;
+  bottom: 84px;
+  left: 0;
+  margin: 0;
+}
+
+.clarao {
+  position: absolute;
+  inset: 0;
+  background: var(--certo);
+  pointer-events: none;
+}
+
+.fimDoTempo {
+  margin-top: 24px;
+  font-size: var(--tamanho-anuncio);
+}
+
+.tempo {
+  display: block;
+  color: var(--todos);
+  font-size: var(--tamanho-anuncio-grande);
+}
+
+.resposta {
+  gap: 44px;
+  margin-top: 64px;
+}
+
+.resposta > button {
+  width: 420px;
+}
