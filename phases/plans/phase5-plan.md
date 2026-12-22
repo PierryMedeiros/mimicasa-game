@@ -83,7 +83,7 @@ A lógica que não depende de tela começa pelo teste, nas tarefas 1 a 3.
 - Como verificar: capturas com 1, 2, 3 e 4 peões na mesma casa, no meio, na curva, no Início e no Fim. Capturas seguidas de um avanço de 6 casas passando por uma curva.
 - Commit: `feat(tabuleiro): anda com o peão de casa em casa`
 
-### [ ] 6. Dados animados
+### [x] 6. Dados animados
 
 - Arquivos: criar `src/componentes/dado/Dado.tsx`; alterar `src/telas/como-jogar/desenhos.tsx`
 - O que fazer: dado de letras e de números, girando com troca de faces e parando com um quique em 1 segundo. Avisa quando para. Tamanho por parâmetro.
