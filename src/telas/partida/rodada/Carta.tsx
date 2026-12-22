@@ -7,6 +7,7 @@ import type { ModoDaPalavra } from '../../../estado/configuracoes.ts'
 import { agirSobre } from '../../../estado/partida.ts'
 import { buscarTime } from '../../../regras/seletores.ts'
 import type { Partida, Rodada } from '../../../regras/tipos.ts'
+import { tocar } from '../../../sons/sons.ts'
 import { NomeDoTime } from '../NomeDoTime.tsx'
 import { pedidoDeLeitura } from '../textos.ts'
 import { Desfazer } from '../UltimoResultado.tsx'
@@ -32,7 +33,11 @@ const LUZ = { centro: 960, topo: 220, base: 620 }
 /** Fase `carta`: a palavra chega em segredo a quem vai fazer a mímica. */
 export function Carta({ partida, rodada, modo, aoTrocarModo, pausado, aoAbrirMenu }: Props) {
   const comecar = () => agirSobre(partida, { tipo: 'COMECAR' })
-  const desistir = () => agirSobre(partida, { tipo: 'DESISTIR' })
+
+  function desistir() {
+    tocar('erro')
+    agirSobre(partida, { tipo: 'DESISTIR' })
+  }
 
   return (
     <CenaDaRodada luz={LUZ} aoAbrirMenu={aoAbrirMenu}>

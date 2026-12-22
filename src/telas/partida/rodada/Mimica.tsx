@@ -6,6 +6,8 @@ import { ALTURA_DO_PALCO, LARGURA_DO_PALCO } from '../../../componentes/palco/es
 import { agirSobre } from '../../../estado/partida.ts'
 import { buscarTime } from '../../../regras/seletores.ts'
 import type { Partida, Rodada } from '../../../regras/tipos.ts'
+import { tocar } from '../../../sons/sons.ts'
+import { useSom } from '../../../sons/useSom.ts'
 import { NomeDoTime } from '../NomeDoTime.tsx'
 import { textoDoCronometro } from '../relogio.ts'
 import { pedidoDePalpite } from '../textos.ts'
@@ -37,8 +39,14 @@ export function Mimica({ partida, rodada, tempo, pausado, aoEsgotar, aoAbrirMenu
   const todos = rodada.tipo === 'todos'
 
   function acertar() {
+    tocar('acerto')
     setAcertou(true)
     agirSobre(partida, { tipo: 'ACERTOU' })
+  }
+
+  function desistir() {
+    tocar('erro')
+    agirSobre(partida, { tipo: 'DESISTIR' })
   }
 
   return (
@@ -78,7 +86,7 @@ export function Mimica({ partida, rodada, tempo, pausado, aoEsgotar, aoAbrirMenu
           <Botao tipo="certo" grande tecla="Espaço" aoApertar={acertar}>
             Acertou!
           </Botao>
-          <Botao tecla="D" aoApertar={() => agirSobre(partida, { tipo: 'DESISTIR' })}>
+          <Botao tecla="D" aoApertar={desistir}>
             {todos ? 'Todos desistem' : 'Desistir'}
           </Botao>
         </div>
@@ -100,6 +108,10 @@ function Tempo({ total, pausado, aoEsgotar }: PropsDoTempo) {
   const [virou, setVirou] = useState(semVirar === true)
   const correndo = virou && !pausado
   const restante = useRelogio({ total, correndo, aoEsgotar })
+  const acabando = restante <= ULTIMOS_SEGUNDOS_EM_MS
+  useSom('ampulheta')
+  // Um por segundo, de 0:10 a 0:01. No zero, quem toca é o alarme.
+  useSom(acabando && restante > 0 ? 'tique' : null, Math.ceil(restante / 1000))
 
   return (
     <>
@@ -121,10 +133,7 @@ function Tempo({ total, pausado, aoEsgotar }: PropsDoTempo) {
         </g>
       </svg>
       <div className={estilos.cronometro}>
-        <Cronometro
-          texto={textoDoCronometro(restante)}
-          acabando={restante <= ULTIMOS_SEGUNDOS_EM_MS}
-        />
+        <Cronometro texto={textoDoCronometro(restante)} acabando={acabando} />
       </div>
     </>
   )

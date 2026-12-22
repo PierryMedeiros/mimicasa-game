@@ -6,8 +6,9 @@ import { RetratoDoPeao } from '../../../componentes/peao/RetratoDoPeao.tsx'
 import { TextoAjustado } from '../../../componentes/texto-ajustado/TextoAjustado.tsx'
 import { baralho } from '../../../estado/baralho.ts'
 import { agirSobre } from '../../../estado/partida.ts'
-import { buscarTime, numeroDoTime } from '../../../regras/seletores.ts'
+import { buscarTime, numeroDoTime, valeVitoria } from '../../../regras/seletores.ts'
 import type { Partida, Rodada, Time, TimeId } from '../../../regras/tipos.ts'
+import { tocar } from '../../../sons/sons.ts'
 import { CenaDaRodada } from './CenaDaRodada.tsx'
 import { FimDoTempo } from './FimDoTempo.tsx'
 import { alternar, podeDesempatar } from './marcacao.ts'
@@ -37,8 +38,19 @@ export function QuemAcertou({ partida, rodada, esgotada, aoAbrirMenu }: Props) {
   }
 
   function escolher(time: TimeId) {
-    if (marcados) setMarcados(alternar(marcados, time))
-    else agirSobre(partida, { tipo: 'CONFIRMAR_TIME', time })
+    if (marcados) {
+      setMarcados(alternar(marcados, time))
+      return
+    }
+    // "Acertou!" já fez o som do acerto, e a vitória tem o dela.
+    const vence = valeVitoria(partida) && time === partida.timeDaVez
+    if (esgotada && !vence) tocar('acerto')
+    agirSobre(partida, { tipo: 'CONFIRMAR_TIME', time })
+  }
+
+  function ninguem() {
+    tocar('erro')
+    agirSobre(partida, { tipo: 'CONFIRMAR_NINGUEM' })
   }
 
   const cartoes = (
@@ -90,7 +102,7 @@ export function QuemAcertou({ partida, rodada, esgotada, aoAbrirMenu }: Props) {
               >
                 Empate
               </Botao>
-              <Botao tecla="N" aoApertar={() => agirSobre(partida, { tipo: 'CONFIRMAR_NINGUEM' })}>
+              <Botao tecla="N" aoApertar={ninguem}>
                 Ninguém
               </Botao>
             </div>

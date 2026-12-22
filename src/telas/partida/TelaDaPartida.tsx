@@ -6,6 +6,7 @@ import { useBloqueio } from '../../atalhos/useBloqueio.ts'
 import { agirSobre, encerrarPartida, usePartida } from '../../estado/partida.ts'
 import { buscarTime } from '../../regras/seletores.ts'
 import type { Partida, Rodada } from '../../regras/tipos.ts'
+import { calar, tocar } from '../../sons/sons.ts'
 import { Anuncio } from './Anuncio.tsx'
 import { cenaDaVez, pedeAnuncio, telaDaFase } from './cena.ts'
 import { Menu } from './Menu.tsx'
@@ -56,10 +57,15 @@ function PartidaAberta({ partida, aoJogarDeNovo, aoSair }: Props & { partida: Pa
   const [esgotada, setEsgotada] = useState<Rodada | null>(null)
   const tempoAcabou = rodada !== null && esgotada === rodada
   const acertou = fase === 'movimento' || (fase === 'confirmacao' && !tempoAcabou)
-  const abrirMenu = () => setMenuAberto(true)
   useBloqueio(`${cenaDaVez(partida)} ${fase} ${menuAberto} ${anunciando}`)
 
+  function abrirMenu() {
+    calar()
+    setMenuAberto(true)
+  }
+
   function esgotarTempo() {
+    tocar('alarme')
     // A pergunta já precisa nascer sabendo por que apareceu.
     flushSync(() => setEsgotada(rodada))
     agirSobre(partida, { tipo: 'TEMPO_ESGOTADO' })
