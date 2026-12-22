@@ -7,23 +7,32 @@ interface Props {
   tipo?: 'principal' | 'secundario'
   /** Aparece no botão e o aciona pelo teclado. */
   tecla?: string
+  /** Para botões estreitos, quando a tecla já está escrita ao lado. */
+  teclaEscondida?: boolean
   ref?: Ref<HTMLButtonElement>
   aoApertar: () => void
   children: ReactNode
 }
 
-export function Botao({ tipo = 'secundario', tecla, ref, aoApertar, children }: Props) {
+export function Botao({
+  tipo = 'secundario',
+  tecla,
+  teclaEscondida = false,
+  ref,
+  aoApertar,
+  children,
+}: Props) {
   useAtalho(tecla, aoApertar)
 
   return (
     <button
       ref={ref}
       type="button"
-      className={`${estilos.botao} ${estilos[tipo]}`}
+      className={`${estilos.botao} ${estilos[tipo]} ${teclaEscondida ? estilos.estreito : ''}`}
       onClick={aoApertar}
     >
       {children}
-      {tecla && <kbd className={estilos.tecla}>{tecla}</kbd>}
+      {tecla && !teclaEscondida && <kbd className={estilos.tecla}>{tecla}</kbd>}
     </button>
   )
 }
