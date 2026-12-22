@@ -67,7 +67,7 @@ Os tipos ficam em `src/regras/tipos.ts`. O que não é óbvio neles:
 
 `anterior` guarda o estado para onde "Desfazer" volta: a pergunta do resultado ou, se o time desistiu, a carta. O `anterior` dele fica vazio, para não crescer sem limite.
 
-A posição do peão muda na ação do acerto. A tela anima de `movimento.de` até `movimento.para` e, no fim, manda `MOVIMENTO_CONCLUIDO`. Ao desfazer, ela precisa cancelar a animação, para um aviso atrasado não encerrar o movimento seguinte. No Motion, `stop()` cancela sem chamar `onComplete`.
+A posição do peão e a vez mudam na ação do resultado. Durante o `movimento`, `timeDaVez` já é o próximo time, e quem anda é `movimento.time`. Se `movimento.para` é o Fim, `MOVIMENTO_CONCLUIDO` leva à vitória. A tela anima de `movimento.de` até `movimento.para` e, no fim, manda `MOVIMENTO_CONCLUIDO`. Ao desfazer, ela precisa cancelar a animação, para um aviso atrasado não encerrar o movimento seguinte. No Motion, `stop()` cancela sem chamar `onComplete`.
 
 A tela age com `agirSobre(partida, ...acoes)`, de `src/estado/partida.ts`: se a partida já não é a que ela mostrou, nada acontece. Isso protege contra toque repetido e animação atrasada.
 

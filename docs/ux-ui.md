@@ -62,13 +62,13 @@ Imagens: `01`, `02` e `03`.
 - Casa comum: "Sortear categoria". Os dois dados rolam juntos, lado a lado. A categoria aparece por extenso, com "vale 4 casas".
 - Escolha a categoria: seis botões com letra e nome. Depois da escolha, rola só o dado de números.
 - Em casa especial, um aviso diz "Todos jogam" ou "Escolha a categoria", e o painel explica quem faz para quem: "Marise" e, embaixo, "e Pierry fazem a mímica, cada um para o seu time". Os botões de resultado ficam sob a pergunta "Quem acertou primeiro?".
-- Embaixo: "Depois: Pedro, do Time Azul". Some na escolha da categoria, para caber a lista.
+- Embaixo: "Depois: Pedro, do Time Azul", que é sempre quem joga em seguida. Some na escolha da categoria, para caber a lista.
 - Nome longo diminui até 28 px e, se ainda não couber, quebra em duas linhas. Time sem "Time" no nome ganha a palavra nas frases: "Depois: Pedro, do Time Os Bons".
 - Logo depois de um resultado, já durante o passeio do peão: "Desfazer" e "A palavra era Guarda-chuva". Depois de "Desistir", "Ver a palavra" fica no lugar dela.
 - Quando os dados param, o resultado fica 1,2 segundo no painel antes da carta.
 
 ### 5. Todos jogam
-Imagem: `06-todos-jogam.png`. Tela cheia em `--todos`, com os mímicos lado a lado. Funciona com dois, três ou quatro. Fica 3 segundos ou até Espaço. Depois segue para a categoria e a carta. Diz também de quem é a vez. Com o time da vez no Fim, o título é "Vale a vitória!". No empate, "Desempate!", só com quem continua.
+Imagem: `06-todos-jogam.png`. Tela cheia em `--todos`, com os mímicos lado a lado. Funciona com dois, três ou quatro. Fica 3 segundos ou até Espaço. Depois segue para a categoria e a carta. Diz também de quem é a vez. No empate, "Desempate!", só com quem continua.
 
 ### 6. Carta secreta
 Imagem: `04-carta-qr.png`.
@@ -84,7 +84,7 @@ Imagem: `05-mimica.png`. Ampulheta, cronômetro, time que adivinha, mímico e ca
 - **Todos jogam:** imagem `08-quem-acertou.png`. Um cartão por time, "Empate" e "Ninguém". Empate abre a marcação dos times empatados, com no mínimo dois. Se só dois disputam, vai direto para o desempate. Cada time mantém o mesmo número a partida inteira. Se o tempo acabou, "Tempo!" aparece em cima.
 
 ### 9. Movimento
-Volta ao tabuleiro. O painel mostra "Acertou!", o dado da rodada e "Anda 4 casas". Depois de um instante, o peão anda casa por casa e a casa de chegada pisca uma vez. Só "Desfazer", e Espaço não faz nada. Recarregar no meio repete o passeio.
+Volta ao tabuleiro. O painel mostra "Acertou!", o dado da rodada e "Anda 4 casas". Depois de um instante, o peão anda casa por casa e a casa de chegada pisca uma vez. Depois, a luz apaga e acende no próximo time ou, se o peão chegou ao Fim, entra a vitória. Em "Todos jogam", quem anda pode não ser o time da vez. Só "Desfazer", e Espaço não faz nada. Recarregar no meio repete o passeio.
 
 ### 10. Vitória
 Imagem: `09-vitoria.png`. Peão gigante, confete, nome do time e dos jogadores. Botões "Jogar de novo", que leva à nova partida com os mesmos times, e "Início". "Desfazer" aparece menor.

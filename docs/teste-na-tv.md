@@ -85,6 +85,7 @@ Sugestão: comece por uma partida **Rápida**. A **Completa**, que é a prova fi
 | Observe | Anote |
 |---|---|
 | Alguém perguntou "de quem é a vez?" ou "e agora?" Em que tela? | |
+| A ordem dos times e dos mímicos fez sentido para todos? | |
 | Alguém apertou o botão errado? Conseguiu desfazer? | |
 | O "Todos jogam!" ficou claro para todos os times? | |
 | Os 10 segundos finais deram tensão? | |

@@ -6,7 +6,7 @@ Um tabuleiro de mímica que a família joga na sala, com o notebook ligado na TV
 
 ## A cena de uso
 
-Cinco pessoas na sala. O notebook está aberto no jogo e ligado na TV por HDMI, com a imagem espelhada. A TV mostra o tabuleiro e diz de quem é a vez. A pessoa da vez aponta o celular para o QR code, lê a palavra em segredo, fica de frente para o time e alguém aperta "Começar". O time grita palpites, acerta, o dado rola e o peão anda sozinho.
+Cinco pessoas na sala. O notebook está aberto no jogo e ligado na TV por HDMI, com a imagem espelhada. A TV mostra o tabuleiro e diz de quem é a vez. A pessoa da vez aponta o celular para o QR code, lê a palavra em segredo, fica de frente para o time e alguém aperta "Começar". O time grita palpites, acerta, e o peão anda sozinho as casas do dado. Depois, é a vez do próximo time.
 
 ## Público
 
@@ -29,7 +29,7 @@ Cinco pessoas na sala. O notebook está aberto no jogo e ligado na TV por HDMI, 
 - Seis categorias, com 2.400 palavras e um pacote apimentado opcional com mais 150, de paquera, romance e festa. Palavras, não frases.
 - Palavra secreta por QR code ou no modo "olhos fechados".
 - Ampulheta com tempo configurável, padrão de 90 segundos.
-- Rodadas normais e "Todos jogam".
+- Rodadas normais, com os times se alternando sempre, e "Todos jogam".
 - Desfazer o último resultado.
 - Continuar uma partida interrompida.
 - Jogo publicado em um endereço na internet, atualizado a cada fase.
@@ -39,7 +39,6 @@ Cinco pessoas na sala. O notebook está aberto no jogo e ligado na TV por HDMI, 
 Decidido com o usuário. Não implementar:
 
 - Desenho no lugar da mímica.
-- Limite de acertos seguidos.
 - Pular carta sem perder a vez.
 - Baralho infantil.
 - Jogo pela internet, cada um na sua casa.
@@ -53,3 +52,4 @@ Anote aqui o que surgir. Nada desta lista entra no código sem virar uma fase.
 - Celular do mímico como controle remoto, com os botões "Começar", "Acertou!" e "Desistir". Exige conexão em tempo real.
 - Palavras criadas pela própria família.
 - Desafios especiais, para deixar o jogo mais diferente do clássico depois dos primeiros testes.
+- Avisar "Vale a vitória!" quando o número do dado já alcança o Fim.

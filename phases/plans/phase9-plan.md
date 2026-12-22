@@ -73,14 +73,14 @@ Na rodada 4, os dois times usaram um mímico. Por isso, na 5, quem joga pelo Lar
 - Como verificar: capturas das telas mudadas com 2, 3 e 4 times. Busca por textos da regra antiga em `src/` volta vazia. O passeio que vence termina na festa, com o som da vitória uma vez só.
 - Commit: `feat(telas): mostra o rodízio e a chegada ao Fim`
 
-### [ ] 5. Duração esperada
+### [x] 5. Duração esperada
 
 - Arquivos: `src/regras/duracao.ts` com o teste, e `docs/regras.md`, seção 11
 - O que fazer: simular de novo com o motor de verdade, nas mesmas condições da tabela atual, e trocar os números.
 - Como verificar: 3.000 partidas por combinação. No ensaio, as medianas foram 66, 83 e 101 minutos na completa, 45, 57 e 69 na média, e 30, 38 e 46 na rápida, para 2, 3 e 4 times. Quase tudo cabe na tabela atual.
 - Commit: `feat(regras): atualiza a duração esperada`
 
-### [ ] 6. Documentos
+### [x] 6. Documentos
 
 - Arquivos: `docs/ux-ui.md`, `docs/arquitetura.md`, `docs/animacoes-e-sons.md`, `docs/visao.md` e `docs/teste-na-tv.md`
 - O que fazer: corrigir todo trecho que fala da vez, da rodada final ou da vitória. Tirar "Limite de acertos seguidos" do que está fora do escopo, porque não faz mais sentido. O roteiro da TV ganha a conferência da ordem dos mímicos.
