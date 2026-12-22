@@ -5,12 +5,12 @@ import '@fontsource-variable/lexend'
 import './estilos/tokens.css'
 import './estilos/base.css'
 import { NOME_DO_JOGO } from './marca.ts'
-import { Provisoria } from './telas/provisoria/Provisoria.tsx'
+import { Jogo } from './telas/Jogo.tsx'
 
 document.title = NOME_DO_JOGO
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Provisoria />
+    <Jogo />
   </StrictMode>,
 )

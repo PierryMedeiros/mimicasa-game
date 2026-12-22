@@ -7,6 +7,8 @@ import estilos from './Palco.module.css'
 interface Props {
   /** Sem luz, o palco fica sem holofote. */
   luz?: Luz
+  /** Desenho atrás do conteúdo, em SVG, nas medidas do palco. */
+  cenario?: ReactNode
   children: ReactNode
 }
 
@@ -22,7 +24,7 @@ function escalaDaJanela() {
 const AREA_DO_DESENHO = `0 0 ${LARGURA_DO_PALCO} ${ALTURA_DO_PALCO}`
 
 /** Cena fixa de 1920×1080, escalada para caber inteira em qualquer janela. */
-export function Palco({ luz, children }: Props) {
+export function Palco({ luz, cenario, children }: Props) {
   const escala = useSyncExternalStore(ouvirJanela, escalaDaJanela)
 
   return (
@@ -35,9 +37,10 @@ export function Palco({ luz, children }: Props) {
           transform: `translate(-50%, -50%) scale(${escala})`,
         }}
       >
-        {luz && (
+        {(luz || cenario) && (
           <svg className={estilos.desenho} viewBox={AREA_DO_DESENHO} aria-hidden="true">
-            <Holofote {...luz} />
+            {luz && <Holofote {...luz} />}
+            {cenario}
           </svg>
         )}
         <div className={estilos.conteudo}>{children}</div>
