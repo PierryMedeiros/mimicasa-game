@@ -64,7 +64,7 @@ A lógica que não depende de tela começa pelo teste, nas tarefas 1 a 5.
 - Como verificar: testes de limites, cor livre depois de remover, campo vazio ignorado e leitura de dado quebrado.
 - Commit: `feat(estado): guarda o cadastro dos times`
 
-### [ ] 4. Duração e mensagens
+### [x] 4. Duração e mensagens
 
 - Arquivos: criar `src/regras/duracao.ts`, `src/telas/nova-partida/mensagens.ts` e os testes
 - O que fazer: a tabela da seção 11 das regras, por tamanho e número de times. Texto em português para cada tipo de `ErroDePartida`.
