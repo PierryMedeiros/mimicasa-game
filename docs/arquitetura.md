@@ -1,0 +1,229 @@
+# Arquitetura
+
+## Stack
+
+| Peça | Escolha | Papel |
+|---|---|---|
+| Linguagem | TypeScript, modo estrito | Tudo |
+| Interface | React | Telas e componentes |
+| Build | Vite | Desenvolvimento e site estático |
+| Animação | `motion` (importar de `motion/react`) | Transições e peões |
+| Estado | `zustand` | Partida e configurações |
+| Som | `howler` | Tocar os arquivos de `public/sons/` |
+| QR code | `qrcode.react` (`QRCodeSVG`) | Carta secreta |
+| Fontes | `@fontsource/bowlby-one` e `@fontsource-variable/lexend` | Embutidas, sem depender de internet |
+| Estilo | CSS Modules e variáveis CSS | Sem framework de CSS |
+| Testes | `vitest` | Regras e palavras |
+| Lint | `oxlint`, que já vem no modelo do Vite, e `prettier` | Qualidade |
+| Pacotes | `pnpm` | |
+| Deploy | `wrangler`, como dependência de desenvolvimento | Publicar o `dist/` no Cloudflare Workers |
+
+Conjunto instalado, compilado e testado em 22/12/2026 com: React 19.3.1, Vite 8.4.5, TypeScript 7.1.2, Motion 15.0.3, Zustand 5.1.1, Howler 2.2.4, qrcode.react 4.2.0, Vitest 5.1.2, pnpm 10.28 e Node 22. O Wrangler 4.176.1 foi testado no mesmo dia, com pnpm 11.7.0 e Node 24.11.1, e exige Node 22.19 ou mais novo.
+
+São versões recentes. Confira a documentação da versão instalada antes de usar uma API.
+
+**Hospedagem:** Cloudflare Workers, só com arquivos estáticos, no plano gratuito, desde a fase 1. Veja a seção Publicação.
+
+## Pastas
+
+```text
+conteudo/palavras/        Palavras em JSON, uma por categoria
+public/sons/              Arquivos de som
+scripts/                  Ferramentas de apoio, como a geração dos sons
+src/
+  main.tsx                Decide entre o jogo e a carta do celular
+  marca.ts                Nome do jogo em um lugar só
+  regras/                 Motor puro: tipos, tabuleiros, ações e testes
+  palavras/               Carregar, sortear e lembrar as usadas
+  estado/                 Stores da partida e das configurações
+  telas/                  Uma pasta por tela
+  componentes/            Palco, Peao, Dado, Ampulheta, Botao...
+  carta/                  Página do celular e código do QR
+  sons/                   Lista e controle dos sons
+  estilos/                tokens.css e base.css
+```
+
+Dependências só apontam para dentro: `telas` usa `estado`, `estado` usa `regras` e `palavras`. `regras` não importa nada do projeto.
+
+## Motor de regras
+
+Uma função pura: `reduzir(partida, acao) => partida`.
+
+- Não sorteia nada. Quem chama sorteia e manda o valor dentro da ação. Assim, todo teste é previsível.
+- Ação inválida para a fase atual devolve a mesma partida, sem erro. Isso protege contra clique duplo.
+- Tudo em `Partida` é serializável em JSON.
+
+Ponto de partida para os tipos. Ajuste no plano da fase 2 se precisar:
+
+```ts
+export type TimeId = 'laranja' | 'azul' | 'verde' | 'rosa'
+export type Categoria = 'P' | 'O' | 'A' | 'D' | 'L' | 'M'
+export type Tamanho = 'completa' | 'media' | 'rapida'
+export type Fase =
+  | 'ordem' | 'categoria' | 'carta' | 'mimica'
+  | 'confirmacao' | 'movimento' | 'fim'
+
+export interface Time {
+  id: TimeId
+  nome: string
+  jogadores: string[]
+  proximoMimico: number
+  posicao: number
+}
+
+export interface Rodada {
+  tipo: 'normal' | 'todos'
+  categoria: Categoria | null
+  palavra: string | null
+  participantes: { time: TimeId; mimico: string }[]
+  desempate: boolean
+}
+
+export interface Partida {
+  tamanho: Tamanho
+  apimentado: boolean
+  times: Time[]
+  timeDaVez: TimeId
+  fase: Fase
+  rodada: Rodada | null
+  movimento: { time: TimeId; dado: number; de: number; para: number } | null
+  vencedor: TimeId | null
+  anterior: Partida | null
+}
+
+export type Acao =
+  | { tipo: 'DEFINIR_ORDEM'; primeiro: TimeId }
+  | { tipo: 'DEFINIR_CATEGORIA'; categoria: Categoria; palavra: string }
+  | { tipo: 'COMECAR' }
+  | { tipo: 'ACERTOU'; dado: number }
+  | { tipo: 'TEMPO_ESGOTADO' }
+  | { tipo: 'CONFIRMAR_TIME'; time: TimeId; dado: number }
+  | { tipo: 'CONFIRMAR_EMPATE'; times: TimeId[]; palavra: string }
+  | { tipo: 'CONFIRMAR_NINGUEM' }
+  | { tipo: 'DESISTIR' }
+  | { tipo: 'MOVIMENTO_CONCLUIDO' }
+  | { tipo: 'DESFAZER' }
+```
+
+`anterior` guarda o estado para onde "Desfazer" volta: a pergunta do resultado ou, se o time desistiu, a carta. O `anterior` dele fica vazio, para não crescer sem limite.
+
+A posição do peão muda na ação do acerto. A tela anima de `movimento.de` até `movimento.para` e, no fim, manda `MOVIMENTO_CONCLUIDO`.
+
+## Relógio
+
+- O tempo fica fora do motor, em um hook. Guarde o instante final com `performance.now()` e calcule o restante a cada quadro. Não some intervalos de `setInterval`, porque eles atrasam.
+- No zero, dispare `TEMPO_ESGOTADO` uma vez só.
+- A aba escondida não pausa o tempo. O menu da partida pausa: guarde o restante ao abrir e recalcule o instante final ao fechar.
+
+## Palavra secreta pelo QR code
+
+1. O QR code contém um link para o próprio site: `ENDERECO/#/c/CODIGO`.
+2. `CODIGO` é o par categoria e palavra, em JSON e base64url com UTF-8. Não é segurança, é só para a palavra não aparecer na prévia do link na câmera.
+3. O celular abre a página, `main.tsx` vê `#/c/` e carrega apenas a carta, com `import()`, sem o peso do jogo.
+4. O que vem depois do `#` não sai do celular. Nada passa por servidor.
+
+**Endereço usado no QR code:**
+
+1. Se o jogo foi aberto por um endereço que não seja `localhost` ou `127.0.0.1`, use `location.origin`.
+2. Se foi aberto em `localhost` com `pnpm dev`, use o IP da rede, que o Vite injeta em `__IP_DA_REDE__`, com a mesma porta.
+3. Se não houver IP, mostre um aviso curto e ofereça o modo "olhos fechados".
+
+Configuração do Vite já testada:
+
+```ts
+import { networkInterfaces } from 'node:os'
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vitest/config'
+
+function ipDaRede(): string | null {
+  if (process.env.MIMICASA_IP) return process.env.MIMICASA_IP
+  for (const enderecos of Object.values(networkInterfaces())) {
+    for (const e of enderecos ?? []) {
+      if (e.family === 'IPv4' && !e.internal && !e.address.startsWith('169.254.')) return e.address
+    }
+  }
+  return null
+}
+
+export default defineConfig(({ command }) => ({
+  plugins: [react()],
+  server: { host: true },
+  define: {
+    __IP_DA_REDE__: JSON.stringify(command === 'serve' ? ipDaRede() : null),
+  },
+  test: { environment: 'node' },
+}))
+```
+
+Cuidados:
+
+- Para testar o QR code no celular, abra o endereço publicado no notebook. O caso 1 cuida do link, e o celular pode estar em qualquer rede.
+- Testar com `pnpm dev` é opcional. Nesse caso, notebook e celular precisam estar no mesmo Wi-Fi, e valem os cuidados abaixo.
+- Com VPN, Docker ou WSL, o IP escolhido pode ser o errado. `MIMICASA_IP=192.168.0.10 pnpm dev` força o certo.
+- O desenvolvimento roda no WSL2. Por padrão, o celular pode não alcançar o servidor pelo Wi-Fi, mesmo com `MIMICASA_IP`, que só muda o endereço escrito no QR code. Resolver esse acesso é opcional. Se um dia for preciso, siga a documentação oficial da Microsoft.
+- Um firewall pode bloquear a porta 5173 para o celular.
+- Pelo Wi-Fi, com `pnpm dev`, o celular abre em `http`, que não é contexto seguro. Não use na página da carta recursos que exigem `https`, como `crypto.subtle`, `crypto.randomUUID` ou a área de transferência.
+
+## Publicação
+
+O repositório no GitHub fica ligado ao Workers Builds, da Cloudflare. Cada push na `main` gera o site e publica sozinho. O passo a passo da primeira vez está na fase 1.
+
+O Worker só entrega os arquivos de `dist/`. Não há código de Worker, então o `wrangler.jsonc` não tem `main`:
+
+```jsonc
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "mimicasa",
+  "compatibility_date": "AAAA-MM-DD", // dia em que o arquivo foi criado
+  "assets": { "directory": "./dist" }
+}
+```
+
+| Configuração | Valor | Onde fica |
+|---|---|---|
+| Nome do Worker | `mimicasa` | No painel e no `wrangler.jsonc`. Se forem diferentes, o build falha |
+| Branch de produção | `main` | Painel |
+| Comando de build | `pnpm build` | Painel |
+| Comando de deploy | `npx wrangler deploy`, o padrão | Painel |
+| Versão do Node | A usada no desenvolvimento | `.node-version`, na raiz |
+| Versão do pnpm | A usada no desenvolvimento, exata | `packageManager`, no `package.json` |
+| Versão do Wrangler | A do `package.json` | `devDependencies` |
+
+O pnpm 11 bloqueia os scripts de instalação de `esbuild` e `workerd`, que vêm com o Wrangler, e os comandos `pnpm` falham até o projeto decidir sobre eles. O jogo não precisa desses scripts. No `pnpm-workspace.yaml`:
+
+```yaml
+allowBuilds:
+  esbuild: false
+  workerd: false
+```
+
+- Para conferir sem publicar: `pnpm build` e depois `npx wrangler deploy --dry-run`. Sem a pasta `dist/`, ele falha.
+- O Wrangler cria a pasta `.wrangler/`, que fica no `.gitignore`.
+- O Wrangler mostra um aviso sugerindo a CLI `cf`. Ignore: o projeto usa o Wrangler.
+- O endereço tem o formato `mimicasa.SUBDOMINIO.workers.dev`, com o subdomínio da conta.
+- Plano gratuito: 3.000 minutos de build por mês, um build de cada vez. Os acessos a arquivos estáticos são gratuitos e sem limite.
+- O site é público: quem tiver o endereço abre o jogo. Nada secreto pode ir para o código.
+- Um push na `main` muda o jogo que está no ar. Só faça push com lint, tipos, testes e build passando.
+- Continua sem servidor: nada de código de Worker, banco de dados ou variáveis lidas pelo jogo.
+
+## Armazenamento local
+
+Tudo em `localStorage`, sempre com `try/catch` e com valor padrão se faltar ou vier quebrado.
+
+| Chave | Conteúdo |
+|---|---|
+| `mimicasa:config` | Tempo, modo da palavra, volume |
+| `mimicasa:partida` | Partida em andamento, para continuar depois |
+| `mimicasa:usadas` | Palavras que já saíram, por categoria e lista |
+| `mimicasa:times` | Últimos times e jogadores, para preencher a próxima partida |
+
+Guarde um número de versão junto. Versão diferente: descarte e comece do zero, sem quebrar a tela.
+
+## Escala da TV
+
+As telas do jogo são desenhadas em um palco fixo de 1920×1080, escalado por `min(largura/1920, altura/1080)` com `transform: scale()` e centralizado sobre `--palco-900`. O que se vê no notebook é o que se vê na TV. A carta do celular fica fora do palco e é responsiva.
+
+## Testes
+
+- `src/regras/` e `src/palavras/`: cobertura de todas as regras, com casos nomeados pela regra.
+- Telas: sem testes automáticos obrigatórios. A verificação é comparar com as imagens de `docs/referencias/` e seguir o teste manual da fase.

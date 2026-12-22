@@ -1,0 +1,141 @@
+# Regras do jogo
+
+Este documento manda na lógica da partida. O motor em `src/regras/` implementa exatamente o que está aqui.
+
+## 1. Times e jogadores
+
+- De 2 a 4 times: Laranja, Azul, Verde e Rosa. O nome do time pode ser trocado, a cor não.
+- Cada time tem no mínimo 2 e no máximo 8 jogadores. Os times podem ter tamanhos diferentes.
+- O mímico roda dentro do time, na ordem do cadastro. O próximo assume sempre que o time termina uma rodada em que fez mímica, tenha acertado ou não.
+
+## 2. Tabuleiro
+
+Uma trilha única. A casa 0 é o Início e a última é o Fim. O tamanho conta só as casas entre as duas.
+
+| Tamanho | Casas | Fim | Todos jogam | Escolha a categoria |
+|---|---|---|---|---|
+| Completa | 52 | 53 | 3, 10, 15, 21, 27, 33, 39, 42, 47, 51 | 6, 12, 18, 24, 30, 36, 41, 45, 49 |
+| Média | 36 | 37 | 3, 9, 15, 21, 27, 31, 35 | 6, 12, 18, 24, 29, 33 |
+| Rápida | 24 | 25 | 3, 9, 15, 20, 23 | 6, 12, 18, 22 |
+
+Tipos de casa:
+
+| Casa | Quem joga | Como a categoria é definida |
+|---|---|---|
+| Comum | Só o time da vez | Dado de letras |
+| Todos jogam | Todos os times | Dado de letras |
+| Escolha a categoria | Todos os times | O time da vez escolhe |
+| Início e Fim | Todos os times | Dado de letras |
+
+**O tipo da rodada depende sempre da casa onde está o peão do time da vez.** Um time que continua numa casa especial faz outra rodada especial na próxima vez que jogar.
+
+Vários peões podem ocupar a mesma casa.
+
+## 3. Categorias
+
+O dado de letras tem uma face para cada categoria, todas com a mesma chance.
+
+O baralho é de **palavras, não de frases**. Os critérios estão em `docs/palavras.md`.
+
+| Letra | Categoria | O que cabe |
+|---|---|---|
+| P | Pessoa, lugar ou animal | Inclui partes do corpo e profissões |
+| O | Objeto | Coisas que se pode tocar |
+| A | Ação | Um verbo |
+| D | Difícil | Ideias abstratas, sentimentos e conceitos |
+| L | Lazer | Filmes, séries, músicas, esportes, jogos, artistas |
+| M | Mix | Qualquer assunto |
+
+## 4. Começo da partida
+
+1. Todos os peões ficam no Início.
+2. Cada time rola o dado de números. O maior resultado começa. Empate no maior: só os empatados rolam de novo.
+3. A ordem dos turnos é a do cadastro, a partir do time que começou, em círculo.
+4. A primeira rodada é "Todos jogam", porque o Início é uma casa especial.
+
+## 5. Rodada normal
+
+1. O jogo mostra o time da vez e o mímico.
+2. O dado de letras sorteia a categoria e o jogo sorteia a palavra.
+3. O mímico vê a palavra em segredo. Não há tempo limite para isso.
+4. Alguém aperta "Começar" e a ampulheta vira.
+5. O time do mímico tenta adivinhar. Os outros times só assistem.
+
+Resultado:
+
+| O que aconteceu | Efeito |
+|---|---|
+| "Acertou!" antes do tempo | O tempo para. O dado de números rola, o peão anda e **o mesmo time joga de novo**, já com outro mímico |
+| O tempo acabou | Toca o alarme e o jogo pergunta "Seu time acertou?". Sim vale como acerto. Não passa a vez |
+| "Desistir" | Vale como erro, antes ou depois de "Começar". O peão fica e a vez passa |
+
+A vez passa para o próximo time na ordem dos turnos. **O dado de números só rola depois de um acerto.** Quem recebe a vez joga da casa em que está.
+
+## 6. Rodada "Todos jogam"
+
+1. O jogo anuncia "Todos jogam!" e mostra um mímico por time.
+2. Todos os mímicos recebem a mesma palavra.
+3. Alguém aperta "Começar". Os mímicos atuam ao mesmo tempo e cada time tenta adivinhar olhando o seu.
+4. Quando alguém acerta, ou o tempo acaba, o jogo pergunta "Quem acertou primeiro?".
+
+| Resposta | Efeito |
+|---|---|
+| Um time | Esse time rola o dado, anda e **fica com a vez**, mesmo que a casa fosse de outro time |
+| Empate | O jogo pede para marcar os times empatados. Nova palavra, **da mesma categoria**, só entre eles e com os mesmos mímicos |
+| Ninguém | Ninguém anda. A vez passa para o próximo time depois do time da vez |
+
+"Todos desistem" vale como "Ninguém". Os mímicos só rodam quando a rodada termina de vez, depois do desempate.
+
+## 7. Vitória
+
+- Não é preciso número exato para chegar ao Fim. O que sobrar do dado é ignorado.
+- Chegar ao Fim não vence. O time no Fim precisa **estar com a vez e ser o primeiro a acertar** uma rodada "Todos jogam".
+- Como quem acerta continua jogando, o time que acaba de chegar ao Fim já tenta a vitória na rodada seguinte.
+- Se outro time acertar primeiro, a vez vai para ele. O time no Fim tenta de novo na próxima vez que jogar.
+- Se um time que está no Fim acertar primeiro numa rodada de outro time, ele não vence nem anda. Ele ganha a vez e tenta a vitória na rodada seguinte.
+
+## 8. Desfazer
+
+- Corrige um clique errado no resultado da última rodada.
+- Fica disponível desde o resultado até a próxima categoria ser definida.
+- Volta para a pergunta do resultado, com a mesma palavra, para marcar de novo. Na rodada normal é "Seu time acertou?", na especial é "Quem acertou primeiro?".
+- Se o último resultado foi "Desistir", volta para a carta, com a mesma palavra e o tempo cheio.
+- Só um nível. A vitória também pode ser desfeita, enquanto a tela de vitória estiver aberta.
+
+## 9. O que vale na mímica
+
+O jogo mostra estas regras em "Como jogar". Quem cobra é a sala.
+
+- Não pode falar, fazer sons, mexer os lábios formando palavras, soletrar ou desenhar letras no ar.
+- Não pode apontar para um objeto da sala que seja a própria resposta.
+- Em títulos e nomes compostos, pode mostrar com os dedos o número de palavras. Também pode usar sinais combinados, como "parecido" e "contrário".
+- Antes de começar, a sala combina se a resposta precisa ser exata ou se vale sinônimo.
+
+## 10. Estados da partida
+
+| Fase | O que está na tela | Sai para |
+|---|---|---|
+| `ordem` | Cada time rola o dado | `categoria` |
+| `categoria` | Tabuleiro, time da vez e botão de sortear ou escolher | `carta` |
+| `carta` | QR code ou "olhos fechados" | `mimica`, ou `categoria` se desistir |
+| `mimica` | Ampulheta correndo | `movimento`, `confirmacao` ou `categoria` se desistir |
+| `confirmacao` | "Seu time acertou?" ou "Quem acertou primeiro?" | `movimento`, `carta` (empate), `categoria` ou `fim` |
+| `movimento` | Dado rola e peão anda | `categoria` |
+| `fim` | Vitória | nova partida |
+
+Detalhes que costumam gerar erro:
+
+- Na rodada especial, "Acertou!" para o tempo e vai para `confirmacao`. Na normal, vai direto para `movimento`.
+- Um time no Fim que ganha a vez vai direto para `categoria`, sem dado nem movimento.
+- Uma partida retomada no meio da mímica volta para `carta`, com a mesma palavra e o tempo cheio.
+- O histórico de palavras não volta atrás ao desfazer.
+
+## 11. Duração esperada
+
+Mediana de 3.000 partidas simuladas por combinação, com 90 segundos de ampulheta, 40 segundos de conversa por rodada e chance de acerto entre 50% e 65%.
+
+| Tamanho | 2 times | 3 times | 4 times |
+|---|---|---|---|
+| Completa | 60 a 80 min | 75 a 95 min | 95 a 115 min |
+| Média | 40 a 55 min | 50 a 65 min | 65 a 80 min |
+| Rápida | 30 a 40 min | 35 a 45 min | 45 a 50 min |

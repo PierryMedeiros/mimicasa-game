@@ -1,0 +1,117 @@
+# UX e UI
+
+## Princípios
+
+1. **Um foco por tela.** De quem é a vez, quem faz a mímica e qual o próximo botão ficam maiores que todo o resto.
+2. **Um botão principal por tela.** Ele é o maior, e a tecla Espaço faz o mesmo que ele.
+3. **Visto do sofá.** Nada menor que 28 px em 1920×1080. Margem de 48 px nas bordas para textos e botões, porque algumas TVs cortam a imagem.
+4. **O jogo anuncia, ninguém procura.** Mudança de vez, "Todos jogam" e fim do tempo têm animação e som próprios.
+5. **Erro se desfaz.** "Desfazer" fica visível depois de cada resultado.
+6. **Cor nunca sozinha.** Todo time aparece com nome e chapéu, além da cor.
+
+## Controles
+
+Quem está perto do notebook aperta os botões, com mouse ou teclado.
+
+| Tecla | Ação |
+|---|---|
+| Espaço | Botão principal da tela |
+| S / N | Sim ou Não em "Seu time acertou?" |
+| 1 a 4 | Time que acertou primeiro, na ordem do cadastro |
+| E / N | Empate ou Ninguém em "Quem acertou primeiro?" |
+| P, O, A, D, L, M | Categoria, quando o time escolhe |
+| D | Desistir |
+| Z | Desfazer |
+| F | Tela cheia |
+| Backspace | Menu da partida |
+
+- Cada botão mostra a sua tecla.
+- Ignore teclas e cliques por 400 ms depois de cada troca de tela, para um toque duplo não pular uma etapa.
+- Em perguntas de resultado não há botão principal, e Espaço não faz nada.
+- Teclas não funcionam enquanto alguém digita um nome.
+- Não use Esc no jogo: em tela cheia, o navegador usa essa tecla para sair dela.
+- Foco de teclado sempre visível, com contorno `--creme`.
+
+## Telas
+
+As imagens citadas ficam em `docs/referencias/` e mostram o essencial de cada tela. "Menu" e "Desfazer" não aparecem nelas, mas fazem parte.
+
+### 1. Início
+Logo Mimicasa sob o holofote, com as cortinas fechadas. Botões: "Jogar", "Continuar partida" (só se houver uma salva), "Como jogar" e "Configurações".
+
+### 2. Nova partida
+Imagem: `07-nova-partida.png`.
+- Um cartão por time, com peão, nome e jogadores. Começa com Laranja e Azul, preenchidos com os nomes da última partida.
+- Enter em um nome cria o próximo campo.
+- "Adicionar time" até quatro. "Remover" só com mais de dois.
+- Tamanho da partida e pacote apimentado são escolhidos aqui, toda vez. Começa marcado em "Completa" e "Sem".
+- O tempo ao lado de cada tamanho segue o número de times, com a tabela da seção 11 de `regras.md`.
+- "Abrir as cortinas" começa. Com time incompleto, o botão continua ativo e mostra o que falta ao lado do time, por exemplo: "Falta 1 jogador".
+
+### 3. Quem começa
+O tabuleiro aparece e cada time rola o dado, um depois do outro, automaticamente. O maior número ganha destaque: "Time Azul começa!".
+
+### 4. Tabuleiro
+Imagens: `01`, `02` e `03`.
+- À esquerda, a trilha com os peões. À direita, sob o holofote: time, nome do mímico, peão grande e botão.
+- Casa comum: "Sortear categoria". O dado de letras rola e a categoria aparece por extenso.
+- Escolha a categoria: seis botões com letra e nome.
+- Embaixo: "Depois: Pedro, do Time Azul".
+- Logo depois de um resultado: "Desfazer" e "A palavra era Guarda-chuva".
+
+### 5. Todos jogam
+Imagem: `06-todos-jogam.png`. Tela cheia em `--todos`, com os mímicos lado a lado. Funciona com dois, três ou quatro. Fica 3 segundos ou até Espaço. Depois segue para a categoria e a carta.
+
+### 6. Carta secreta
+Imagem: `04-carta-qr.png`.
+- **QR code:** código grande, nome do mímico, categoria, "Começar" e "Desistir". Em "Todos jogam", o título lista os mímicos: "Ana e Pedro, leiam o QR code". O segundo botão vira "Todos desistem".
+- **Olhos fechados:** primeiro "Time Laranja, fechem os olhos!" com o botão "Mostrar palavra". A palavra fica 5 segundos na tela com contagem e some. Depois, "Ver de novo", "Começar" e "Desistir". Em "Todos jogam", quem não é mímico fecha os olhos.
+- Link discreto para trocar de modo nesta rodada, para o caso de o celular não abrir a carta.
+
+### 7. Mímica
+Imagem: `05-mimica.png`. Ampulheta, cronômetro, time que adivinha, mímico e categoria. Botões "Acertou!" e "Desistir". Nos 10 segundos finais, o cronômetro muda para `--todos` e pulsa a cada segundo.
+
+### 8. Resultado
+- **Rodada normal, tempo esgotado:** "Tempo! Seu time acertou?", com "Sim" e "Não" do mesmo tamanho.
+- **Todos jogam:** imagem `08-quem-acertou.png`. Um cartão por time, "Empate" e "Ninguém". Empate abre a marcação dos times empatados, com no mínimo dois.
+
+### 9. Movimento
+Volta ao tabuleiro. O dado de números rola grande no painel, o peão anda casa por casa e a casa de chegada pisca uma vez. Sem botão.
+
+### 10. Vitória
+Imagem: `09-vitoria.png`. Peão gigante, confete, nome do time e dos jogadores. Botões "Jogar de novo", que leva à nova partida com os mesmos times, e "Início". "Desfazer" aparece menor.
+
+### 11. Configurações
+- Tempo da ampulheta: de 30 a 180 segundos, de 15 em 15. Padrão de 90.
+- Palavra secreta: "QR code" (padrão) ou "Olhos fechados".
+- Volume: de 0 a 100. Padrão de 80.
+- "Zerar palavras usadas", com confirmação.
+
+Abre pela tela inicial e pelo menu da partida. O que mudar no meio da partida vale a partir da próxima rodada, menos o volume, que vale na hora.
+
+### 12. Como jogar
+Até seis passos curtos, com desenho, em uma tela só. Inclui o que vale e o que não vale na mímica.
+
+### 13. Carta no celular
+Imagem: `10-carta-celular.png`.
+- Abre com a palavra escondida e o botão "Mostrar palavra", para ninguém ler por cima do ombro.
+- Mostra categoria, palavra e um lembrete das regras da mímica.
+- Palavra longa diminui a fonte até caber, sem cortar. A maior da lista tem 31 letras.
+- Link inválido: "Esta carta não abriu. Leia o QR code da TV de novo."
+
+### Menu da partida
+Um botão pequeno "Menu", no canto superior direito das telas da partida, abre: "Continuar", "Configurações", "Como jogar", "Tela cheia" e "Encerrar partida", com confirmação. O menu pausa o cronômetro.
+
+## Textos
+
+- Curtos, diretos e simpáticos, falando com a sala: "Time Laranja, adivinhe!".
+- Verbos nos botões: "Começar", "Sortear categoria", "Jogar de novo".
+- Evite palavras com gênero ao falar com o mímico. Use "quando quiser" em vez de "quando estiver pronta".
+- Sem travessão e sem emoji.
+- Mensagem de erro diz o que fazer.
+
+## Acessibilidade
+
+- Contraste mínimo de 4,5 em todo texto.
+- Com `prefers-reduced-motion`, o peão desliza direto até a casa e somem confete, tremores e cortinas em movimento.
+- Botões são `<button>` de verdade. O cronômetro não fica sendo lido em voz alta a cada segundo.

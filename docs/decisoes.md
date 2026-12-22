@@ -1,0 +1,75 @@
+# Decisões
+
+Registro do que foi decidido e por quê. Acrescente no fim, com data. Não apague: se uma decisão mudar, escreva a nova e cite a antiga.
+
+## 22/12/2026: planejamento
+
+**Decidido pelo usuário**
+
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Nome | Mimicasa | Mímica, casa do tabuleiro e casa da família. "Mimicando" foi descartado porque já existe como jogo de mímica. Falta consultar o registro de marcas antes de publicar |
+| Edição de referência | Casas comuns e dado de letras | Visual mais limpo na TV e mais um dado para animar |
+| Estilo visual | Palco | Combina com mímica, e o holofote mostra quem joga |
+| Palavra secreta | QR code por padrão, "olhos fechados" nas configurações | Com a TV espelhando o notebook, nada na tela é segredo |
+| Tempo | 90 segundos, configurável | |
+| Preparação | Sem tempo para pensar. A ampulheta vira no botão "Começar" | |
+| Times | Podem ter tamanhos diferentes | Ninguém fica de fora com número ímpar |
+| Controles | Mouse e teclado do notebook | Mais simples que controlar pelo celular |
+| Tamanho | Completa, média ou rápida, escolhido em cada partida | |
+| Palavras | Livres para todos e pacote apimentado opcional, escolhido em cada partida | O grupo é quase todo adulto |
+| "Todos jogam" | Um mímico por time, ao mesmo tempo | |
+| Extras | Nenhum na primeira versão | Primeiro testar o básico com a família |
+| Música de fundo | Não | Atrapalha os palpites |
+
+**Decidido no planejamento, dentro do que o usuário pediu**
+
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Desistir | Vale como erro e passa a vez | Trocar de palavra viraria um jeito de fugir das difíceis |
+| "Acertou!" | Botão durante a mímica, e a pergunta "Seu time acertou?" só quando o tempo acaba | Não obriga a esperar a ampulheta |
+| Desfazer | Um nível, para o último resultado | Clique errado é comum com a sala animada |
+| Empate no "Todos jogam" | Mesma categoria e mesmos mímicos, só entre os empatados | Desempate rápido |
+| Vitória | Só na própria vez, acertando primeiro no Fim | É a regra dos jogos clássicos do gênero |
+| Peões | Cada time tem um chapéu próprio | Quem não distingue as cores também se acha |
+| Pacote apimentado | 1 em cada 4 sorteios | Com chance igual, ele quase não apareceria |
+| Sons | Sintetizados por script | Sem licença de terceiros |
+| Escala | Palco fixo de 1920×1080 | O que se vê no notebook é o que se vê na TV |
+
+## 22/12/2026: revisão antes de começar
+
+**Decidido pelo usuário**
+
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Palavras | Só palavras, nunca frases, em todo o baralho | O jogo é de palavras. A primeira lista tinha ditados, expressões e cenas |
+| Pacote apimentado | Tom leve: paquera, romance e festa | A primeira lista estava pornográfica demais |
+| Tabuleiro | Faixa contínua com casas encostadas, no lugar de círculos soltos | Os círculos pareciam embaralhados e não formavam um caminho |
+
+## Depois
+
+As próximas decisões entram aqui, por fase.
+
+### 22/12/2026: publicação já na fase 1
+
+**Decidido pelo usuário**
+
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Publicação | O jogo vai ao ar no fim da fase 1, na Cloudflare Pages, plano gratuito, com deploy automático a cada push na `main` | Testar o QR code no celular sem depender da rede do WSL |
+| Acesso pelo Wi-Fi no WSL | Passa a ser opcional | O teste no celular usa o endereço publicado |
+
+Mudam duas definições do planejamento: a de que nenhuma fase publicaria o site e a de que a fase 1 precisaria resolver o acesso ao WSL pelo Wi-Fi. A divulgação continua fora do escopo.
+
+A documentação da Cloudflare, consultada nesta data, recomenda o Workers para projetos novos, mas não diz que o Pages foi descontinuado. O `dist/` é estático e pode mudar de hospedagem depois.
+
+### 22/12/2026: Workers no lugar do Pages
+
+**Decidido pelo usuário**
+
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Hospedagem | Cloudflare Workers só com arquivos estáticos, com deploy pelo Workers Builds a cada push na `main`. Substitui a Cloudflare Pages, da decisão "publicação já na fase 1" | É o caminho que a Cloudflare recomenda para projetos novos |
+| Ferramenta de deploy | Wrangler, como dependência de desenvolvimento. Não migrar para a CLI `cf`, mesmo que o Wrangler sugira | |
+
+O resto da decisão anterior continua valendo: publicar na fase 1, plano gratuito e Wi-Fi no WSL opcional. Não há código de Worker, então o jogo continua sem servidor.
