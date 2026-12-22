@@ -66,9 +66,9 @@ function Cena({ partida, pausado, aoFechar, aoAbrirMenu }: Props) {
           animate: { y: 0, opacity: 1 },
           transition: {
             type: 'spring',
-            duration: 0.5,
-            bounce: 0.45,
-            delay: 0.25 + i * 0.1,
+            duration: 0.35,
+            bounce: 0.4,
+            delay: 0.15 + i * 0.07,
           } as const,
         }
 
