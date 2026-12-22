@@ -71,7 +71,7 @@ A lógica que não depende de tela começa pelo teste, nas tarefas 1 a 5.
 - Como verificar: as nove combinações da tabela, singular e plural, e um texto para cada erro.
 - Commit: `feat(telas): traduz a duração e os erros do cadastro`
 
-### [ ] 5. Atalhos e bloqueio de 400 ms
+### [x] 5. Atalhos e bloqueio de 400 ms
 
 - Arquivos: criar `src/atalhos/regras.ts`, `src/atalhos/useAtalhos.ts`, `src/atalhos/Bloqueio.tsx` e o teste das regras
 - O que fazer: um único ouvinte de teclado. Ignora tecla repetida, combinação com Ctrl, Alt ou Meta e digitação em campo de texto. Bloqueia cliques e atalhos por 400 ms a cada troca de tela. F alterna a tela cheia.
