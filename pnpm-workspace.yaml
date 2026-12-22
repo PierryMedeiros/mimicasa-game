@@ -1,0 +1,4 @@
+# O jogo não precisa dos scripts de instalação destes pacotes, que vêm com o Wrangler.
+allowBuilds:
+  esbuild: false
+  workerd: false

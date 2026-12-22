@@ -38,7 +38,7 @@ O conjunto foi ensaiado em 22/12/2026 fora do projeto, a partir do modelo do Vit
 - Como verificar: `git status` limpo, `git remote -v` certo e os dois commits visíveis no GitHub.
 - Commits: `docs: registra a documentação do projeto` e `chore: ignora arquivos gerados e segredos`
 
-### [ ] 2. Projeto Vite sem o exemplo
+### [x] 2. Projeto Vite sem o exemplo
 
 - Arquivos: criar `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `.node-version`, `index.html`, `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json`, `vite.config.ts`, `.oxlintrc.json`, `src/main.tsx`, `src/marca.ts`
 - O que fazer:
