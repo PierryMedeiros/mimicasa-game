@@ -30,6 +30,15 @@ export function agir(acao: Acao): void {
   if (partida) usePartida.setState({ partida: reduzir(partida, acao) })
 }
 
+/**
+ * Aplica as ações só se a partida ainda for a que a tela mostrou. Assim, um toque repetido ou
+ * uma animação atrasada não resolve a etapa seguinte.
+ */
+export function agirSobre(vista: Partida, ...acoes: Acao[]): void {
+  if (usePartida.getState().partida !== vista) return
+  usePartida.setState({ partida: acoes.reduce(reduzir, vista) })
+}
+
 export function encerrarPartida(): void {
   usePartida.setState({ partida: null })
 }

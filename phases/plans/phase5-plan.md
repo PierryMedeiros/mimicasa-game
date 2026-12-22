@@ -62,7 +62,7 @@ A lógica que não depende de tela começa pelo teste, nas tarefas 1 a 3.
 - Como verificar: em cada múltiplo de 0,34 s, o peão está no centro da casa certa, inclusive nas curvas; a altura nunca é negativa; o último instante é a casa de chegada, com escala normal.
 - Commit: `feat(tabuleiro): calcula o pulo do peão`
 
-### [ ] 3. Dados e ordem dos times
+### [x] 3. Dados e ordem dos times
 
 - Arquivos: criar `src/estado/dados.ts`, `src/estado/ordem.ts` e os testes; alterar `src/estado/partida.ts`
 - O que fazer: sortear número e letra com gerador por parâmetro. `sortearOrdem` devolve todas as rolagens, rodada por rodada, e o time que começa, com novo dado só para os empatados. Em `partida.ts`, uma forma de agir só se a partida ainda for a mesma que a tela mostrou.

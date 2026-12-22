@@ -107,6 +107,26 @@ describe('a partida na store', () => {
     expect(usePartida.getState().partida).toBeNull()
   })
 
+  test('agir sobre a partida que a tela mostrou aplica todas as ações', async () => {
+    const { agirSobre, iniciarPartida, usePartida } = await abrirPagina()
+    iniciarPartida(NOVA)
+    const vista = usePartida.getState().partida
+    if (!vista) throw new Error('A partida deveria existir')
+    agirSobre(vista, { tipo: 'DEFINIR_ORDEM', primeiro: 'rosa' }, CATEGORIA)
+    expect(usePartida.getState().partida).toMatchObject({ fase: 'carta', timeDaVez: 'rosa' })
+  })
+
+  test('agir sobre uma partida que já mudou não faz nada', async () => {
+    const { agir, agirSobre, iniciarPartida, usePartida } = await abrirPagina()
+    iniciarPartida(NOVA)
+    const antiga = usePartida.getState().partida
+    if (!antiga) throw new Error('A partida deveria existir')
+    agir({ tipo: 'DEFINIR_ORDEM', primeiro: 'rosa' })
+    const atual = usePartida.getState().partida
+    agirSobre(antiga, CATEGORIA)
+    expect(usePartida.getState().partida).toBe(atual)
+  })
+
   test.each(['{quebrado', '{"versao":1,"dados":{}}', '{"versao":9,"dados":null}'])(
     'dado estragado abre o jogo sem partida: %s',
     async (conteudo) => {
