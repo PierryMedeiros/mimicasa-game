@@ -76,7 +76,7 @@ A lógica que não depende de tela começa pelo teste, nas tarefas 1 a 3.
 - Como verificar: captura dos três tamanhos ao lado das imagens 01, 02 e 03.
 - Commit: `feat(tabuleiro): desenha a trilha nos três tamanhos`
 
-### [ ] 5. Peões no tabuleiro
+### [x] 5. Peões no tabuleiro
 
 - Arquivos: criar `src/componentes/tabuleiro/Peoes.tsx`
 - O que fazer: peões nas suas casas, arrumados em grupo, os de baixo na frente dos de cima. Quem anda fica na frente de todos e segue o pulo da tarefa 2. Quem fica se rearruma. Na chegada, a casa acende uma vez, em 0,3 s.

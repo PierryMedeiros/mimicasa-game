@@ -33,13 +33,13 @@ const CHAPEUS: Record<TimeId, ReactNode> = {
 }
 
 /** Desenho para usar dentro de um SVG. Os pés ficam na origem, e a altura é de uns 140. */
-export function Peao({ time }: { time: TimeId }) {
+export function Peao({ time, semSombra = false }: { time: TimeId; semSombra?: boolean }) {
   const recorte = useId()
   const cor = `var(--time-${time})`
 
   return (
     <g>
-      <ellipse cy={2} rx={36} ry={10} fill="var(--palco-900)" opacity={0.35} />
+      {!semSombra && <ellipse cy={2} rx={36} ry={10} fill="var(--palco-900)" opacity={0.35} />}
       <clipPath id={recorte}>
         <path d={CORPO} />
       </clipPath>

@@ -1,0 +1,30 @@
+.peoes {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* O ponto de referência dos dois é a sola dos pés, no canto do palco. */
+.peao,
+.sombra {
+  position: absolute;
+}
+
+.peao {
+  top: -138px;
+  left: -57.5px;
+  height: 150px;
+  transform-origin: 57.5px 138px;
+}
+
+.sombra {
+  top: -8px;
+  left: -36px;
+  width: 72px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--palco-900);
+  opacity: 0.35;
+  transform-origin: 36px 8px;
+}
