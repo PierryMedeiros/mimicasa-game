@@ -36,7 +36,7 @@ As duas primeiras entram em `docs/regras.md`, que manda na lógica.
 
 Nas tarefas 2 a 10, o teste vem primeiro e precisa falhar antes de a regra ser escrita.
 
-### [ ] 1. Tipos
+### [x] 1. Tipos
 
 - Arquivos: criar `src/regras/tipos.ts`; alterar `docs/arquitetura.md`
 - O que fazer: os tipos de `docs/arquitetura.md` com os ajustes acima, mais `TipoDeCasa` (`comum`, `todos`, `escolha`, `inicio`, `fim`). Atualizar o documento para o código e o texto ficarem iguais.
