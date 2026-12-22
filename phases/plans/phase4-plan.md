@@ -50,7 +50,7 @@ A lógica que não depende de tela começa pelo teste, nas tarefas 1 a 5.
 - Como verificar: testes de padrão, limites, valor quebrado e ida e volta.
 - Commit: `feat(estado): guarda as configurações`
 
-### [ ] 2. Partida salva
+### [x] 2. Partida salva
 
 - Arquivos: criar `src/estado/validarPartida.ts`, `src/estado/partida.ts` e os testes
 - O que fazer: `iniciar`, `agir`, que passa a ação para `reduzir`, e `encerrar`. Gravar em `mimicasa:partida` a cada mudança. Validar ao ler.
