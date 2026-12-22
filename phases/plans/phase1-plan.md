@@ -26,7 +26,7 @@ O conjunto foi ensaiado em 22/12/2026 fora do projeto, a partir do modelo do Vit
 
 ## Tarefas
 
-### [ ] 1. Repositório e primeiro push
+### [x] 1. Repositório e primeiro push
 
 - Arquivos: criar `.gitignore`
 - O que fazer:
