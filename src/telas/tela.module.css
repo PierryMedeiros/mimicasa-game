@@ -3,3 +3,9 @@
   position: absolute;
   inset: 120px 90px 60px;
 }
+
+/* Camada própria, para a tela que sai poder ficar por cima da que entra. */
+.tela {
+  position: relative;
+  z-index: 0;
+}

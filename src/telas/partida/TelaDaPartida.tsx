@@ -7,6 +7,8 @@ import { agirSobre, encerrarPartida, usePartida } from '../../estado/partida.ts'
 import { buscarTime } from '../../regras/seletores.ts'
 import type { Partida, Rodada } from '../../regras/tipos.ts'
 import { calar, tocar } from '../../sons/sons.ts'
+import telas from '../tela.module.css'
+import { SAINDO, tempoDeSair } from '../troca.ts'
 import { Anuncio } from './Anuncio.tsx'
 import { cenaDaVez, pedeAnuncio, telaDaFase } from './cena.ts'
 import { Menu } from './Menu.tsx'
@@ -24,16 +26,9 @@ interface Props {
   aoSair: () => void
 }
 
-/** Quem sai fica na frente enquanto some, e já não aceita toques. A tela nova espera embaixo. */
-const SAINDO = { zIndex: 1, pointerEvents: 'none' } as const
-const NA_HORA = { zIndex: { duration: 0 }, pointerEvents: { duration: 0 } }
-const SUMIR = { ...SAINDO, opacity: 0, transition: { duration: 0.3, ...NA_HORA } }
+const SUMIR = { ...SAINDO, opacity: 0, transition: tempoDeSair(0.3) }
 /** Com o acerto, há tempo de ver o cronômetro parado e o clarão. */
-const SUMIR_DEPOIS = {
-  ...SAINDO,
-  opacity: [1, 1, 0],
-  transition: { duration: 0.7, ...NA_HORA },
-}
+const SUMIR_DEPOIS = { ...SAINDO, opacity: [1, 1, 0], transition: tempoDeSair(0.7) }
 const TROCA: Variants = { sair: SUMIR }
 const TROCA_DA_MIMICA: Variants = {
   sair: (acertou: boolean) => (acertou ? SUMIR_DEPOIS : SUMIR),
@@ -79,7 +74,7 @@ function PartidaAberta({ partida, aoJogarDeNovo, aoSair }: Props & { partida: Pa
         <AnimatePresence custom={acertou}>
           <motion.div
             key={tela}
-            className={estilos.tela}
+            className={telas.tela}
             variants={tela === 'mimica' ? TROCA_DA_MIMICA : TROCA}
             exit="sair"
             custom={acertou}

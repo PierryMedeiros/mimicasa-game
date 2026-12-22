@@ -16,6 +16,7 @@ import { CenaDaRodada } from './CenaDaRodada.tsx'
 import { Cronometro } from './Cronometro.tsx'
 import { Mimicos } from './Mimicos.tsx'
 import estilos from './Rodada.module.css'
+import { useCursorEscondido } from './useCursorEscondido.ts'
 import { Valor } from './Valor.tsx'
 
 interface Props {
@@ -35,6 +36,7 @@ const ULTIMOS_SEGUNDOS_EM_MS = 10_000
 export function Mimica({ partida, rodada, tempo, pausado, aoEsgotar, aoAbrirMenu }: Props) {
   const [acertou, setAcertou] = useState(false)
   const saindo = !useIsPresent()
+  useCursorEscondido(!pausado && !saindo)
   const time = buscarTime(partida, partida.timeDaVez)
   const todos = rodada.tipo === 'todos'
 

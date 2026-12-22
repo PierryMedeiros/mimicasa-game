@@ -37,3 +37,8 @@ input {
   outline: 6px solid var(--creme);
   outline-offset: 6px;
 }
+
+/* Os botões têm a própria seta, e é ela que não pode voltar. */
+.sem-cursor * {
+  cursor: none !important;
+}
