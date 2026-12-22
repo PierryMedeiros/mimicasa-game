@@ -1,17 +1,36 @@
-/* Uma ou duas linhas, sem empurrar os times. */
+.cena {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+}
+
 .titulo {
+  position: absolute;
+  top: 146px;
+  right: 48px;
+  left: 48px;
   display: flex;
   align-items: center;
+  justify-content: center;
   height: 130px;
 }
 
-.lista {
-  flex: 1;
+.apoio {
+  position: absolute;
+  top: 274px;
+  right: 48px;
+  left: 48px;
+  color: var(--texto-suave);
+  font-size: 42px;
+}
+
+.times {
+  position: absolute;
+  top: 362px;
+  right: 0;
+  left: 0;
   display: flex;
-  flex-direction: column;
   justify-content: center;
-  gap: 14px;
-  width: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -19,35 +38,43 @@
 
 .time {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  height: 116px;
-  padding: 0 16px 0 4px;
-  border-radius: 22px;
-  background: var(--palco-900);
-  font-weight: 600;
-  transition: opacity 0.2s;
+  width: 420px;
+  transition: opacity 0.3s;
 }
 
+/* Quem não está mais na disputa. */
 .fora {
-  opacity: 0.4;
+  opacity: 0.45;
+}
+
+/* Reservado, para os peões não se mexerem quando o dado chega. */
+.lugarDoDado {
+  height: 180px;
+}
+
+.peao {
+  margin-top: 6px;
 }
 
 .nome {
-  flex: 1;
-  text-align: left;
+  margin-top: 4px;
+  font-weight: 600;
 }
 
-.vago {
-  width: 88px;
-  height: 88px;
-  border: 4px dashed var(--palco-500);
-  border-radius: 20px;
-}
-
-.pular {
+.acao {
+  position: absolute;
+  right: 0;
+  bottom: 48px;
+  left: 0;
   display: flex;
   align-items: center;
-  height: 153px;
-  font-size: var(--tamanho-minimo);
+  justify-content: center;
+  height: 100px;
+}
+
+/* O discreto encosta na direita quando divide a linha com outros botões. */
+.acao > button {
+  margin: 0;
 }

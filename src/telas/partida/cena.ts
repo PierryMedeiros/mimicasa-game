@@ -13,13 +13,13 @@ export function cenaDaVez(partida: Partida): string {
   return `${time} ${(proximoMimico + recuo) % jogadores.length}`
 }
 
-export type Tela = 'tabuleiro' | 'carta' | 'mimica' | 'pergunta' | 'vitoria'
+export type Tela = 'ordem' | 'tabuleiro' | 'carta' | 'mimica' | 'pergunta' | 'vitoria'
 
 /** O que ocupa a tela inteira em cada fase. */
 export function telaDaFase({ fase }: Partida): Tela {
   if (fase === 'confirmacao') return 'pergunta'
   if (fase === 'fim') return 'vitoria'
-  return fase === 'carta' || fase === 'mimica' ? fase : 'tabuleiro'
+  return fase === 'ordem' || fase === 'carta' || fase === 'mimica' ? fase : 'tabuleiro'
 }
 
 /** Antes de uma rodada de todos os times e antes do desempate. */

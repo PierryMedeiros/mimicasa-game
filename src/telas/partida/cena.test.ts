@@ -69,3 +69,9 @@ test('o passeio que chega ao Fim leva à vitória', () => {
   const venceu = jogar(chegando, { tipo: 'MOVIMENTO_CONCLUIDO' })
   expect([chegando, venceu].map(telaDaFase)).toEqual(['tabuleiro', 'vitoria'])
 })
+
+test('os times decidem quem começa em uma tela só deles, antes do tabuleiro', () => {
+  const ordem = partidaCom({ laranja: 0, azul: 0 }, { fase: 'ordem' })
+  const comecou = jogar(ordem, { tipo: 'DEFINIR_ORDEM', primeiro: 'azul' })
+  expect([ordem, comecou].map(telaDaFase)).toEqual(['ordem', 'tabuleiro'])
+})

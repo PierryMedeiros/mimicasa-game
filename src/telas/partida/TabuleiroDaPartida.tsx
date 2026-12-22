@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
-import { AberturaDasCortinas } from '../../componentes/palco/AberturaDasCortinas.tsx'
+import { CortinasEmCena } from '../../componentes/palco/CortinasEmCena.tsx'
 import { ALTURA_DO_PALCO, LARGURA_DO_PALCO } from '../../componentes/palco/escala.ts'
 import { Holofote } from '../../componentes/palco/Holofote.tsx'
 import { Palco } from '../../componentes/palco/Palco.tsx'
@@ -15,7 +15,6 @@ import { cenaDaVez } from './cena.ts'
 import { DefinirCategoria } from './DefinirCategoria.tsx'
 import painel from './Painel.module.css'
 import { PeaoAndando } from './PeaoAndando.tsx'
-import { QuemComeca } from './QuemComeca.tsx'
 import estilos from './TabuleiroDaPartida.module.css'
 
 interface Props {
@@ -66,7 +65,7 @@ export function TabuleiroDaPartida({
             aoPisar={(casas) => tocar('passo', 1 + SOBE_POR_CASA * (casas - 1))}
             aoChegar={() => setChegou(movimento)}
           />
-          {!cortinasAbertas && <AberturaDasCortinas aoAbrir={aoAbrirCortinas} />}
+          {!cortinasAbertas && <CortinasEmCena movimento="abrir" aoTerminar={aoAbrirCortinas} />}
         </>
       }
     >
@@ -88,7 +87,6 @@ export function TabuleiroDaPartida({
       <main>
         <AnimatePresence mode="wait">
           <motion.div key={cena} className={painel.painel} {...LUZ}>
-            {fase === 'ordem' && <QuemComeca partida={partida} pronto={cortinasAbertas} />}
             {fase === 'categoria' && <DefinirCategoria partida={partida} />}
             {movimento && cortinasAbertas && (
               <PeaoAndando

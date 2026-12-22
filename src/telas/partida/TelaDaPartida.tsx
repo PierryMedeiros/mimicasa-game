@@ -10,8 +10,9 @@ import { calar, tocar } from '../../sons/sons.ts'
 import telas from '../tela.module.css'
 import { SAINDO, tempoDeSair } from '../troca.ts'
 import { Anuncio } from './Anuncio.tsx'
-import { cenaDaVez, pedeAnuncio, telaDaFase } from './cena.ts'
+import { cenaDaVez, pedeAnuncio, telaDaFase, type Tela } from './cena.ts'
 import { Menu } from './Menu.tsx'
+import { QuemComeca } from './QuemComeca.tsx'
 import { Carta } from './rodada/Carta.tsx'
 import { Mimica } from './rodada/Mimica.tsx'
 import { QuemAcertou } from './rodada/QuemAcertou.tsx'
@@ -31,8 +32,10 @@ const SUMIR = { ...SAINDO, opacity: 0, transition: tempoDeSair(0.3) }
 /** Com o acerto, há tempo de ver o cronômetro parado e o clarão. */
 const SUMIR_DEPOIS = { ...SAINDO, opacity: [1, 1, 0], transition: tempoDeSair(0.7) }
 const TROCA: Variants = { sair: SUMIR }
-const TROCA_DA_MIMICA: Variants = {
-  sair: (acertou: boolean) => (acertou ? SUMIR_DEPOIS : SUMIR),
+const TROCAS: Partial<Record<Tela, Variants>> = {
+  // Sai com as cortinas fechadas, e a tela seguinte começa com elas fechadas também.
+  ordem: { sair: { ...SUMIR, transition: tempoDeSair(0) } },
+  mimica: { sair: (acertou: boolean) => (acertou ? SUMIR_DEPOIS : SUMIR) },
 }
 
 export function TelaDaPartida(props: Props) {
@@ -46,8 +49,11 @@ function PartidaAberta({ partida, aoJogarDeNovo, aoSair }: Props & { partida: Pa
   const [menuAberto, setMenuAberto] = useState(false)
   const { ajustes, trocarModo } = useAjustesDaRodada(rodada)
   const tela = telaDaFase(partida)
-  // Quem continua a partida no meio de uma rodada entra direto na carta.
-  const [cortinasAbertas, setCortinasAbertas] = useState(tela !== 'tabuleiro')
+  // Elas abrem em "Quem começa?" e de novo no tabuleiro, uma vez em cada. Quem continua a partida
+  // no meio de uma rodada entra direto na carta.
+  const temCortinas = tela === 'ordem' || tela === 'tabuleiro'
+  const [abertasEm, setAbertasEm] = useState<Tela | null>(temCortinas ? null : 'tabuleiro')
+  const cortinasAbertas = abertasEm === 'tabuleiro'
   // Guarda a situação, e não um sim ou não, para o anúncio não repetir nem faltar na seguinte.
   const [anunciada, setAnunciada] = useState<Partida | null>(null)
   const anunciando = pedeAnuncio(partida) && cortinasAbertas && anunciada !== partida
@@ -77,10 +83,18 @@ function PartidaAberta({ partida, aoJogarDeNovo, aoSair }: Props & { partida: Pa
           <motion.div
             key={tela}
             className={telas.tela}
-            variants={tela === 'mimica' ? TROCA_DA_MIMICA : TROCA}
+            variants={TROCAS[tela] ?? TROCA}
             exit="sair"
             custom={acertou}
           >
+            {tela === 'ordem' && (
+              <QuemComeca
+                partida={partida}
+                cortinasAbertas={abertasEm === 'ordem'}
+                aoAbrirCortinas={() => setAbertasEm('ordem')}
+                aoAbrirMenu={abrirMenu}
+              />
+            )}
             {rodada && tela === 'carta' && (
               <Carta
                 partida={partida}
@@ -116,7 +130,7 @@ function PartidaAberta({ partida, aoJogarDeNovo, aoSair }: Props & { partida: Pa
               <TabuleiroDaPartida
                 partida={partida}
                 cortinasAbertas={cortinasAbertas}
-                aoAbrirCortinas={() => setCortinasAbertas(true)}
+                aoAbrirCortinas={() => setAbertasEm('tabuleiro')}
                 aoAbrirMenu={abrirMenu}
               />
             )}
