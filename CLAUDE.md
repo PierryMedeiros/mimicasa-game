@@ -6,14 +6,14 @@ Idioma do projeto: português do Brasil, em textos, nomes de arquivos, código e
 
 ## Status das fases
 
-Fase atual: **4**
+Fase atual: **5**
 
 | Fase | Entrega | Status |
 |---|---|---|
 | 1 | Base do projeto | concluída em 2026-12-22 |
 | 2 | Motor de regras, com testes | concluída em 2026-12-22 |
 | 3 | Banco de palavras e sorteio sem repetição | concluída em 2026-12-22 |
-| 4 | Início, nova partida e configurações | pendente |
+| 4 | Início, nova partida e configurações | concluída em 2026-12-22 |
 | 5 | Tabuleiro, dados e animação dos peões | pendente |
 | 6 | Rodada de mímica: QR code, ampulheta e botões | pendente |
 | 7 | "Todos jogam" e vitória | pendente |
