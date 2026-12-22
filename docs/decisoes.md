@@ -178,3 +178,15 @@ Consequências: no empate, o desempate vale as mesmas casas. Na casa de escolha,
 | Número do time | O da ordem do cadastro, também no desempate | Mudar a tecla no meio da partida causaria clique errado |
 | Rodada final | "Vale a vitória!" no anúncio e no painel | A sala precisa saber o que está em jogo |
 | Jogar de novo | Leva à nova partida com os mesmos times. Tamanho e pacote são escolhidos de novo | Como em toda partida |
+
+### 22/12/2026: sons e acabamento
+
+**Propostas no plano da fase 8 e aprovadas pelo usuário**
+
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Áudio sempre ligado | A suspensão automática do Howler fica desligada | Ela atrasaria o primeiro tique de cada mímica |
+| Alarme | O mais forte pela média, com folga de mais de 3 dB | É a média, e não o pico, que vence a conversa da sala |
+| Som de erro | "Não", "Ninguém" e desistências. "Desfazer" só tem o clique | Desfazer não é um resultado |
+| Menu | Abrir corta o som que estiver tocando | O jogo está parado |
+| Cursor | Some depois de 3 segundos parado, só na mímica | A seta distrai na TV |

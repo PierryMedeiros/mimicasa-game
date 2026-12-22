@@ -43,7 +43,7 @@ src/
   telas/                  Uma pasta por tela
   componentes/            Palco, Peao, Dado, Ampulheta, Botao...
   carta/                  Página do celular e código do QR
-  sons/                   Lista e controle dos sons
+  sons/                   Lista e controle dos sons. A página do celular não usa
   estilos/                tokens.css e base.css
 ```
 

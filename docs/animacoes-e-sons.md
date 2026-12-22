@@ -80,4 +80,9 @@ Todos com ataque de pelo menos 3 ms, para não estalar, e pico em torno de -3 dB
 
 - O navegador só libera som depois do primeiro clique. O botão "Jogar" resolve isso.
 - O volume geral vem das configurações e vale na hora.
-- Se um som falhar, o jogo segue sem travar.
+- Se um som falhar, o jogo segue sem travar. Som que ainda não carregou é pulado, para não sair fora de hora.
+- O `autoSuspend` do Howler fica desligado: ele adormeceria o áudio depois de 30 segundos de silêncio, e o primeiro tique atrasaria.
+- Os sons de resultado saem da ação de quem apertou. Recarregar a página não os repete.
+- Em "Todos jogam", `acerto.wav` toca no botão "Acertou!". Na pergunta, só se o tempo acabou antes.
+- Abrir o menu corta o que estiver tocando, menos o clique.
+- Para mudar um som: edite a receita e rode `node scripts/gerar-sons.mjs`. O teste ao lado confere duração, volume e estalos.

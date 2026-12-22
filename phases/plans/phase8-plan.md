@@ -66,35 +66,35 @@ No fim, cada momento do jogo tem o seu som: dados, passo do peão, ampulheta, 10
 - Como verificar: o teste do pulo diz em que quadro o peão toca cada casa. No roteiro, um avanço de 6 casas dá seis passos, a menos de um quadro do toque no chão. Dois dados fazem um som só.
 - Commit: `feat(sons): liga os sons do tabuleiro, do anúncio e da vitória`
 
-### [ ] 5. Revisão das animações
+### [x] 5. Revisão das animações
 
 - Arquivos: só o que divergir da tabela de `docs/animacoes-e-sons.md`
 - O que fazer: medir a duração de cada linha da tabela e comparar. Repetir com movimento reduzido.
 - Como verificar: tabela com o esperado, o medido e o que mudou, anotada neste plano.
 - Commit: `fix(telas): ...`, um por correção
 
-### [ ] 6. Revisão das telas
+### [x] 6. Revisão das telas
 
 - Arquivos: só o que divergir das imagens de `docs/referencias/`
 - O que fazer: comparar as dez imagens com o jogo, lado a lado. O que já foi mudado por decisão registrada não conta como diferença.
 - Como verificar: capturas em pares e a auditoria de textos e margens das fases 6 e 7.
 - Commit: `fix(telas): ...`, um por correção
 
-### [ ] 7. Detalhes
+### [x] 7. Detalhes
 
 - Arquivos: alterar `index.html` e `src/telas/Jogo.tsx`; criar `public/icone.svg` e `src/telas/partida/rodada/useCursorEscondido.ts`
 - O que fazer: ícone da aba, transição entre as telas de fora da partida e cursor escondido na mímica.
 - Como verificar: o ícone aparece legível em 16 e 32 px. O cursor some em 3 s e volta ao mexer. Espaço logo depois da troca de tela continua bloqueado por 400 ms.
 - Commit: `feat(telas): põe o ícone da aba e esconde o cursor na mímica`
 
-### [ ] 8. Conferência no navegador
+### [x] 8. Conferência no navegador
 
 - Arquivos: só correções do que aparecer
 - O que fazer: partida inteira a partir da tela inicial, com o registro dos sons, em Chromium e Firefox. Volume mudado no meio. Arquivos de som bloqueados. Os roteiros das fases 6 e 7 de novo.
 - Como verificar: roteiro sem falhas e sem erro no console, em 1920×1080, 1366×768 e 1280×800.
 - Commit: `fix(sons): ...`, se houver correção
 
-### [ ] 9. Publicação
+### [x] 9. Publicação
 
 - Arquivos: `docs/animacoes-e-sons.md`, `docs/arquitetura.md` e `docs/decisoes.md`, com o que foi decidido aqui
 - O que fazer: lint, tipos, testes, build, push e `npx wrangler deploy`. Conferir no endereço publicado e pedir o teste de ouvido.
@@ -125,3 +125,26 @@ O atraso do som pela TV, por HDMI, é da fase 9.
 - **O passo atrasar em relação ao pulo.** Com o áudio sempre ligado, o atraso costuma ser pequeno. Se for perceptível, o som é marcado alguns milissegundos antes do toque.
 - **O navegador bloquear o som ao continuar uma partida recarregada.** Todo caminho até a partida passa por um clique ou tecla, que libera o áudio.
 - **Dois sons ao mesmo tempo embolarem**, como clique e acerto. O clique é bem mais baixo. Se atrapalhar, ele não toca nos botões que já têm som próprio.
+
+## Animações medidas
+
+Do primeiro quadro que muda ao último, no Chromium. O navegador perde um ou dois quadros nas pontas.
+
+| Animação | Tabela | Medido | Movimento reduzido |
+|---|---|---|---|
+| Cortinas | 1,2 s | 1,12 s | não existe |
+| Troca da vez | 0,7 s | 0,72 s | igual, porque só muda a luz |
+| Dados | 1,0 s | 1,00 s | sem girar |
+| Peão andando | 0,34 s por casa | 0,33 a 0,35 s | desliza |
+| Anúncio | 0,8 s | 0,71 s. Antes, passava de 1 s com quatro mímicos | sem saltos |
+| Ampulheta | 0,6 s | 0,56 s | já virada |
+| Tempo esgotado | 0,5 s | 0,40 s | sem tremor |
+| Clarão do acerto | 0,6 s | 0,60 s | igual, porque não se move |
+| Vitória | contínua | contínua | peão parado, sem confete |
+
+## Ajustes durante a execução
+
+- O teste dos arquivos ficou ao lado do script, em `scripts/gerar-sons.test.mjs`, porque usa Node.
+- O som dos dados sai das telas, e não de `Dado.tsx`, para dois dados fazerem um som só.
+- Nenhuma tela divergiu das imagens fora do que já estava decidido.
+- Pela primeira vez, uma partida inteira foi jogada também no Firefox. Era pendência da fase 7.
