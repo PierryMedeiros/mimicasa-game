@@ -62,7 +62,7 @@ O conjunto foi ensaiado em 22/12/2026 fora do projeto, a partir do modelo do Vit
 - Como verificar: `pnpm install --frozen-lockfile` e `pnpm build` passam, sem erro de scripts bloqueados.
 - Commit: `chore: instala as dependências do jogo`
 
-### [ ] 4. Configuração do Vite e formatação
+### [x] 4. Configuração do Vite e formatação
 
 - Arquivos: alterar `vite.config.ts` e `package.json`; criar `src/globais.d.ts`, `.prettierrc.json`, `.prettierignore`
 - O que fazer:
