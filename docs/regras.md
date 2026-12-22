@@ -154,6 +154,6 @@ Mediana de 3.000 partidas simuladas por combinação, com 90 segundos de ampulhe
 
 | Tamanho | 2 times | 3 times | 4 times |
 |---|---|---|---|
-| Completa | 60 a 80 min | 75 a 95 min | 95 a 115 min |
-| Média | 40 a 55 min | 50 a 65 min | 65 a 80 min |
-| Rápida | 30 a 40 min | 35 a 45 min | 45 a 50 min |
+| Completa | 60 a 75 min | 75 a 95 min | 95 a 115 min |
+| Média | 40 a 50 min | 50 a 65 min | 60 a 80 min |
+| Rápida | 25 a 35 min | 35 a 45 min | 40 a 50 min |
