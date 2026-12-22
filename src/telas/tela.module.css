@@ -1,0 +1,5 @@
+/* Área útil das telas com cabeçalho, longe das bordas que algumas TVs cortam. */
+.area {
+  position: absolute;
+  inset: 120px 90px 60px;
+}

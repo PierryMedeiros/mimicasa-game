@@ -1,0 +1,72 @@
+.cartao {
+  min-width: 0;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.jogadores {
+  display: grid;
+  gap: 14px;
+}
+
+.duasColunas {
+  grid-template-columns: 1fr 1fr;
+}
+
+.adicionar {
+  height: var(--altura-do-campo, 70px);
+  padding: 0 calc(var(--folga-do-campo, 22px) - 3px);
+  border: 3px solid var(--palco-500);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--texto-suave);
+  font-size: var(--letra-do-campo, 30px);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 12px 0 -14px;
+  font-size: var(--tamanho-minimo);
+  line-height: 34px;
+  white-space: nowrap;
+}
+
+.erro {
+  color: var(--luz);
+  font-weight: 600;
+}
+
+/* Quatro cartões lado a lado: tudo encolhe, sem passar do menor texto permitido. */
+.apertado {
+  --altura-do-campo: 64px;
+  --folga-do-campo: 12px;
+  --letra-do-campo: var(--tamanho-minimo);
+  --letra-do-titulo: 32px;
+
+  padding: 20px;
+}
+
+.apertado .topo {
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+.apertado .jogadores {
+  gap: 10px;
+}
+
+.apertado .rodape {
+  margin-bottom: -6px;
+}

@@ -10,7 +10,7 @@ export function mensagemDoErro(erro: ErroDePartida): string {
     case 'cor-repetida':
       return 'Há dois times com esta cor'
     case 'time-sem-nome':
-      return 'Dê um nome ao time'
+      return 'Falta o nome'
     case 'faltam-jogadores':
       return erro.faltam === 1 ? 'Falta 1 jogador' : `Faltam ${erro.faltam} jogadores`
     case 'jogadores-demais':

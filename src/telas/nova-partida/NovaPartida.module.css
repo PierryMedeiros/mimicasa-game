@@ -1,0 +1,30 @@
+.times {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+  gap: 32px;
+  height: 516px;
+}
+
+.quatroColunas {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.adicionar {
+  height: 480px;
+  border: 4px solid var(--palco-600);
+  border-radius: 28px;
+  background: transparent;
+  color: var(--texto-suave);
+  font-size: 36px;
+  cursor: pointer;
+}
+
+.escolhas {
+  position: absolute;
+  inset: auto 0 19px;
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 44px;
+}

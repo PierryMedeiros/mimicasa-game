@@ -6,7 +6,7 @@ const CASOS: [ErroDePartida, string][] = [
   [{ tipo: 'poucos-times' }, 'Adicione mais um time'],
   [{ tipo: 'times-demais' }, 'Remova um time: o limite é 4'],
   [{ tipo: 'cor-repetida', time: 'azul' }, 'Há dois times com esta cor'],
-  [{ tipo: 'time-sem-nome', time: 'azul' }, 'Dê um nome ao time'],
+  [{ tipo: 'time-sem-nome', time: 'azul' }, 'Falta o nome'],
   [{ tipo: 'faltam-jogadores', time: 'azul', faltam: 1 }, 'Falta 1 jogador'],
   [{ tipo: 'faltam-jogadores', time: 'azul', faltam: 2 }, 'Faltam 2 jogadores'],
   [{ tipo: 'jogadores-demais', time: 'azul', sobram: 1 }, 'Remova 1 jogador'],
